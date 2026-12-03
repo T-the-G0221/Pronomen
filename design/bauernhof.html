@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mein Bauernhof (Mockup)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { margin: 0; height: 100dvh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; background: var(--pfirsich); }
+  .leiste { display: flex; align-items: center; gap: 14px; padding: 14px 18px; position: relative; z-index: 5; }
+  .leiste h1 { margin: 0; font-size: 36px; flex: 1; color: var(--holz-dunkel); }
+  .regal { display: flex; gap: 10px; background: var(--holz); border: var(--kontur) solid var(--tinte); border-radius: var(--radius); padding: 6px 12px; }
+  .orden {
+    width: 64px; height: 64px; border-radius: 50%;
+    border: var(--kontur) solid var(--tinte); background: var(--papier); box-shadow: inset 0 0 0 6px var(--sonne);
+    display: grid; place-items: center; position: relative; cursor: pointer;
+  }
+  .orden .sterne { display: flex; } .orden .stern { width: 22px; height: 22px; }
+  .orden[data-stufe="1"] .stern { width: 32px; height: 32px; }
+  .orden.leer { background: var(--holz-dunkel); box-shadow: none; border-style: dashed; opacity: .6; }
+  .orden.leer .sterne { opacity: .3; }
+
+  .szene { position: relative; overflow: hidden;
+    background: linear-gradient(180deg, var(--pfirsich) 0%, var(--creme) 55%); }
+  .szene .sonne { position: absolute; right: 8%; top: 4%; width: 110px; height: 110px; border-radius: 50%; background: var(--sonne); border: var(--kontur) solid var(--tinte); }
+  .szene .huegel { position: absolute; border-radius: 50%; border: var(--kontur) solid var(--tinte); }
+  .h1 { left: -10%; bottom: 30%; width: 70%; height: 40%; background: #EFD29A; }
+  .h2 { right: -15%; bottom: 28%; width: 75%; height: 36%; background: #E6BE78; }
+  .szene .boden { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: var(--stroh); border-top: var(--kontur) solid var(--tinte); }
+  .szene .zaun {
+    position: absolute; left: 30%; right: 0; bottom: 36%; height: 64px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 40px, var(--holz) 40px 54px, transparent 54px 64px),
+      linear-gradient(transparent 14px, var(--holz) 14px 26px, transparent 26px 38px, var(--holz) 38px 50px, transparent 50px);
+  }
+  .scheune { position: absolute; left: 2%; bottom: 26%; width: 28%; max-width: 330px; }
+  .scheune svg { width: 100%; display: block; }
+
+  .platz {
+    position: absolute; width: clamp(110px, 14vw, 180px); aspect-ratio: 1;
+    translate: -50% 0; background: none; border: 0; padding: 0; cursor: pointer;
+  }
+  .platz.hinten { width: clamp(95px, 12vw, 150px); }
+  .platz .tier-ganz { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 0 rgba(62,42,28,.15)); }
+  .platz.leer {
+    border: 4px dashed var(--stroh-dunkel); border-radius: 50%; background: rgba(255,253,248,.45);
+    display: grid; place-items: center; font-size: 54px; color: var(--stroh-dunkel); font-weight: 700; cursor: default;
+  }
+  .platz.ehrenplatz { border-color: var(--sonne); color: var(--sonne); }
+  .platz.ehrenplatz { background: rgba(255,231,163,.5); }
+  .platz .sprech {
+    position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%);
+    white-space: nowrap; font-size: 26px; pointer-events: none;
+  }
+  .platz .chip {
+    position: absolute; left: 50%; top: -12px; transform: translateX(-50%);
+    font-size: 30px; padding: 2px 16px; border-radius: 999px; background: var(--g-hell); border: 3px solid var(--g); color: var(--g); font-weight: 700;
+  }
+  .tanzt .tier-ganz { animation: tanzen .5s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+  @keyframes tanzen { from { transform: rotate(-6deg) translateY(0); } to { transform: rotate(6deg) translateY(-12px); } }
+  .einlauf { animation: laufen 1.6s cubic-bezier(.3,1,.5,1) both; }
+  @keyframes laufen { 0% { transform: translateX(60vw); } 85% { transform: translateX(-6%); } 100% { transform: translateX(0); } }
+
+  /* Fest-/Stempel-Overlay */
+  .fest { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(62,42,28,.35); cursor: pointer; }
+  .fest[hidden] { display: none; }
+  .urkunde {
+    background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius-l);
+    padding: 22px 34px; text-align: center; box-shadow: var(--schatten); animation: ploppen .45s ease-out both;
+  }
+  .urkunde h2 { margin: 0; font-size: 40px; }
+  .urkunde .medaille { width: 130px; height: 130px; margin: 10px auto; border-radius: 50%; background: var(--sonne); border: 6px solid var(--tinte); display: grid; place-items: center; }
+  .urkunde .medaille .stern { width: 46px; height: 46px; }
+  .urkunde .pronomen { display: flex; gap: 12px; justify-content: center; font-size: 32px; }
+  .urkunde .pronomen span { padding: 0 14px; border-radius: 999px; background: var(--g-hell); border: 3px solid var(--g); }
+  .urkunde small { display: block; margin-top: 10px; font-size: 18px; color: var(--tinte-weich); }
+
+  .stempel {
+    width: 300px; height: 300px; border-radius: 50%;
+    border: 12px solid var(--violett-dunkel); color: var(--violett-dunkel);
+    display: grid; place-items: center; text-align: center; font-size: 44px; font-weight: 700; line-height: 1.05;
+    background: rgba(255,253,248,.92);
+    box-shadow: inset 0 0 0 6px rgba(255,253,248,.9), inset 0 0 0 12px var(--violett-dunkel);
+    animation: stempeln .5s cubic-bezier(.5,0,.6,1.6) both;
+  }
+  @keyframes stempeln { 0% { transform: scale(2.6) rotate(-30deg); opacity: 0; } 70% { transform: scale(.94) rotate(-12deg); opacity: 1; } 100% { transform: scale(1) rotate(-12deg); } }
+
+  .steuerung {
+    position: fixed; right: 12px; top: 120px; z-index: 50;
+    font: 14px/1.3 system-ui, sans-serif; background: rgba(255,253,248,.95);
+    border: 2px dashed var(--tinte-weich); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .steuerung b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinte-weich); }
+  .steuerung button { font: 14px system-ui; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--tinte-weich); background: var(--creme); cursor: pointer; text-align: left; }
+  .steuerung label { display: flex; gap: 6px; align-items: center; }
+</style>
+</head>
+<body>
+<header class="leiste">
+  <button class="knopf knopf--rund" id="heim" aria-label="Zum Start"></button>
+  <h1>Mein Bauernhof</h1>
+  <div class="regal" aria-label="Meine Abzeichen">
+    <div class="orden" data-stufe="1"><span class="sterne"></span></div>
+    <div class="orden leer" data-stufe="2"><span class="sterne"></span></div>
+    <div class="orden leer" data-stufe="3"><span class="sterne"></span></div>
+  </div>
+</header>
+
+<main class="szene" id="szene">
+  <div class="sonne"></div>
+  <div class="huegel h1"></div><div class="huegel h2"></div>
+  <div class="boden"></div>
+  <div class="zaun"></div>
+  <div class="scheune" id="scheune"></div>
+</main>
+
+<div class="fest" id="fest" hidden></div>
+
+<div class="steuerung">
+  <b>Mockup-Steuerung</b>
+  <button id="m-neu">▶ Neues Tier zieht ein (Meso)</button>
+  <button id="m-fest">▶ Hoffest – Stufe geschafft (Makro)</button>
+  <button id="m-stempel">▶ Lehrerin-Stempel</button>
+  <label><input type="checkbox" id="m-ruhig"> Ruhiger Modus</label>
+</div>
+<div class="mockup-hinweis">Mockup 3/4 · Mein Bauernhof · Tiere antippen · rechts oben: Belohnungen vorführen</div>
+
+<script src="shared.js"></script>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const params = new URLSearchParams(location.search);
+  let ruhig = params.get("ruhig") === "1";
+  $("#m-ruhig").checked = ruhig;
+  $("#m-ruhig").onchange = (e) => { ruhig = e.target.checked; BH.setTon(!ruhig); };
+  BH.setTon(!ruhig);
+
+  $("#heim").innerHTML = BH.ICON.heim;
+  $("#heim").onclick = () => (location.href = "start.html");
+  $("#scheune").innerHTML = BH.ICON.scheune;
+  document.querySelectorAll(".orden").forEach((o) => (o.querySelector(".sterne").innerHTML = BH.ICON.stern().repeat(+o.dataset.stufe)));
+
+  // Plätze: [tier, links %, unten %, hinten?]
+  const PLAETZE = [
+    ["hahn", 38, 33, true], ["katze", 54, 33, true], ["kuh", 70, 33, true], ["schaf", 86, 33, true],
+    ["ente", 14, 4], ["hund", 32, 4], ["pferd", 50, 4], ["esel", 68, 4], ["schwein", 86, 4],
+    ["goldhuhn", 16, 71, true],
+  ];
+  const besitz = new Set(["hund", "katze", "pferd", "kuh", "hahn"]);
+  const plaetze = {};
+
+  function zeichnePlatz([name, x, y, hinten]) {
+    let p = plaetze[name];
+    if (!p) {
+      p = document.createElement("button");
+      p.style.left = x + "%";
+      p.style.bottom = y + "%";
+      $("#szene").appendChild(p);
+      plaetze[name] = p;
+    }
+    p.className = "platz" + (hinten ? " hinten" : "");
+    if (besitz.has(name)) {
+      p.innerHTML = BH.tierGanz(name);
+      p.setAttribute("aria-label", name);
+      p.onclick = () => sprichTier(name);
+    } else {
+      p.classList.add("leer");
+      if (name === "goldhuhn") p.classList.add("ehrenplatz");
+      p.innerHTML = name === "goldhuhn" ? "★" : "?";
+      p.onclick = null;
+    }
+    return p;
+  }
+  PLAETZE.forEach(zeichnePlatz);
+
+  function infoTier(name) {
+    if (name === "goldhuhn") return { artikel: "das", wort: "goldene Huhn", laut: "Gack gack!", klasse: "g-es", pronomen: "es" };
+    const t = BH.TIERE[name], g = BH.GRAMMATIK[t.artikel];
+    return { ...t, klasse: g.klasse, pronomen: g.pronomen };
+  }
+  function zeigeSprechblase(name, dauer = 3000) {
+    const p = plaetze[name], t = infoTier(name);
+    p.querySelector(".sprech")?.remove();
+    const b = document.createElement("div");
+    b.className = "blase blase--unten sprech ploppen";
+    b.innerHTML = `Ich bin <span class="${t.klasse} g-text">${t.artikel}</span> ${t.wort} – also <span class="${t.klasse} g-text g-sym">${t.pronomen.toUpperCase()}</span>!`;
+    p.appendChild(b);
+    setTimeout(() => b.remove(), dauer);
+  }
+  function sprichTier(name) {
+    const t = infoTier(name);
+    BH.animiere(plaetze[name], "hops");
+    zeigeSprechblase(name);
+    // Tiergeräusch (im Mockup per Sprachausgabe; in der App eigene Audiodatei) + Satz mit Pronomen
+    BH.sprich(`${ruhig ? "" : t.laut} Ich bin ${t.artikel} ${t.wort}. Also: ${t.pronomen}!`);
+  }
+
+  /* ---------- Meso: neues Tier zieht ein ---------- */
+  function einziehen(name) {
+    if (besitz.has(name)) return;
+    besitz.add(name);
+    const p = zeichnePlatz(PLAETZE.find((x) => x[0] === name));
+    p.classList.add("einlauf");
+    BH.ton("fertig");
+    setTimeout(() => { p.classList.remove("einlauf"); sprichTier(name); }, 1600);
+  }
+  if (params.get("neu")) setTimeout(() => einziehen(params.get("neu")), 500);
+  $("#m-neu").onclick = () => einziehen(["esel", "schaf", "ente", "schwein"].find((n) => !besitz.has(n)) || "esel");
+
+  /* ---------- Makro: Hoffest (max. 3 s, per Tipp überspringbar) ---------- */
+  const fest = $("#fest");
+  let festTimer;
+  function festEnde() {
+    clearTimeout(festTimer);
+    fest.hidden = true;
+    fest.innerHTML = "";
+    document.querySelectorAll(".tanzt").forEach((p) => p.classList.remove("tanzt"));
+    document.querySelectorAll(".platz .chip").forEach((c) => c.remove());
+  }
+  fest.onclick = festEnde;
+
+  $("#m-fest").onclick = () => {
+    const dauer = ruhig ? 1000 : 3000;
+    fest.hidden = false;
+    fest.innerHTML = `<div class="urkunde">
+      <h2>Hoffest!</h2>
+      <div class="medaille"><div style="display:flex">${BH.ICON.stern().repeat(2)}</div></div>
+      <div style="font-size:32px;font-weight:700">Pronomen-Profi</div>
+      <div class="pronomen"><span class="g-er g-text g-sym">er</span><span class="g-sie g-text g-sym">sie</span><span class="g-es g-text g-sym">es</span></div>
+      <small>Tippen zum Weiterspielen</small></div>`;
+    // Jedes Tier tanzt und zeigt sein Pronomen → Belohnung wiederholt den Lernstoff
+    [...besitz].forEach((name, i) => {
+      const p = plaetze[name], t = infoTier(name);
+      if (!ruhig) p.classList.add("tanzt");
+      setTimeout(() => {
+        const c = document.createElement("span");
+        c.className = `chip ${t.klasse} g-sym ploppen`;
+        c.textContent = t.pronomen;
+        p.appendChild(c);
+      }, ruhig ? 0 : i * 180);
+    });
+    document.querySelector('.orden[data-stufe="2"]').classList.remove("leer");
+    if (!ruhig) { BH.konfetti(dauer); BH.ton("fertig"); }
+    BH.sprich("Hoffest! Du bist Pronomen-Profi!");
+    festTimer = setTimeout(festEnde, dauer);
+  };
+
+  /* ---------- Lehrerin-Stempel + goldenes Huhn ---------- */
+  $("#m-stempel").onclick = () => {
+    fest.hidden = false;
+    fest.innerHTML = `<div class="stempel">Super<br>gemacht!<br><span style="font-size:26px">✓ Lehrerin</span></div>`;
+    if (!ruhig) BH.ton("fertig");
+    BH.sprich("Super gemacht! Die Lehrerin hat deinen Text gelesen.");
+    clearTimeout(festTimer);
+    festTimer = setTimeout(() => {
+      festEnde();
+      einziehen("goldhuhn");
+    }, ruhig ? 1000 : 2200);
+  };
+</script>
+</body>
+</html>

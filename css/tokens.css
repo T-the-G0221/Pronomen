@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Design-Tokens – Pronomen-Bauernhof
+   FARBREGEL: --er / --sie / --es (Blau/Rot/Grün) sind die EINZIGE Stelle, an der
+   diese Farben definiert werden. Sie dürfen nur an Grammatik-Elementen benutzt werden
+   (Artikel, Pronomen, Häuser-Dächer, Lücken). Ein Unit-Test prüft das.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Andika";
+  src: url("../fonts/Andika-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Andika";
+  src: url("../fonts/Andika-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  /* --- Grammatik (zentral konfigurierbar) --- */
+  --er: #2563D6;    --er-hell: #DDE8FC;    /* der / er  ▲ */
+  --sie: #D7322E;   --sie-hell: #FCE0DE;   /* die / sie ● */
+  --es: #1E8A47;    --es-hell: #D9F1E1;    /* das / es  ■ */
+
+  /* --- Welt-Palette (Deko, Hintergründe, Bedienung) --- */
+  --creme: #FFF6E3;
+  --papier: #FFFDF8;
+  --stroh: #F6E3B4;
+  --stroh-dunkel: #E8C97E;
+  --sonne: #FFC23D;
+  --sonne-hell: #FFE7A3;
+  --orange: #F28A2E;
+  --orange-dunkel: #C9661A;
+  --pfirsich: #FBD3B0;
+  --ocker: #EFD29A;
+  --ocker-dunkel: #E6BE78;
+  --holz: #A86B3C;
+  --holz-dunkel: #6B4226;
+  --tinte: #3E2A1C;
+  --tinte-weich: #7A6250;
+  --violett: #8E75C9;
+  --violett-dunkel: #6A52A8;
+  --violett-hell: #ECE5F8;
+
+  /* --- Form --- */
+  --kontur: 4px;
+  --radius-s: 14px;
+  --radius: 24px;
+  --radius-l: 36px;
+  --schatten: 0 6px 0 rgba(62, 42, 28, .18);
+  --schatten-tief: 0 3px 0 rgba(62, 42, 28, .18);
+
+  /* --- Typografie --- */
+  --schrift: "Andika", "Trebuchet MS", system-ui, sans-serif;
+  --fs-kind: 28px;
+  --fs-kind-gross: 36px;
+  --fs-titel: clamp(40px, 6vw, 72px);
+  --touch: 72px;
+}
+
+/* Grammatik-Klassen: setzen --g / --g-hell für ein Element */
+.g-er  { --g: var(--er);  --g-hell: var(--er-hell); }
+.g-sie { --g: var(--sie); --g-hell: var(--sie-hell); }
+.g-es  { --g: var(--es);  --g-hell: var(--es-hell); }

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designkonzept Pronomen-Bauernhof</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { font-size: 18px; line-height: 1.55; -webkit-user-select: text; user-select: text; }
+  .seite { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.titel { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  header.titel .maskottchen { width: 120px; height: 160px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0; color: var(--holz-dunkel); }
+  .status { display: inline-block; margin-top: 8px; padding: 4px 14px; border-radius: 999px; background: var(--sonne-hell); font-weight: 700; font-size: 16px; }
+  h2 { font-size: 30px; margin: 48px 0 12px; color: var(--holz-dunkel); border-bottom: 3px solid var(--stroh-dunkel); padding-bottom: 6px; }
+  h3 { font-size: 21px; margin: 24px 0 8px; }
+  p, li { max-width: 72ch; }
+  .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .farbe { border: 2px solid #E8D9BF; border-radius: 14px; overflow: hidden; background: var(--papier); font-size: 15px; }
+  .farbe i { display: block; height: 64px; border-bottom: 2px solid #E8D9BF; }
+  .farbe div { padding: 8px 10px; } .farbe code { font-size: 14px; color: var(--tinte-weich); }
+  .grammatik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .gkarte { border-radius: 18px; border: 4px solid var(--g); background: var(--g-hell); padding: 14px 16px; }
+  .gkarte .gross { font-size: 40px; font-weight: 700; color: var(--g); line-height: 1.1; }
+  .gkarte code { font-size: 14px; }
+  .regel { background: var(--papier); border-left: 8px solid var(--orange); padding: 14px 18px; border-radius: 0 14px 14px 0; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; background: var(--papier); border-radius: 14px; overflow: hidden; font-size: 17px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 2px solid var(--creme); }
+  th { background: var(--stroh); }
+  .zustaende { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .zustand { background: var(--papier); border: 2px solid #E8D9BF; border-radius: 18px; padding: 10px; text-align: center; font-size: 15px; line-height: 1.35; }
+  .zustand .maskottchen { width: 100%; height: 190px; }
+  .zustand b { display: block; font-size: 19px; margin: 4px 0; }
+  .mockups { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  .mockups a {
+    display: block; text-decoration: none; color: var(--tinte); background: var(--papier);
+    border: var(--kontur) solid var(--tinte); border-radius: var(--radius); padding: 18px; box-shadow: var(--schatten);
+  }
+  .mockups a:active { transform: translateY(4px); box-shadow: var(--schatten-tief); }
+  .mockups a b { display: block; font-size: 22px; margin-bottom: 4px; }
+  .mockups a span { font-size: 16px; color: var(--tinte-weich); }
+  .typo div { margin: 6px 0; }
+  .frage { background: var(--papier); border: 2px solid #E8D9BF; border-radius: 14px; padding: 12px 16px; margin: 10px 0; }
+  .frage b { color: var(--violett-dunkel); }
+  .tiere { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; }
+  .tiere figure { margin: 0; text-align: center; font-size: 15px; }
+  .tiere .tier { width: 100%; aspect-ratio: 1; }
+  @media (max-width: 820px) {
+    .zustaende { grid-template-columns: repeat(2, 1fr); }
+    .grammatik { grid-template-columns: 1fr; }
+    .tiere { grid-template-columns: repeat(3, 1fr); }
+    table { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="seite">
+  <header class="titel">
+    <div id="kopf-figur"></div>
+    <div>
+      <h1>Pronomen-Bauernhof<br><span style="font-size:28px">Designkonzept · Phase 1</span></h1>
+      <span class="status">Wartet auf Freigabe</span>
+    </div>
+  </header>
+
+  <h2>Die 4 Mockups</h2>
+  <p>Alle Mockups laufen per Doppelklick direkt im Browser (auch auf dem iPad), ohne Internet. Ton und Vorlesen funktionieren nach dem ersten Tipp.</p>
+  <div class="mockups">
+    <a href="start.html"><b>1 · Startbildschirm</b><span>Stufen-Kacheln, Scheune, PIN-Schloss, „Neue Aufgaben holen“</span></a>
+    <a href="stufe1.html"><b>2 · Stufe 1: Pronomen-Häuser</b><span>Voll spielbar: Ziehen oder Antippen, Demo, Hinweise, Belohnung</span></a>
+    <a href="bauernhof.html"><b>3 · Mein Bauernhof</b><span>Tiere antippen, Einzug, Hoffest, Lehrerin-Stempel</span></a>
+    <a href="editor.html"><b>4 · Editor „Lückentext erstellen“</b><span>Lehrkraft: Text schreiben, Lücken antippen, live Hinweise, als Kind testen</span></a>
+  </div>
+
+  <h2>1 · Stil</h2>
+  <p><b>Leitbild: Holzspielzeug auf dem Bauernhof.</b> Flach illustriert, runde Formen, dicke weiche Konturen (4 px, dunkles Holzbraun statt Schwarz), ein flacher Schatten nach unten, als wären alle Elemente kleine Holzklötze, die man drücken kann. Keine Farbverläufe außer dem warmen Himmel, keine Fotos, keine Glanz-Effekte.</p>
+  <ul>
+    <li><b>Formen:</b> Radien 14 / 24 / 36 px; Buttons und Karten wirken wie Spielsteine (beim Drücken sinken sie 4 px ein).</li>
+    <li><b>Welt:</b> Pfirsich-Himmel, Strohboden, Hügel in Ocker, Holzzaun. Kein blauer Himmel, keine grüne Wiese, keine rote Scheune.</li>
+    <li><b>Pro Screen eine Hauptaktion</b> – sie ist immer der größte, sonnengelbe Knopf.</li>
+    <li><b>Wenig Text, viel Bild:</b> Kacheln mit Bild + Sternen, Fortschritt als Heuballen statt Zahlen, alles vorlesbar.</li>
+    <li><b>Lehrkraft-Bereich:</b> gleiche Palette, aber ruhig: weiße Karten, dünne Linien, Systemgefühl „Formular“, Hauptknopf Violett, nummerierte Schritte, keine Animationen außer Rückmeldung.</li>
+  </ul>
+
+  <h2>2 · Farben</h2>
+  <div class="regel"><b>Farbregel:</b> Blau, Rot und Grün kommen <u>nur</u> an Grammatik-Elementen vor (Artikel, Pronomen, Häuser-Dächer, Lücken). Jede Grammatik-Farbe hat zusätzlich ein Symbol für Kinder mit Farbsehschwäche. Alle drei Werte stehen an genau einer Stelle im Code (<code>--er</code>, <code>--sie</code>, <code>--es</code>).</div>
+  <h3>Grammatik (reserviert)</h3>
+  <div class="grammatik">
+    <div class="gkarte g-er"><div class="gross g-er g-sym">der → er</div><code>#2563D6 · hell #DDE8FC · Symbol ▲</code></div>
+    <div class="gkarte g-sie"><div class="gross g-sie g-sym">die → sie</div><code>#D7322E · hell #FCE0DE · Symbol ●</code></div>
+    <div class="gkarte g-es"><div class="gross g-es g-sym">das → es</div><code>#1E8A47 · hell #D9F1E1 · Symbol ■</code></div>
+  </div>
+  <p style="font-size:16px;color:var(--tinte-weich)">Kontrast auf Creme: Blau 5,1 : 1, Rot 4,5 : 1, Grün 4,1 : 1 – bei der Schriftgröße der Kinder (≥ 24 px fett) gut lesbar.</p>
+  <h3>Welt-Palette (Deko, Hintergrund, Bedienung)</h3>
+  <div class="raster" id="palette"></div>
+
+  <h2>3 · Schrift</h2>
+  <p><b>Andika</b> (SIL, Open Font License) – entwickelt für Leseanfänger: einstöckiges „a“, klar unterscheidbare I / l / 1, offene Formen. Liegt lokal in <code>/fonts</code> (woff2, Normal + Fett), kein Download zur Laufzeit.</p>
+  <div class="typo">
+    <div style="font-size:64px;font-weight:700;line-height:1.1">Titel 44–72 px fett</div>
+    <div style="font-size:32px">Aufgabentext 28–32 px: Der Hund bellt. <b class="g-er g-text">Er</b> ist braun.</div>
+    <div style="font-size:28px;font-weight:700">Knöpfe 28 px fett · Minimum Kinder 24 px</div>
+    <div style="font-size:18px">Lehrkraft-Bereich 18 px, Überschriften 21–30 px – am Laptop und iPad gut lesbar.</div>
+  </div>
+  <p>Touch-Ziele: Kinder 72 px (Spec: mindestens 64 px), Lehrkraft 48 px. Lückentexte mit großem Zeilenabstand (2,1), damit die Antwort-Knöpfe nicht kollidieren.</p>
+
+  <h2>4 · Maskottchen „Stellvertreter“</h2>
+  <p><b>Eine freundliche Vogelscheuche</b> – im Spiel immer „<b class="g-er g-text">der</b> Stellvertreter“, also <b class="g-er g-text">er</b>. Eine Vogelscheuche steht auf dem Feld <i>stellvertretend</i> für den Bauern – genau so, wie <b class="g-er g-text">er</b>, <b class="g-sie g-text">sie</b>, <b class="g-es g-text">es</b> für ein Nomen stehen. Das kann die Lehrerin in der Stunde als Bild nutzen: „Der Stellvertreter steht für den Bauern. Das Pronomen steht für das Tier.“ Und sie kann sich selbst vorstellen: „Ich bin <b class="g-er g-text">der</b> Stellvertreter – also <b class="g-er g-text">er</b>!“</p>
+  <p>Aussehen: Strohhut (Sonnengelb, oranges Band), Gesicht aus Jute mit Knopfaugen und gesticktem Lächeln, violettes Flickenhemd mit orangem Flicken, gelbe Arbeitshandschuhe, Holzpfahl. Er trägt bewusst <b>keine</b> Grammatik-Farbe, damit sie nie mit einer Antwort verwechselt wird. Als SVG gezeichnet, Zustände wechseln nur Augen, Mund und Arme – alle Animationen über <code>transform</code>.</p>
+  <div class="zustaende" id="zustaende"></div>
+  <p>Er begleitet jeden Kinder-Screen. Beim ersten Öffnen einer Aufgabe erscheint ein großer ▶-Knopf (iPads spielen Ton erst nach einem Tipp ab); danach spricht er die Erklärung und eine <b>Zeige-Hand macht ein Beispiel vor</b> – einmal mit Ziehen, einmal mit Antippen. Über „?“ jederzeit wiederholbar. Nach 20 s ohne Eingabe zeigt er auf die Vorlese-Taste.</p>
+
+  <h3>Die Tiere</h3>
+  <div class="tiere" id="tiere"></div>
+  <p style="font-size:16px;color:var(--tinte-weich)">Farbregel-Anpassungen: Ente gelb (keine grüne Stockente), Hahnenkamm koralle-orange statt rot, kein Teich-Blau, Schwein in hellem Rosa.</p>
+
+  <h2>5 · Belohnungssystem</h2>
+  <p>Jede Belohnung wiederholt den Lernstoff: Das Tier sagt seinen Artikel und sein Pronomen, Funken haben die Pronomen-Farbe, beim Fest zeigt jedes Tier sein Pronomen-Schild.</p>
+  <table>
+    <tr><th>Stufe</th><th>Wann</th><th>Was passiert</th><th>Dauer</th></tr>
+    <tr><td><b>Mikro</b></td><td>jede richtige Antwort</td><td>Sortieren: Karte fliegt ins Haus, Haus hüpft, Tier schaut aus dem Fenster, Pronomen-Schild leuchtet, leiser Ton. Sonst: Wort ploppt farbig ein, Funken in Pronomen-Farbe. Maskottchen freut sich, wechselnde Lob-Sätze mit dem Inhalt („Genau! Der Hund – er!“)</td><td>≤ 0,8 s, blockiert nichts</td></tr>
+    <tr><td><b>Meso</b></td><td>Aufgabe geschafft</td><td>Ein neues Tier läuft in „Mein Bauernhof“ ein: „Ich bin <b class="g-er g-text">der</b> Esel – also <b class="g-er g-text">ER</b>!“ Im Bauernhof ist jedes Tier antippbar (Geräusch + Satz).</td><td>ca. 2 s</td></tr>
+    <tr><td><b>Makro</b></td><td>Stufe geschafft</td><td>Hoffest: Tiere tanzen und zeigen ihr Pronomen, Konfetti in Gelb/Orange, Abzeichen „Pronomen-Profi ⭐⭐“ im Regal.</td><td>≤ 3 s, Tipp überspringt</td></tr>
+    <tr><td><b>Stempel</b></td><td>Lehrerin gibt Freitext frei</td><td>Großer Stempel „Super gemacht!“ (Tinte Violett), danach zieht das goldene Huhn ein: „Ich bin <b class="g-es g-text">das</b> goldene Huhn – also <b class="g-es g-text">ES</b>!“</td><td>ca. 2,5 s</td></tr>
+  </table>
+  <h3>Regeln</h3>
+  <ul>
+    <li>Fehler: Maskottchen denkt nach, Karte wackelt sanft, Satz wird nochmal vorgelesen. Kein Rot, kein Minus, kein Fehler-Ton.</li>
+    <li>Nach dem 2. Fehlversuch: Farb-Hinweis (das richtige Haus leuchtet, der Artikel pulsiert).</li>
+    <li>Falsch beantwortete Aufgaben kommen am Ende der Runde noch einmal (ein Heuballen mehr) – Raten lohnt sich nicht.</li>
+    <li>Erfolg im 2. Versuch oder mit Hinweis = gleiche Belohnung. Belohnung pro gelöster Aufgabe, nicht pro Tipp.</li>
+    <li>Keine Punkte, keine Zeit, keine Ranglisten. Fortschritt nur als Heuballen der eigenen Runde.</li>
+    <li>Ruhiger Modus: keine Effekttöne, kein Konfetti, Fest 1 s – Vorlesen bleibt.</li>
+  </ul>
+
+  <h2>6 · Entscheidungen, die ich getroffen habe – bitte prüfen</h2>
+  <div class="frage"><b>Vogelscheuche als Maskottchen.</b> Alternative wäre z. B. ein Hütehund – der ist aber selbst ein Tier aus dem Lernstoff (der Hund → er) und würde ihn doppeln.</div>
+  <div class="frage"><b>Hahnenkamm orange statt rot.</b> Das Rätsel sagt „Er hat einen roten Kamm.“ Vorschlag: Rätsel so lassen (Kinder kennen den roten Kamm), das Bild aber in Koralle-Orange – oder den Rätseltext zu „Er hat einen Kamm auf dem Kopf.“ ändern?</div>
+  <div class="frage"><b>Lehrerin-Stempel in Violett statt Rot</b>, Hinweise im Lehrkraft-Bereich in Orange/Violett – Rot ist für „die/sie“ reserviert.</div>
+  <div class="frage"><b>Farbhilfe aus = auch Symbole aus.</b> Ab Stufe 2 können Kinder die Farbhilfe abschalten; dann verschwinden auch ▲ ● ■ (sonst wäre es weiter eine Hilfe).</div>
+  <div class="frage"><b>Lückentext-Editor:</b> Die Lehrerin schreibt den Text <i>mit</i> Pronomen und tippt sie an. Sie kann auch eine wiederholte Nomen-Gruppe („Der Hund“ im 2. Satz) antippen – dann wird sie zur Lücke mit „Er“. Die erste Nennung ist geschützt. Als Bezug zählt das Nomen mit der/die/das <b>am Satzanfang</b> – so wird „in der Sonne“ nicht für ein Tier gehalten.</div>
+
+  <h2>7 · Offene Fragen</h2>
+  <div class="frage"><b>Tiergeräusche:</b> In den Mockups spricht die Sprachausgabe „Wau wau!“. Für die App: (a) frei lizenzierte Aufnahmen (CC0) in <code>/audio</code>, (b) selbst aufnehmen (Lehrerin/Klasse), oder (c) bei der Sprachausgabe bleiben?</div>
+  <div class="frage"><b>Emoji-Auswahl im Editor:</b> Viele Emojis sind blau, rot oder grün (🐸 🍎 🌳). Vorschlag: eine feste, geprüfte Auswahl von ca. 40 Emojis statt der ganzen Emoji-Tastatur.</div>
+  <div class="frage"><b>Entwicklungsrechner:</b> Hier sind weder Node.js noch Python installiert. Für die geforderten Tests (<code>node --test</code>, Playwright) und den lokalen Start (<code>python3 -m http.server</code>) wird beides gebraucht – das kläre ich im technischen Plan.</div>
+</div>
+
+<script src="shared.js"></script>
+<script>
+  document.getElementById("kopf-figur").innerHTML = BH.maskottchen("freut");
+  const ZUSTAENDE = [
+    ["neutral", "neutral", "Wiegt sich sanft, blinzelt alle paar Sekunden. Leerlauf."],
+    ["freut", "freut sich", "Augen lachen, Arme hoch, nickt. Bei jeder richtigen Antwort."],
+    ["denkt", "denkt nach", "Schaut nach oben, Hand am Kinn, Denkblase. Nach Fehlern – nie traurig."],
+    ["feiert", "feiert", "Hüpft, der Hut fliegt. Tier zieht ein, Hoffest, Stempel."],
+    ["erklaert", "erklärt", "Zeigt mit dem Handschuh, spricht. Demo, Hilfe, 20-s-Hinweis."],
+  ];
+  document.getElementById("zustaende").innerHTML = ZUSTAENDE.map(([z, name, text]) =>
+    `<div class="zustand">${BH.maskottchen(z)}<b>${name}</b>${text}</div>`).join("");
+
+  const PALETTE = [
+    ["Creme", "#FFF6E3", "Hintergrund"], ["Papier", "#FFFDF8", "Karten, Blasen"], ["Stroh", "#F6E3B4", "Boden, leere Felder"],
+    ["Stroh dunkel", "#E8C97E", "Linien, Platzhalter"], ["Sonnengelb", "#FFC23D", "Hauptknopf, Sterne"], ["Sonne hell", "#FFE7A3", "Hervorhebung, Fenster"],
+    ["Orange", "#F28A2E", "Akzent, Dach Scheune"], ["Orange dunkel", "#C9661A", "Warn-Hinweis Lehrkraft"], ["Pfirsich", "#FBD3B0", "Himmel"],
+    ["Holz", "#A86B3C", "Zaun, Türen"], ["Holz dunkel", "#6B4226", "Überschriften"], ["Tinte", "#3E2A1C", "Text, Konturen"],
+    ["Violett", "#8E75C9", "Maskottchen-Hemd"], ["Violett dunkel", "#6A52A8", "Lehrkraft-Hauptknopf, Stempel"], ["Violett hell", "#ECE5F8", "Lehrkraft-Auswahl"],
+  ];
+  document.getElementById("palette").innerHTML = PALETTE.map(([n, h, z]) =>
+    `<div class="farbe"><i style="background:${h}"></i><div><b>${n}</b><br><code>${h}</code><br>${z}</div></div>`).join("");
+
+  document.getElementById("tiere").innerHTML = Object.entries(BH.TIERE).map(([k, t]) => {
+    const g = BH.GRAMMATIK[t.artikel];
+    return `<figure>${BH.tierKopf(k)}<figcaption><b class="${g.klasse} g-text">${t.artikel}</b> ${t.wort}</figcaption></figure>`;
+  }).join("");
+</script>
+</body>
+</html>

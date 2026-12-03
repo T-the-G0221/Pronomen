@@ -1,0 +1,114 @@
+// Maskottchen „der Stellvertreter“ (Vogelscheuche), Pronomen-Häuser und Icons.
+
+import { K } from "./tiere.js";
+
+/* ---------------- Maskottchen ---------------- */
+export const ZUSTAENDE = Object.freeze(["neutral", "freut", "denkt", "feiert", "erklaert"]);
+
+export function maskottchen(zustand = "neutral", klasse = "") {
+  const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="12" fill="#FFC23D" ${K}/>
+    <path d="M${x - 9} ${y + 8} l-6 8 M${x} ${y + 11} l0 9 M${x + 9} ${y + 8} l6 8" stroke="#E8C97E" stroke-width="4" stroke-linecap="round"/>`;
+  const arm = (d) => `<path d="${d}" fill="none" stroke="#3E2A1C" stroke-width="27" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#8E75C9" stroke-width="19" stroke-linecap="round"/>`;
+  return `<svg class="maskottchen ${klasse}" data-zustand="${zustand}" viewBox="0 0 200 270" role="img" aria-label="Der Stellvertreter">
+  <g class="figur">
+    <rect x="93" y="160" width="14" height="104" rx="6" fill="#A86B3C" ${K}/>
+    <g class="z z-denkt denkblase" fill="#FFFDF8" ${K} stroke-width="3.5">
+      <circle cx="150" cy="44" r="6"/><circle cx="164" cy="28" r="9"/><circle cx="182" cy="8" r="13"/>
+    </g>
+    <g class="z z-neutral">${arm("M64 150 L22 152")}${arm("M136 150 L178 152")}${hand(18, 152)}${hand(182, 152)}</g>
+    <g class="z z-freut">${arm("M64 150 L26 118")}${arm("M136 150 L174 118")}${hand(22, 114)}${hand(178, 114)}</g>
+    <g class="z z-feiert">${arm("M64 148 L36 84")}${arm("M136 148 L164 84")}${hand(34, 78)}${hand(166, 78)}</g>
+    <g class="z z-denkt">${arm("M64 150 L30 178")}${arm("M136 150 Q168 156 132 132")}${hand(26, 182)}${hand(128, 130)}</g>
+    <g class="z z-erklaert">${arm("M64 150 L30 178")}${hand(26, 182)}
+      <g class="zeigearm">${arm("M136 150 L184 126")}
+        <rect x="186" y="112" width="22" height="10" rx="5" transform="rotate(-26 186 112)" fill="#FFC23D" ${K} stroke-width="3.5"/>
+        ${hand(186, 124)}</g></g>
+    <path d="M60 138 Q100 126 140 138 L134 214 Q100 222 66 214 Z" fill="#8E75C9" ${K}/>
+    <rect x="76" y="168" width="22" height="20" rx="3" transform="rotate(-8 87 178)" fill="#F28A2E" ${K} stroke-width="3.5"/>
+    <path d="M80 172 l4 4 M90 170 l4 4" stroke="#3E2A1C" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="116" cy="160" r="4" fill="#FFC23D" ${K} stroke-width="2.5"/>
+    <circle cx="114" cy="184" r="4" fill="#FFC23D" ${K} stroke-width="2.5"/>
+    <path d="M70 212 l-6 16 M82 216 l-2 16 M100 218 l0 16 M118 216 l2 16 M130 212 l6 16" stroke="#E8C97E" stroke-width="5" stroke-linecap="round"/>
+    <path d="M60 86 l-8 10 M62 104 l-10 6 M140 86 l8 10 M138 104 l10 6" stroke="#E8C97E" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="100" cy="96" r="42" fill="#EBC88E" ${K}/>
+    <path d="M70 124 Q100 140 130 124" fill="none" stroke="#C9A066" stroke-width="3" stroke-dasharray="5 5"/>
+    <circle cx="74" cy="110" r="8" fill="#F4A36B" opacity=".55"/><circle cx="126" cy="110" r="8" fill="#F4A36B" opacity=".55"/>
+    <g class="z z-neutral z-erklaert"><g class="augen-blinzeln">
+      <circle cx="84" cy="92" r="7" fill="#3E2A1C"/><circle cx="116" cy="92" r="7" fill="#3E2A1C"/>
+      <circle cx="86" cy="89" r="2.2" fill="#fff"/><circle cx="118" cy="89" r="2.2" fill="#fff"/></g></g>
+    <g class="z z-freut z-feiert"><path d="M76 94 Q84 84 92 94 M108 94 Q116 84 124 94" fill="none" ${K} stroke-width="5"/></g>
+    <g class="z z-denkt"><circle cx="88" cy="86" r="7" fill="#3E2A1C"/><circle cx="120" cy="86" r="7" fill="#3E2A1C"/>
+      <circle cx="90" cy="83" r="2.2" fill="#fff"/><circle cx="122" cy="83" r="2.2" fill="#fff"/>
+      <path d="M78 74 Q86 70 94 74" fill="none" ${K} stroke-width="3.5"/></g>
+    <g class="z z-neutral"><path d="M84 112 Q100 124 116 112" fill="none" ${K}/>
+      <path d="M88 112 l2 5 M100 117 l0 5 M112 112 l-2 5" stroke="#3E2A1C" stroke-width="2.5" stroke-linecap="round"/></g>
+    <g class="z z-freut"><path d="M80 108 Q100 132 120 108 Z" fill="#3E2A1C" ${K}/><path d="M90 120 Q100 116 110 120 Q100 128 90 120 Z" fill="#F28A2E"/></g>
+    <g class="z z-feiert"><ellipse cx="100" cy="116" rx="17" ry="13" fill="#3E2A1C"/><path d="M89 122 Q100 115 111 122 Q100 130 89 122 Z" fill="#F28A2E"/></g>
+    <g class="z z-denkt"><path d="M90 116 Q96 112 102 116 Q108 120 112 114" fill="none" ${K}/></g>
+    <g class="z z-erklaert"><ellipse cx="100" cy="114" rx="10" ry="8" fill="#3E2A1C"/></g>
+    <g class="hut">
+      <path d="M68 58 Q70 22 100 20 Q130 22 132 58 Z" fill="#FFC23D" ${K}/>
+      <path d="M69 50 Q100 42 131 50 L132 58 Q100 50 68 58 Z" fill="#F28A2E" ${K} stroke-width="3.5"/>
+      <ellipse cx="100" cy="60" rx="64" ry="13" fill="#FFC23D" ${K}/>
+      <path d="M50 62 l-6 6 M150 62 l6 6 M80 70 l-2 8 M120 70 l2 8" stroke="#E8C97E" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>`;
+}
+
+/* ---------------- Pronomen-Haus (viewBox 0 0 160 150) ---------------- */
+export function haus(pronomen) {
+  const sym = {
+    er: `<path d="M80 30 L92 52 L68 52 Z" fill="#FFFDF8"/>`,
+    sie: `<circle cx="80" cy="44" r="10" fill="#FFFDF8"/>`,
+    es: `<rect x="70" y="34" width="20" height="20" rx="2" fill="#FFFDF8"/>`,
+  }[pronomen];
+  return `<svg class="haus-svg" viewBox="0 0 160 150" aria-hidden="true">
+    <rect x="24" y="62" width="112" height="82" rx="10" fill="#FFFDF8" ${K}/>
+    <rect x="34" y="76" width="30" height="28" rx="8" fill="#FFE7A3" ${K}/>
+    <rect x="96" y="76" width="30" height="28" rx="8" fill="#FFE7A3" ${K}/>
+    <path d="M96 90 L126 90 M111 76 L111 104" stroke="#3E2A1C" stroke-width="3"/>
+    <rect x="66" y="98" width="28" height="46" rx="13" fill="#A86B3C" ${K}/>
+    <circle cx="87" cy="122" r="2.5" fill="#3E2A1C"/>
+    <path class="dach" d="M8 72 L80 12 L152 72 Z" style="fill: var(--${pronomen})" ${K} stroke-width="5"/>
+    ${sym}
+  </svg>`;
+}
+
+/* ---------------- Icons ---------------- */
+export const ICON = {
+  lautsprecher: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18 H16 L27 9 V39 L16 30 H8 Z" fill="#FFC23D" ${K} stroke-width="3.5"/><path d="M33 17 Q38 24 33 31 M38 12 Q46 24 38 36" fill="none" ${K} stroke-width="3.5"/></svg>`,
+  tonAus: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18 H16 L27 9 V39 L16 30 H8 Z" fill="#E8C97E" ${K} stroke-width="3.5"/><path d="M34 18 L44 30 M44 18 L34 30" ${K} stroke-width="3.5"/></svg>`,
+  hilfe: `<svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="35" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="34" fill="#3E2A1C">?</text></svg>`,
+  heim: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24 L24 10 L40 24" fill="none" ${K} stroke-width="4"/><path d="M13 22 V38 H35 V22" fill="#FFE7A3" ${K} stroke-width="3.5"/><rect x="20" y="28" width="8" height="10" fill="#A86B3C" ${K} stroke-width="3"/></svg>`,
+  weiter: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 10 L36 24 L14 38 Z" fill="#3E2A1C" stroke="#3E2A1C" stroke-width="3" stroke-linejoin="round"/></svg>`,
+  nochmal: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M36 16 A14 14 0 1 0 38 30" fill="none" ${K} stroke-width="4.5"/><path d="M38 6 L38 18 L26 18" fill="none" ${K} stroke-width="4.5"/></svg>`,
+  stern: (aktiv = true) => `<svg class="stern" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 L29.5 17.5 L43 18.8 L32.8 27.8 L35.8 41 L24 34 L12.2 41 L15.2 27.8 L5 18.8 L18.5 17.5 Z" fill="${aktiv ? "#FFC23D" : "#F6E3B4"}" ${K} stroke-width="3.5"/></svg>`,
+  schloss: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 22 V16 a8 8 0 0 1 16 0 V22" fill="none" stroke="#7A6250" stroke-width="4"/><rect x="11" y="22" width="26" height="18" rx="4" fill="#E8C97E" stroke="#7A6250" stroke-width="3.5"/></svg>`,
+  scheune: `<svg viewBox="0 0 120 110" aria-hidden="true">
+    <path d="M10 52 L60 12 L110 52 Z" fill="#F28A2E" ${K}/>
+    <rect x="20" y="48" width="80" height="56" rx="4" fill="#A86B3C" ${K}/>
+    <path d="M28 60 V100 M40 60 V100 M80 60 V100 M92 60 V100" stroke="#6B4226" stroke-width="3"/>
+    <rect x="44" y="64" width="32" height="40" fill="#FFE7A3" ${K} stroke-width="4"/>
+    <path d="M44 64 L76 104 M76 64 L44 104" ${K} stroke-width="4"/>
+    <circle cx="60" cy="36" r="7" fill="#FFE7A3" ${K} stroke-width="3.5"/></svg>`,
+  hand: `<svg class="zeigehand" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M26 6 Q32 4 33 10 L34 28 Q40 24 44 28 Q50 26 52 32 Q58 32 58 40 L56 50 Q52 60 40 60 L30 60 Q20 58 16 48 L10 36 Q8 30 14 30 Q18 30 22 36 L24 10 Q24 6 26 6 Z" fill="#FFFDF8" ${K} stroke-width="3.5"/>
+    <path d="M34 28 L34 38 M44 28 L44 38" ${K} stroke-width="3"/></svg>`,
+  luecke: `<svg viewBox="0 0 130 100" aria-hidden="true">
+    <rect x="8" y="12" width="114" height="76" rx="12" fill="#FFFDF8" ${K}/>
+    <path d="M22 34 H74 M22 66 H44 M86 66 H108" stroke="#3E2A1C" stroke-width="6" stroke-linecap="round"/>
+    <rect x="50" y="54" width="30" height="24" rx="8" fill="#FFE7A3" stroke="#3E2A1C" stroke-width="3.5" stroke-dasharray="6 5"/></svg>`,
+  raetsel: `<svg viewBox="0 0 130 100" aria-hidden="true">
+    <circle cx="65" cy="52" r="42" fill="#FFE7A3" ${K}/>
+    <text x="65" y="76" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="70" fill="#6A52A8">?</text></svg>`,
+  stift: `<svg viewBox="0 0 130 100" aria-hidden="true">
+    <rect x="14" y="20" width="76" height="70" rx="8" fill="#FFFDF8" ${K}/>
+    <path d="M26 40 H76 M26 56 H70 M26 72 H58" stroke="#E8C97E" stroke-width="5" stroke-linecap="round"/>
+    <g transform="rotate(35 92 46)">
+      <rect x="82" y="2" width="20" height="66" rx="4" fill="#FFC23D" ${K}/>
+      <rect x="82" y="2" width="20" height="12" rx="4" fill="#F28A2E" ${K}/>
+      <path d="M82 68 L92 86 L102 68 Z" fill="#F6E3B4" ${K}/>
+    </g></svg>`,
+};

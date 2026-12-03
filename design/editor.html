@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lückentext erstellen – Lehrkraft (Mockup)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Lehrkraft-Bereich: gleiche Palette, ruhiger, sachlicher */
+  body { font-size: 18px; background: var(--creme); min-height: 100dvh; -webkit-user-select: none; user-select: none; }
+  .kopf {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 12px 24px; background: var(--papier); border-bottom: 2px solid #E8D9BF;
+  }
+  .kopf .bereich { font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 8px; }
+  .kopf .bereich svg { width: 28px; height: 28px; }
+  .pfad { color: var(--tinte-weich); flex: 1; }
+  .pfad a { color: inherit; }
+  .k-knopf {
+    font: inherit; font-size: 18px; min-height: 48px; padding: 0 18px; border-radius: 12px; cursor: pointer;
+    border: 2px solid var(--tinte-weich); background: var(--papier); color: var(--tinte);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .k-knopf:hover { background: var(--creme); }
+  .k-knopf--haupt { background: var(--violett-dunkel); border-color: var(--violett-dunkel); color: #fff; font-weight: 700; }
+  .k-knopf--haupt:hover { background: var(--violett); }
+  .k-knopf--klein { min-height: 40px; font-size: 16px; padding: 0 12px; }
+
+  .rahmen { display: grid; grid-template-columns: 230px minmax(0, 1fr) 360px; gap: 24px; padding: 24px; max-width: 1500px; margin: 0 auto; }
+  .seite nav { display: flex; flex-direction: column; gap: 4px; }
+  .seite a {
+    display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px;
+    color: var(--tinte); text-decoration: none; min-height: 48px;
+  }
+  .seite a.aktiv { background: var(--violett-hell); font-weight: 700; }
+  .seite a .zahl { background: var(--orange); color: #fff; border-radius: 999px; padding: 0 10px; font-weight: 700; font-size: 16px; }
+  .merke { margin-top: 20px; padding: 14px; border-radius: 12px; background: var(--sonne-hell); font-size: 16px; line-height: 1.4; }
+
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  .unter { color: var(--tinte-weich); margin: 0 0 18px; }
+  .karte-l { background: var(--papier); border: 2px solid #E8D9BF; border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+  .karte-l h2 { font-size: 21px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  .karte-l h2 .nr { width: 32px; height: 32px; border-radius: 50%; background: var(--violett-dunkel); color: #fff; display: grid; place-items: center; font-size: 18px; flex: none; }
+  .karte-l .hilfe { color: var(--tinte-weich); margin: 0 0 12px; font-size: 16px; }
+  label.feld { display: block; font-weight: 700; margin-bottom: 6px; }
+  input[type=text], textarea {
+    width: 100%; font: inherit; font-size: 20px; padding: 12px 14px; border-radius: 12px;
+    border: 2px solid #D9C7A6; background: #fff; color: var(--tinte);
+  }
+  textarea { min-height: 150px; line-height: 1.5; resize: vertical; }
+  input:focus, textarea:focus { outline: 3px solid var(--violett); outline-offset: 1px; }
+  .zeile { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-end; }
+  .zeile > div { flex: 1; min-width: 220px; }
+  .stufen { display: flex; border: 2px solid #D9C7A6; border-radius: 12px; overflow: hidden; }
+  .stufen button { flex: 1; font: inherit; min-height: 50px; border: 0; background: #fff; cursor: pointer; border-right: 2px solid #D9C7A6; }
+  .stufen button:last-child { border-right: 0; }
+  .stufen button.an { background: var(--violett-hell); font-weight: 700; }
+
+  .woerter { font-size: 22px; line-height: 2.4; padding: 10px 14px; background: #fff; border: 2px solid #D9C7A6; border-radius: 12px; min-height: 120px; }
+  .wort-tipp { cursor: pointer; border-radius: 8px; padding: 2px 4px; border-bottom: 3px dotted var(--holz); }
+  .wort-tipp:hover { background: var(--sonne-hell); }
+  .wort-erst { cursor: pointer; border-radius: 8px; padding: 2px 2px; }
+  .wort-erst:hover { background: var(--creme); }
+  .luecke {
+    display: inline-flex; align-items: center; gap: 6px; padding: 0 4px 0 12px; margin: 0 2px;
+    border-radius: 10px; border: 3px dashed var(--g); background: var(--g-hell); line-height: 1.6; cursor: pointer;
+  }
+  .luecke .richtig { color: var(--g); font-weight: 700; }
+  .luecke s { color: var(--tinte-weich); font-size: 17px; }
+  .luecke .falsch {
+    font: inherit; font-size: 15px; border: 1px solid var(--tinte-weich); background: #fff; border-radius: 8px; padding: 0 8px; cursor: pointer; line-height: 1.8;
+  }
+  .werkzeuge { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .erkannt { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 16px; color: var(--tinte-weich); }
+  .erkannt span.chip { border-radius: 999px; padding: 2px 12px; background: var(--g-hell); border: 2px solid var(--g); color: var(--tinte); }
+
+  .hinweise { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .hinweise li { display: flex; gap: 10px; padding: 10px 12px; border-radius: 10px; line-height: 1.4; }
+  .hinweise li::before { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; font-size: 15px; }
+  .hinweise li.warn { background: #FDEBD8; } .hinweise li.warn::before { content: "!"; background: var(--orange-dunkel); }
+  .hinweise li.info { background: var(--violett-hell); } .hinweise li.info::before { content: "i"; background: var(--violett-dunkel); }
+  .hinweise li.gut { background: var(--sonne-hell); } .hinweise li.gut::before { content: "✓"; background: var(--holz); }
+
+  .rechts { position: sticky; top: 16px; align-self: start; display: flex; flex-direction: column; gap: 18px; }
+  .vorschau {
+    border: 2px solid #E8D9BF; border-radius: 16px; background: var(--creme); padding: 14px; font-size: 20px; line-height: 2;
+    max-height: 300px; overflow: auto;
+  }
+  .vorschau .lk { display: inline-block; min-width: 54px; border-bottom: 3px dashed var(--tinte); text-align: center; color: transparent; line-height: 1.3; }
+  .qr-meter .balken { height: 14px; border-radius: 999px; background: #EFE4CF; overflow: hidden; margin: 8px 0 4px; }
+  .qr-meter .balken i { display: block; height: 100%; background: var(--holz); border-radius: 999px; transition: width .3s; }
+  .qr-meter .text { font-size: 16px; color: var(--tinte-weich); }
+  .aktionen { display: flex; flex-direction: column; gap: 10px; }
+  .aktionen .k-knopf { justify-content: center; min-height: 56px; font-size: 19px; }
+
+  .toast { position: fixed; left: 50%; top: 20px; transform: translateX(-50%); background: var(--tinte); color: var(--papier); padding: 12px 20px; border-radius: 12px; z-index: 900; }
+  .toast[hidden] { display: none; }
+
+  /* --- „Als Kind testen“ – Vollbild in Kinder-Optik --- */
+  .test { position: fixed; inset: 0; z-index: 500; background: var(--creme); display: flex; flex-direction: column; font-size: var(--fs-kind); }
+  .test[hidden] { display: none; }
+  .test .band { background: var(--violett-dunkel); color: #fff; font-size: 17px; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .test .band button { font: inherit; font-size: 17px; background: #fff; color: var(--tinte); border: 0; border-radius: 8px; padding: 6px 14px; cursor: pointer; min-height: 40px; }
+  .test .buehne { flex: 1; overflow: auto; padding: 24px; display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: start; max-width: 1100px; margin: 0 auto; width: 100%; }
+  .test .maskottchen { width: 150px; height: 200px; }
+  .test .oben { display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 12px; align-items: center; }
+  .schalter { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; background: var(--papier); border: 3px solid var(--tinte); border-radius: 999px; padding: 6px 16px 6px 8px; cursor: pointer; min-height: 64px; }
+  .schalter i { width: 52px; height: 30px; border-radius: 999px; background: var(--stroh); border: 3px solid var(--tinte); position: relative; }
+  .schalter i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--papier); border: 2px solid var(--tinte); transition: transform .2s; }
+  .schalter.an i { background: var(--sonne); } .schalter.an i::after { transform: translateX(22px); }
+  .satz { display: flex; align-items: flex-start; gap: 14px; background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 14px; box-shadow: var(--schatten-tief); }
+  .satz .knopf { width: 64px; min-width: 64px; height: 64px; min-height: 64px; flex: none; }
+  .satz .text { line-height: 2.1; flex: 1; }
+  .kl { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; gap: 6px; margin: 0 4px; }
+  .kl .feld { min-width: 90px; min-height: 48px; border: 4px dashed var(--tinte-weich); border-radius: 14px; display: grid; place-items: center; padding: 0 10px; line-height: 1.2; }
+  .kl .wahl { display: flex; gap: 8px; }
+  .kl .wahl button {
+    min-width: 96px; min-height: 64px; font: inherit; font-weight: 700; font-size: 26px; border-radius: 16px; cursor: pointer;
+    border: var(--kontur) solid var(--tinte); background: var(--papier); box-shadow: var(--schatten-tief);
+  }
+  .farbhilfe .kl .wahl button { color: var(--g); border-color: var(--g); background: var(--g-hell); }
+  .kl.geloest .feld { border-style: solid; border-color: var(--tinte); }
+  .farbhilfe .kl.geloest .feld { border-color: var(--g); background: var(--g-hell); }
+  .kl.geloest .feld b { color: var(--tinte); }
+  .farbhilfe .kl.geloest .feld b { color: var(--g); }
+  #test-saetze:not(.farbhilfe) .g-sym::before { content: none; }
+  .test .fertig { text-align: center; padding: 20px; background: var(--sonne-hell); border-radius: var(--radius); border: var(--kontur) solid var(--tinte); }
+
+  @media (max-width: 1200px) {
+    .rahmen { grid-template-columns: minmax(0, 1fr) 330px; }
+    .seite { grid-column: 1 / -1; }
+    .seite nav { flex-direction: row; flex-wrap: wrap; }
+    .merke { margin-top: 8px; }
+  }
+  @media (max-width: 860px) {
+    .rahmen { grid-template-columns: 1fr; padding: 16px; }
+    .rechts { position: static; }
+    .test .buehne { grid-template-columns: 1fr; }
+    .test .maskottchen { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="kopf">
+  <span class="bereich"><span id="schloss"></span>Lehrkraft-Bereich</span>
+  <span class="pfad"><a href="#">Aufgabenpakete</a> › <a href="#">Bauernhof (meine Kopie)</a> › Lückentext erstellen</span>
+  <button class="k-knopf" onclick="location.href='start.html'">Zurück zur Kinder-Ansicht</button>
+</header>
+
+<div class="rahmen">
+  <aside class="seite">
+    <nav>
+      <a href="#" class="aktiv">Aufgabenpakete</a>
+      <a href="#">Texte ansehen <span class="zahl">2</span></a>
+      <a href="#">Aufgaben verteilen</a>
+      <a href="#">Einstellungen</a>
+    </nav>
+    <div class="merke"><b>Gut zu wissen:</b> Neue Aufgaben kommen auf die Kinder-iPads, indem die Kinder in der App auf „Neue Aufgaben holen“ tippen und Ihren QR-Code scannen. Bitte keinen Link verschicken – der öffnet sich im falschen Programm.</div>
+  </aside>
+
+  <main>
+    <h1>Lückentext erstellen</h1>
+    <p class="unter">Die Kinder sehen Ihren Text mit Lücken und wählen pro Lücke zwischen zwei Wörtern.</p>
+
+    <section class="karte-l">
+      <div class="zeile">
+        <div>
+          <label class="feld" for="titel">Name der Aufgabe</label>
+          <input type="text" id="titel" value="Die Tiere auf dem Hof">
+        </div>
+        <div>
+          <span class="feld" style="font-weight:700;display:block;margin-bottom:6px">Für welche Kinder?</span>
+          <div class="stufen" id="stufen">
+            <button data-s="1">⭐</button><button data-s="2" class="an">⭐⭐</button><button data-s="3">⭐⭐⭐</button><button data-s="alle">Alle</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="karte-l">
+      <h2><span class="nr">1</span>Text schreiben</h2>
+      <p class="hilfe">Schreiben Sie ganz normal. Tipp: Nennen Sie jedes Tier einmal mit „der“, „die“ oder „das“ am Satzanfang.</p>
+      <textarea id="text" spellcheck="true">Der Hund wohnt auf dem Bauernhof. Er ist braun. Er bellt laut. Die Katze liegt in der Sonne. Sie ist müde. Sie schnurrt. Das Pferd steht im Stall. Es ist groß. Es frisst Heu.</textarea>
+    </section>
+
+    <section class="karte-l">
+      <h2><span class="nr">2</span>Lücken antippen</h2>
+      <p class="hilfe">Tippen Sie auf die Wörter mit gepunkteter Linie. Sie werden zur Lücke. Die zweite Auswahl für die Kinder schlägt die App vor – zum Ändern auf „oder: …“ tippen.</p>
+      <div class="woerter" id="woerter"></div>
+      <div class="werkzeuge">
+        <button class="k-knopf k-knopf--klein" id="alle">Alle „er/sie/es“ zu Lücken machen</button>
+        <button class="k-knopf k-knopf--klein" id="keine">Alle Lücken entfernen</button>
+      </div>
+      <div class="erkannt" id="erkannt"></div>
+    </section>
+
+    <section class="karte-l">
+      <h2>Hinweise</h2>
+      <ul class="hinweise" id="hinweise"></ul>
+    </section>
+  </main>
+
+  <aside class="rechts">
+    <section class="karte-l" style="margin:0">
+      <h2>So sieht es das Kind</h2>
+      <div class="vorschau" id="vorschau"></div>
+    </section>
+    <section class="karte-l qr-meter" style="margin:0">
+      <h2 id="qr-titel">Passt in einen QR-Code</h2>
+      <div class="balken"><i id="qr-balken"></i></div>
+      <div class="text" id="qr-text"></div>
+    </section>
+    <div class="aktionen">
+      <button class="k-knopf" id="testen">▶ Als Kind testen</button>
+      <button class="k-knopf k-knopf--haupt" id="speichern">Speichern</button>
+    </div>
+  </aside>
+</div>
+
+<div class="test" id="test" hidden>
+  <div class="band"><span>Testansicht – so sieht es ein Kind. Es wird nichts gespeichert.</span><button id="test-zu">Test beenden</button></div>
+  <div class="buehne">
+    <div id="test-figur"></div>
+    <div>
+      <div class="oben"><button class="schalter an" id="farbhilfe"><i></i>Farbhilfe</button></div>
+      <div id="test-saetze" class="farbhilfe"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<div class="mockup-hinweis">Mockup 4/4 · Lehrkraft-Editor · Text ändern (z. B. „Sie“→„Es“, „ihm“, „Mädchen“, „Die Hunde bellen.“) → Hinweise reagieren sofort</div>
+
+<script src="shared.js"></script>
+<script>
+  const $ = (s) => document.querySelector(s);
+  $("#schloss").innerHTML = BH.ICON.schloss;
+  $("#test-figur").innerHTML = BH.maskottchen("neutral");
+
+  const ARTIKEL = BH.GRAMMATIK;                     // der/die/das → er/sie/es
+  const PRONOMEN = ["er", "sie", "es"];
+  const FALSCH_VORSCHLAG = { er: "sie", sie: "es", es: "er" };
+  const NICHT_NOMINATIV = ["ihm", "ihn", "ihr", "ihnen"];
+  const MEHRZAHL = ["hunde", "katzen", "kühe", "pferde", "schweine", "schafe", "enten", "hähne", "esel", "tiere", "hühner", "kinder"];
+  const gross = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+
+  /* ---------- Text verstehen (ohne KI: feste, nachvollziehbare Regeln) ---------- */
+  function analysiere(text) {
+    const tokens = text.match(/[A-Za-zÄÖÜäöüß]+|[^A-Za-zÄÖÜäöüß]+/g) || [];
+    const istWort = (t) => /^[A-Za-zÄÖÜäöüß]/.test(t);
+    const elemente = [];          // {typ: 'text'|'gruppe'|'pronomen', von, bis, ...}
+    const hinweise = [];
+    const gesehen = {};
+    let satzanfang = true, satzNr = 1, letztesNomen = null;
+
+    for (let i = 0; i < tokens.length; i++) {
+      const t = tokens[i];
+      if (!istWort(t)) {
+        elemente.push({ typ: "text", von: i, bis: i });
+        if (/[.!?]/.test(t)) { satzanfang = true; satzNr++; }
+        continue;
+      }
+      const klein = t.toLowerCase();
+      const naechstes = tokens[i + 2];
+      // Nomen-Gruppe = Artikel + großgeschriebenes Wort AM SATZANFANG (das Subjekt).
+      // „in der Sonne“ zählt so nicht als Tier.
+      if (satzanfang && ARTIKEL[klein] && /^\s+$/.test(tokens[i + 1] || "") && naechstes && /^[A-ZÄÖÜ]/.test(naechstes)) {
+        const schluessel = naechstes.toLowerCase();
+        const g = { typ: "gruppe", von: i, bis: i + 2, artikel: klein, nomen: naechstes, satzNr,
+                    erste: !gesehen[schluessel], pronomen: ARTIKEL[klein].pronomen };
+        gesehen[schluessel] = true;
+        elemente.push(g);
+        letztesNomen = g;
+        if (schluessel === "mädchen") hinweise.push({ art: "warn", text: `Satz ${satzNr}: „das Mädchen“ ist eine Stolperfalle – man sagt meist „sie“, obwohl der Artikel „das“ ist. Für Klasse 2 besser ein anderes Wort wählen.` });
+        if (MEHRZAHL.includes(schluessel)) hinweise.push({ art: "warn", text: `Satz ${satzNr}: „${t} ${naechstes}“ sieht nach Mehrzahl aus. Die Kinder üben nur er, sie, es für EIN Tier.` });
+        i += 2;
+        satzanfang = false;
+        continue;
+      }
+      if (PRONOMEN.includes(klein)) {
+        const p = { typ: "pronomen", von: i, bis: i, wort: t, klein, bezug: letztesNomen, satzanfang, satzNr };
+        elemente.push(p);
+        if (!letztesNomen) {
+          hinweise.push({ art: "warn", text: `Satz ${satzNr}: Wer ist mit „${t}“ gemeint? Vorher wurde noch kein Tier mit der/die/das genannt.` });
+        } else if (letztesNomen.pronomen !== klein) {
+          hinweise.push({ art: "warn", text: `Satz ${satzNr}: „${t}“ passt nicht zu „${letztesNomen.artikel} ${letztesNomen.nomen}“. Gemeint ist wohl „${satzanfang ? gross(letztesNomen.pronomen) : letztesNomen.pronomen}“.` });
+        }
+        satzanfang = false;
+        continue;
+      }
+      if (NICHT_NOMINATIV.includes(klein)) {
+        hinweise.push({ art: "info", text: `Satz ${satzNr}: „${t}“ – das ist nicht Nominativ (nicht wer?/was?). Absichtlich? Die Kinder üben nur er, sie, es.` });
+      }
+      if (klein === "mädchen") hinweise.push({ art: "warn", text: `Satz ${satzNr}: „Mädchen“ ist eine Stolperfalle (das Mädchen → sie). Für Klasse 2 besser ein anderes Wort wählen.` });
+      else if (MEHRZAHL.includes(klein) && /^[A-ZÄÖÜ]/.test(t)) hinweise.push({ art: "warn", text: `Satz ${satzNr}: „${t}“ sieht nach Mehrzahl aus. Die Kinder üben nur er, sie, es für EIN Tier.` });
+      if (satzanfang && /^[A-ZÄÖÜ]/.test(t) && !ARTIKEL[klein] && /^[A-ZÄÖÜ]/.test(tokens[i + 2] || "") ) {
+        // z. B. „Ein Hund …“ oder „Dem Hund …“ → kein der/die/das
+        hinweise.push({ art: "info", text: `Satz ${satzNr}: „${t} ${tokens[i + 2]}“ – hier fehlt der/die/das. Ohne Artikel weiß die App nicht, ob er, sie oder es passt.` });
+      }
+      elemente.push({ typ: "text", von: i, bis: i });
+      satzanfang = false;
+    }
+    return { tokens, elemente, hinweise };
+  }
+
+  /* ---------- Zustand ---------- */
+  let analyse, luecken = new Map();   // Schlüssel: Token-Index → { falsch }
+  const textfeld = $("#text");
+
+  function lueckeAntwort(el) {
+    // Pronomen-Lücke: Antwort = das Pronomen; Nomen-Lücke (2. Nennung): Antwort = abgeleitetes Pronomen
+    const p = el.typ === "pronomen" ? el.klein : el.pronomen;
+    const anfang = el.typ === "pronomen" ? el.satzanfang : true;
+    return { richtig: p, anfang };
+  }
+
+  function aktualisiere() {
+    const alt = analyse;
+    analyse = analysiere(textfeld.value);
+    // Lücken behalten, wenn an derselben Stelle noch dasselbe Wort steht
+    const neu = new Map();
+    luecken.forEach((v, k) => {
+      const el = analyse.elemente.find((e) => e.von === k && e.typ !== "text");
+      if (el && alt && alt.tokens[k] === analyse.tokens[k]) neu.set(k, v);
+    });
+    luecken = neu;
+    zeichne();
+  }
+
+  function zeichne() {
+    const { tokens, elemente, hinweise } = analyse;
+    // Schritt 2: antippbare Wörter
+    const html = elemente.map((el) => {
+      const wort = tokens.slice(el.von, el.bis + 1).join("");
+      if (el.typ === "text") return wort.replace(/</g, "&lt;");
+      const l = luecken.get(el.von);
+      if (l) {
+        const { richtig, anfang } = lueckeAntwort(el);
+        const r = anfang ? gross(richtig) : richtig, f = anfang ? gross(l.falsch) : l.falsch;
+        const alt = el.typ === "gruppe" ? `<s>${wort}</s> ` : "";
+        return `<span class="luecke g-${richtig}" data-i="${el.von}" title="Antippen: Lücke entfernen">${alt}<span class="richtig g-${richtig} g-sym">${r}</span>` +
+               `<button class="falsch" data-wechsel="${el.von}" title="Zweite Auswahl ändern">oder: ${f} ▾</button></span>`;
+      }
+      if (el.typ === "gruppe" && el.erste) return `<span class="wort-erst" data-erst="${el.von}">${wort}</span>`;
+      return `<span class="wort-tipp" data-i="${el.von}">${wort}</span>`;
+    }).join("");
+    $("#woerter").innerHTML = html || '<span style="color:var(--tinte-weich)">Schreiben Sie oben einen Text …</span>';
+
+    // Erkannte Tiere
+    const tiere = elemente.filter((e) => e.typ === "gruppe" && e.erste);
+    $("#erkannt").innerHTML = tiere.length
+      ? "Die App hat erkannt: " + tiere.map((g) => `<span class="chip g-${g.pronomen}">${g.artikel} ${g.nomen} → <b class="g-${g.pronomen} g-text">${g.pronomen}</b></span>`).join("")
+      : "";
+
+    // Hinweise
+    const liste = [...hinweise];
+    if (!luecken.size) liste.push({ art: "info", text: "Noch keine Lücken. Tippen Sie in Schritt 2 auf Wörter mit gepunkteter Linie." });
+    if (!liste.length) liste.push({ art: "gut", text: `Alles passt: ${luecken.size} Lücken, alle Pronomen passen zum Tier, nur Nominativ.` });
+    $("#hinweise").innerHTML = liste.map((h) => `<li class="${h.art}">${h.text}</li>`).join("");
+
+    zeichneVorschau();
+    zeichneQr();
+  }
+
+  /* Sätze für die Kinder-Ansicht bauen */
+  function saetze() {
+    const { tokens, elemente } = analyse;
+    const ergebnis = [[]];
+    elemente.forEach((el) => {
+      const wort = tokens.slice(el.von, el.bis + 1).join("");
+      const l = luecken.get(el.von);
+      if (l) ergebnis.at(-1).push({ luecke: true, ...lueckeAntwort(el), falsch: l.falsch, id: el.von });
+      else ergebnis.at(-1).push({ text: wort });
+      if (el.typ === "text" && /[.!?]/.test(wort)) ergebnis.push([]);
+    });
+    return ergebnis.filter((s) => s.some((t) => t.luecke || (t.text && t.text.trim())));
+  }
+
+  function zeichneVorschau() {
+    $("#vorschau").innerHTML = saetze().map((s) =>
+      s.map((t) => t.luecke ? `<span class="lk">${t.richtig}</span>` : t.text).join("")
+    ).join(" ") || "–";
+  }
+
+  function zeichneQr() {
+    const paket = { schemaVersion: 1, titel: $("#titel").value, aufgaben: [{ typ: "lueckentext", text: textfeld.value, luecken: [...luecken] }] };
+    const roh = JSON.stringify(paket).length;
+    const geschaetzt = Math.round(roh * 0.6);      // grobe Schätzung für lz-string; echte Messung in der App
+    const grenze = 2300;
+    const anteil = Math.min(100, Math.round((geschaetzt / grenze) * 100));
+    $("#qr-balken").style.width = anteil + "%";
+    const passt = geschaetzt < grenze;
+    $("#qr-titel").textContent = passt ? "Passt in einen QR-Code ✓" : "Zu groß für einen QR-Code";
+    $("#qr-text").textContent = passt
+      ? `Das ganze Paket nutzt etwa ${anteil} % eines QR-Codes.`
+      : "Bitte als Datei verteilen (AirDrop) oder das Paket aufteilen.";
+  }
+
+  /* ---------- Interaktion Schritt 2 ---------- */
+  $("#woerter").addEventListener("click", (e) => {
+    const wechsel = e.target.closest("[data-wechsel]");
+    if (wechsel) {
+      e.stopPropagation();
+      const i = +wechsel.dataset.wechsel;
+      const el = analyse.elemente.find((x) => x.von === i);
+      const richtig = lueckeAntwort(el).richtig;
+      const andere = PRONOMEN.filter((p) => p !== richtig);
+      const l = luecken.get(i);
+      l.falsch = andere[(andere.indexOf(l.falsch) + 1) % andere.length];
+      return zeichne();
+    }
+    const erst = e.target.closest("[data-erst]");
+    if (erst) {
+      zeigeToast("Das ist die erste Nennung – sie bleibt stehen. Sonst weiß niemand, wer gemeint ist.");
+      return;
+    }
+    const w = e.target.closest("[data-i]");
+    if (!w) return;
+    const i = +w.dataset.i;
+    if (luecken.has(i)) luecken.delete(i);
+    else {
+      const el = analyse.elemente.find((x) => x.von === i);
+      luecken.set(i, { falsch: FALSCH_VORSCHLAG[lueckeAntwort(el).richtig] });
+    }
+    zeichne();
+  });
+  $("#alle").onclick = () => {
+    analyse.elemente.filter((e) => e.typ === "pronomen").forEach((el) => {
+      if (!luecken.has(el.von)) luecken.set(el.von, { falsch: FALSCH_VORSCHLAG[el.klein] });
+    });
+    zeichne();
+  };
+  $("#keine").onclick = () => { luecken.clear(); zeichne(); };
+  textfeld.addEventListener("input", aktualisiere);
+  $("#titel").addEventListener("input", zeichneQr);
+  document.querySelectorAll("#stufen button").forEach((b) => b.onclick = () => {
+    document.querySelectorAll("#stufen button").forEach((x) => x.classList.toggle("an", x === b));
+  });
+
+  let toastTimer;
+  function zeigeToast(t) {
+    const el = $("#toast");
+    el.textContent = t; el.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => (el.hidden = true), 3200);
+  }
+  $("#speichern").onclick = () => zeigeToast("Gespeichert. (Im Mockup wird nichts dauerhaft gespeichert.)");
+
+  /* ---------- „Als Kind testen“ ---------- */
+  const test = $("#test");
+  const testFigur = $("#test-figur");
+  $("#farbhilfe").onclick = (e) => {
+    const an = e.currentTarget.classList.toggle("an");
+    $("#test-saetze").classList.toggle("farbhilfe", an);
+  };
+  $("#test-zu").onclick = () => (test.hidden = true);
+  $("#testen").onclick = () => {
+    if (!luecken.size) return zeigeToast("Bitte zuerst mindestens eine Lücke antippen.");
+    test.hidden = false;
+    const liste = saetze();
+    let offen = liste.flat().filter((t) => t.luecke).length;
+    $("#test-saetze").innerHTML = liste.map((s, n) => {
+      const vorlese = s.map((t) => (t.luecke ? "…" : t.text)).join("");
+      const inhalt = s.map((t) => {
+        if (!t.luecke) return t.text;
+        const optionen = [t.richtig, t.falsch].sort((a, b) => PRONOMEN.indexOf(a) - PRONOMEN.indexOf(b));
+        return `<span class="kl g-${t.richtig}" data-richtig="${t.richtig}">
+          <span class="feld">&nbsp;</span>
+          <span class="wahl">${optionen.map((o) => `<button class="g-${o} g-sym" data-wahl="${o}">${t.anfang ? gross(o) : o}</button>`).join("")}</span>
+        </span>`;
+      }).join("");
+      return `<div class="satz"><button class="knopf knopf--rund" data-lies="${vorlese.replace(/"/g, "")}" aria-label="Satz vorlesen">${BH.ICON.lautsprecher}</button><div class="text">${inhalt}</div></div>`;
+    }).join("");
+
+    $("#test-saetze").onclick = (e) => {
+      const lies = e.target.closest("[data-lies]");
+      if (lies) return BH.sprich(lies.dataset.lies.replace(/…/g, " hmm "));
+      const b = e.target.closest("[data-wahl]");
+      if (!b) return;
+      const kl = b.closest(".kl");
+      if (b.dataset.wahl === kl.dataset.richtig) {
+        const wort = b.textContent;
+        kl.classList.add("geloest");
+        kl.querySelector(".feld").innerHTML = `<b class="ploppen">${wort}</b>`;
+        kl.querySelector(".wahl").remove();
+        const r = kl.getBoundingClientRect();
+        BH.funken(r.left + r.width / 2, r.top + 20, getComputedStyle(kl).getPropertyValue("--g"));
+        BH.ton("richtig");
+        BH.setZustand(testFigur, "freut", 900);
+        if (--offen === 0) setTimeout(() => {
+          const ganz = liste.map((s) => s.map((t) => (t.luecke ? (t.anfang ? gross(t.richtig) : t.richtig) : t.text)).join("")).join(" ");
+          $("#test-saetze").insertAdjacentHTML("beforeend",
+            `<div class="fertig ploppen"><b>Geschafft!</b> Jetzt ist die Geschichte nicht mehr langweilig.<br>
+             <button class="knopf knopf--haupt" style="margin-top:12px" data-lies="${ganz.replace(/"/g, "")}">${BH.ICON.lautsprecher} Ganze Geschichte</button></div>`);
+          BH.setZustand(testFigur, "feiert", 2500);
+          BH.ton("fertig");
+        }, 400);
+      } else {
+        BH.animiere(b, "wackeln");
+        BH.ton("hmm");
+        BH.setZustand(testFigur, "denkt", 1400);
+      }
+    };
+  };
+
+  aktualisiere();
+  // Für die Vorführung: zwei Lücken schon gesetzt
+  analyse.elemente.filter((e) => e.typ === "pronomen").slice(0, 2).forEach((el) => luecken.set(el.von, { falsch: FALSCH_VORSCHLAG[el.klein] }));
+  zeichne();
+</script>
+</body>
+</html>

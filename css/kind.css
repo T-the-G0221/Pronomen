@@ -1,0 +1,329 @@
+/* ==========================================================================
+   Kinder-Bereich
+   ========================================================================== */
+
+/* ---------- Start ---------- */
+.start {
+  min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto;
+  background: linear-gradient(180deg, var(--pfirsich) 0%, var(--creme) 55%);
+  position: relative; overflow-x: hidden;
+}
+.welt-boden { position: fixed; left: 0; right: 0; bottom: 0; height: 110px; background: var(--stroh); border-top: var(--kontur) solid var(--stroh-dunkel); z-index: 0; }
+.welt-zaun {
+  position: fixed; left: 0; right: 0; bottom: 88px; height: 70px; z-index: 0; opacity: .55;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, var(--holz) 46px 60px, transparent 60px 70px),
+    linear-gradient(transparent 18px, var(--holz) 18px 30px, transparent 30px 44px, var(--holz) 44px 56px, transparent 56px);
+}
+.welt-sonne { position: fixed; top: -60px; left: 50%; width: 220px; height: 220px; margin-left: -110px; border-radius: 50%; background: var(--sonne-hell); opacity: .8; z-index: 0; }
+.start > header, .start > main, .start > footer { position: relative; z-index: 1; }
+.start-leiste { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px 0; }
+.scheune-knopf {
+  display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--tinte);
+  background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius);
+  box-shadow: var(--schatten); padding: 6px 18px 6px 8px; font-size: 24px; font-weight: 700; min-height: var(--touch);
+}
+.scheune-knopf svg { width: 74px; height: 66px; }
+.scheune-knopf .anzahl { background: var(--sonne); border: 3px solid var(--tinte); border-radius: 999px; padding: 0 12px; font-size: 22px; }
+.scheune-knopf:active { transform: translateY(4px); box-shadow: var(--schatten-tief); }
+.start-mitte { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 8px 20px 20px; }
+.held { display: flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.held-figur { background: none; border: 0; padding: 0; cursor: pointer; }
+.held-figur .maskottchen { width: 170px; height: 230px; }
+.titel-block { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.start h1 { margin: 0; font-size: var(--fs-titel); line-height: 1; color: var(--holz-dunkel); text-shadow: 0 4px 0 var(--sonne-hell); }
+.pronomen-zeile { display: flex; gap: 14px; font-size: 36px; }
+.pronomen-zeile span { padding: 0 14px; border-radius: 999px; background: var(--g-hell); border: 3px solid var(--g); }
+.begruessung { margin-left: 18px; display: flex; align-items: center; gap: 12px; max-width: 520px; }
+.kacheln { display: grid; grid-template-columns: repeat(5, minmax(150px, 200px)); gap: 18px; justify-content: center; width: 100%; }
+.kachel {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 10px; background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius-l);
+  box-shadow: var(--schatten); cursor: pointer; min-height: 230px; transition: transform .12s;
+}
+.kachel:active { transform: translateY(4px) scale(.98); box-shadow: var(--schatten-tief); }
+.kachel .sterne { display: flex; height: 40px; align-items: center; }
+.kachel .sterne svg { width: 40px; height: 40px; }
+.kachel .bild { width: 130px; height: 100px; }
+.kachel .name { font-size: 28px; font-weight: 700; }
+.kachel .punkte { display: flex; gap: 6px; font-size: 18px; color: var(--tinte-weich); min-height: 20px; }
+.kachel .punkte i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--tinte); background: var(--stroh); }
+.kachel .punkte i.voll { background: var(--sonne); }
+.kachel--sonder { background: var(--violett-hell); }
+.kachel--bald { opacity: .55; }
+.abzeichen {
+  position: absolute; top: -16px; right: -12px; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--sonne); border: var(--kontur) solid var(--tinte); display: grid; place-items: center;
+  font-size: 26px; font-weight: 700; box-shadow: var(--schatten-tief); transform: rotate(10deg);
+}
+.start-fuss { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 20px 20px; }
+.paketname { font-size: 18px; color: var(--tinte-weich); }
+.schloss { display: block; width: 52px; height: 52px; opacity: .55; }
+.schloss svg { width: 100%; height: 100%; }
+
+/* ---------- Runde (Rahmen) ---------- */
+.runde { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--creme); }
+.leiste { display: flex; align-items: center; gap: 12px; padding: 14px 18px 0; }
+.leiste .ballen { flex: 1; }
+.ballen { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.ballen i { width: 36px; height: 26px; border-radius: 9px; border: 3px dashed var(--stroh-dunkel); }
+.ballen i.voll {
+  border: 3px solid var(--tinte);
+  background: repeating-linear-gradient(0deg, var(--sonne) 0 6px, var(--stroh-dunkel) 6px 8px);
+  animation: ploppen .35s ease-out;
+}
+.schalter {
+  display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700;
+  background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: 999px;
+  padding: 6px 16px 6px 8px; cursor: pointer; min-height: 64px;
+}
+.schalter i { width: 52px; height: 30px; border-radius: 999px; background: var(--stroh); border: 3px solid var(--tinte); position: relative; }
+.schalter i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--papier); border: 2px solid var(--tinte); transition: transform .2s; }
+.schalter.an i { background: var(--sonne); }
+.schalter.an i::after { transform: translateX(22px); }
+
+.runde-mitte { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px; padding: 10px 18px 18px; align-items: start; }
+.begleiter { display: flex; flex-direction: column-reverse; align-items: center; gap: 10px; position: sticky; top: 10px; }
+.begleiter-figur { background: none; border: 0; padding: 0; cursor: pointer; }
+.begleiter .maskottchen { width: 150px; height: 200px; }
+.begleiter .blase { font-size: 23px; text-align: center; max-width: 200px; }
+.aufgabe-bereich { min-width: 0; }
+.puls-an { animation: puls 1s ease-in-out infinite; box-shadow: 0 0 0 8px var(--sonne), var(--schatten) !important; }
+
+.start-vorhang .start-inhalt { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.start-vorhang .maskottchen { width: 200px; height: 270px; }
+.los { width: 150px; height: 150px; border-radius: 50%; }
+.los svg { width: 70px !important; height: 70px !important; }
+
+/* ---------- Sortieren ---------- */
+.sortieren { display: flex; flex-direction: column; gap: 18px; min-height: calc(100dvh - 140px); justify-content: space-between; }
+.ablage { display: flex; justify-content: center; gap: 22px; min-height: 260px; align-items: center; flex-wrap: wrap; }
+.slot { width: 190px; height: 250px; border-radius: var(--radius-l); border: 4px dashed var(--stroh-dunkel); display: grid; place-items: center; }
+.karte {
+  position: relative; width: 180px; height: 240px;
+  background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius-l); box-shadow: var(--schatten);
+  display: flex; flex-direction: column; align-items: center; padding-top: 14px;
+  touch-action: none; cursor: grab; transition: transform .25s cubic-bezier(.3,1.4,.5,1), box-shadow .15s; will-change: transform;
+}
+.karte-bild, .karte .emoji-bild { width: 120px; height: 120px; pointer-events: none; }
+.emoji-bild { display: grid; place-items: center; font-size: 80px; line-height: 1; }
+.karte .nomen { font-size: 30px; line-height: 1.1; margin-top: 4px; pointer-events: none; text-align: center; }
+.karte .vorlesen { position: absolute; right: -14px; top: -14px; width: 64px; height: 64px; min-width: 64px; min-height: 64px; }
+.karte.gewaehlt { transform: translateY(-14px) rotate(-2deg); box-shadow: 0 0 0 8px var(--sonne), var(--schatten); }
+.karte.zieht { transition: none; z-index: 50; cursor: grabbing; box-shadow: 0 16px 24px rgba(62, 42, 28, .3); }
+.karte.hinweis .nomen b { animation: puls .7s ease-in-out 4; display: inline-block; }
+.karte.weg { pointer-events: none; }
+.haeuser { display: flex; justify-content: center; gap: clamp(16px, 4vw, 56px); padding-bottom: 6px; }
+.haus { position: relative; background: none; border: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; width: clamp(160px, 20vw, 240px); }
+.haus-bild { position: relative; width: 100%; display: block; }
+.haus-svg { width: 100%; display: block; overflow: visible; }
+.guck { position: absolute; left: 21.25%; top: 50.6%; width: 18.75%; height: 18.7%; border-radius: 8px; overflow: hidden; pointer-events: none; }
+.guck-tier { display: block; width: 100%; height: 100%; }
+.guck .tier { width: 100%; height: 100%; transform: translateY(18%) scale(1.3); }
+.guck .emoji-bild { font-size: 24px; width: 100%; height: 100%; }
+.schild {
+  position: relative; font-size: 40px; font-weight: 700; line-height: 1; padding: 8px 26px; border-radius: 999px;
+  background: var(--g-hell); color: var(--g); border: var(--kontur) solid var(--g); min-height: var(--touch); display: flex; align-items: center;
+}
+.schild::after { content: ""; position: absolute; inset: -10px; border-radius: 999px; box-shadow: 0 0 0 10px var(--g); opacity: 0; pointer-events: none; }
+.schild.leuchten::after { animation: leuchten .7s ease-out; }
+.haus.ueber .haus-bild { transform: scale(1.06); transition: transform .15s; }
+.haus.bereit .haus-bild { animation: puls 1.2s ease-in-out infinite; }
+.haus.farbhinweis .schild::after { animation: leuchten 1s ease-out infinite; }
+.haus.farbhinweis .dach { stroke-width: 9; }
+
+/* ---------- Hör-Sätze ---------- */
+.hoeren { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.hoer-karte {
+  display: grid; grid-template-columns: auto auto; grid-template-areas: "knopf bild" "satz satz"; gap: 14px 24px; align-items: center; justify-items: center;
+  background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius-l); padding: 20px 28px; box-shadow: var(--schatten);
+}
+.hoer-knopf { grid-area: knopf; width: 130px; height: 130px; border-radius: 50%; padding: 0; }
+.hoer-knopf svg { width: 76px !important; height: 76px !important; }
+.hoer-bild { grid-area: bild; width: 140px; height: 140px; }
+.hoer-bild .tier, .hoer-bild .emoji-bild { width: 100%; height: 100%; }
+.hoer-satz { grid-area: satz; font-size: 34px; }
+.pwahl { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.gesammelt { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 24px; color: var(--tinte-weich); align-items: center; }
+
+/* ---------- Texte (Lückentext, Stellvertreter, Detektiv) ---------- */
+.text-aufgabe { display: flex; flex-direction: column; gap: 10px; max-width: 1040px; }
+.satz {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius);
+  padding: 8px 16px; box-shadow: var(--schatten-tief);
+}
+.satz-text { line-height: 1.9; flex: 1; font-size: 30px; }
+.kl { display: inline-flex; align-items: center; vertical-align: middle; gap: 6px; margin: 0 4px; padding: 4px 6px; border: 4px dashed var(--tinte-weich); border-radius: 18px; }
+.kl.geloest { border: 0; padding: 0; }
+.kl:not(.geloest) .kl-feld { display: none; }
+.kl-feld { min-width: 90px; min-height: 48px; border: 4px dashed var(--tinte-weich); border-radius: 14px; display: grid; place-items: center; padding: 0 10px; line-height: 1.2; }
+.kl-wahl { display: flex; gap: 8px; }
+.kl.geloest .kl-feld { border-style: solid; border-color: var(--g); background: var(--g-hell); }
+.ohne-farbhilfe .kl.geloest .kl-feld { border-color: var(--tinte); background: var(--papier); }
+.geschichte-fertig, .vorher-nachher {
+  background: var(--sonne-hell); border: var(--kontur) solid var(--tinte); border-radius: var(--radius-l); padding: 20px 24px;
+}
+.geschichte-fertig h2 { margin: 0 0 10px; font-size: 30px; }
+.geschichte { font-size: 30px; line-height: 1.6; }
+
+.sv-kopf { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 700; }
+.sv-text, .detektiv-text {
+  background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius);
+  padding: 14px 22px; box-shadow: var(--schatten-tief); font-size: 30px; line-height: 2.1; margin: 0;
+}
+.sv-satz { margin: 0; }
+.gruppe {
+  font: inherit; font-weight: 700; color: var(--tinte); background: var(--sonne-hell);
+  border: 3px dashed var(--holz); border-radius: 14px; padding: 0 10px; min-height: 56px; cursor: pointer; line-height: 1.5;
+}
+.gruppe.geloest { border-style: solid; cursor: default; }
+.gruppe.bleibt { background: var(--papier); border-color: var(--tinte); }
+.gruppe.bleibt::after { content: " ✓"; color: var(--holz); }
+.gruppe.ersetzt { background: var(--g-hell); color: var(--g); border-color: var(--g); }
+.ohne-farbhilfe .gruppe.ersetzt { background: var(--papier); color: var(--tinte); border-color: var(--tinte); }
+.gruppe.demo-bleibt { background: var(--papier); border-style: solid; }
+.vorher-nachher { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.vn-spalte { background: var(--papier); border-radius: var(--radius); padding: 14px 18px; border: 3px solid var(--stroh-dunkel); font-size: 24px; line-height: 1.6; }
+.vn-spalte h3 { margin: 0 0 6px; }
+.vn-spalte.nachher { border-color: var(--tinte); }
+.vn-weiter { grid-column: 1 / -1; }
+.bleibt-knopf { --g: var(--tinte); --g-hell: var(--papier); }
+
+.wort { font: inherit; color: inherit; background: none; border: 0; padding: 2px 4px; border-radius: 10px; cursor: pointer; min-height: 48px; }
+.wort:active { background: var(--sonne-hell); }
+.wort.gefunden { background: var(--sonne-hell); outline: 3px dashed var(--holz); }
+.wort.korrigiert { color: var(--g); font-weight: 700; background: var(--g-hell); }
+.ohne-farbhilfe .wort.korrigiert { color: var(--tinte); background: var(--sonne-hell); }
+.lupe { font-size: 34px; }
+
+.auswahl-pop {
+  position: fixed; z-index: 150; display: flex; gap: 10px; padding: 12px;
+  background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius); box-shadow: var(--schatten);
+  animation: ploppen .25s ease-out;
+}
+
+/* ---------- Rätsel & Werkstatt ---------- */
+.raetsel, .werkstatt { display: flex; flex-direction: column; align-items: center; gap: 20px; position: relative; }
+.raetsel-karte {
+  display: flex; align-items: center; gap: 18px; background: var(--violett-hell);
+  border: var(--kontur) solid var(--tinte); border-radius: var(--radius-l); padding: 18px 26px; box-shadow: var(--schatten); max-width: 900px;
+}
+.raetsel-text { font-size: 34px; line-height: 1.5; margin: 0; }
+.bilder { display: grid; grid-template-columns: repeat(4, minmax(130px, 190px)); gap: 16px; justify-content: center; }
+.bilder--viele { grid-template-columns: repeat(auto-fill, minmax(140px, 170px)); width: 100%; }
+.bildwahl {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px;
+  background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius); box-shadow: var(--schatten); cursor: pointer;
+}
+.bildwahl .tier, .bildwahl .emoji-bild { width: 110px; height: 110px; }
+.bildwahl-name { font-size: 24px; }
+.bildwahl.richtig { box-shadow: 0 0 0 8px var(--sonne), var(--schatten); }
+.bildwahl:disabled { cursor: default; }
+.werk-titel { margin: 0; font-size: 34px; }
+.geheim-karte {
+  position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: 8px; font-size: 20px;
+  background: var(--sonne-hell); border: 3px dashed var(--holz); border-radius: var(--radius); padding: 6px 12px;
+}
+.geheim-karte .tier, .geheim-karte .emoji-bild { width: 60px; height: 60px; font-size: 40px; }
+.saetze-bau { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 900px; }
+.bau-zeile {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius); padding: 12px 16px;
+}
+.bau-pronomen, .bau-anfang { display: flex; gap: 8px; }
+.pknopf.fest { cursor: default; }
+.baustein {
+  font: inherit; font-size: 26px; font-weight: 700; min-height: 64px; min-width: 90px; padding: 0 16px; cursor: pointer;
+  border: 3px solid var(--tinte); border-radius: var(--radius-s); background: var(--creme);
+}
+.baustein.an { background: var(--sonne); }
+.bau-ende {
+  flex: 1; min-width: 220px; font: inherit; font-size: 28px; min-height: 64px; padding: 0 16px;
+  border: 3px solid var(--tinte); border-radius: var(--radius-s); background: #fff; color: var(--tinte);
+}
+.bau-ende:focus { outline: 4px solid var(--sonne); }
+
+/* ---------- Belohnungen ---------- */
+.meso-karte { background: linear-gradient(180deg, var(--pfirsich), var(--creme) 70%, var(--stroh) 70%); overflow: hidden; }
+.meso-tier { width: 220px; height: 220px; margin: 0 auto; cursor: pointer; }
+.meso-tier .tier-ganz { width: 100%; height: 100%; }
+.einlaufen { animation: einlauf 1.2s cubic-bezier(.3,1.2,.5,1) both; }
+.meso-blase { display: inline-block; font-size: 30px; animation: ploppen .4s 1s both; }
+.urkunde h2 { font-size: 42px; }
+.medaille { width: 130px; height: 130px; margin: 8px auto; border-radius: 50%; background: var(--sonne); border: 6px solid var(--tinte); display: flex; align-items: center; justify-content: center; }
+.medaille .stern { width: 38px; height: 38px; }
+.urkunde-titel { font-size: 32px; font-weight: 700; }
+.fest-tiere { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.fest-tier { position: relative; width: 90px; height: 100px; }
+.fest-tier .tier-ganz { width: 90px; height: 90px; }
+.tanzen .fest-tier .tier-ganz { animation: tanzen .5s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+.fest-chip { position: absolute; left: 50%; top: -10px; transform: translateX(-50%); font-size: 20px; font-weight: 700; padding: 0 10px; border-radius: 999px; background: var(--g-hell); border: 3px solid var(--g); color: var(--g); }
+.fest-maskottchen { position: absolute; left: -10px; bottom: -10px; width: 110px; }
+.fest-maskottchen .maskottchen { width: 110px; height: 150px; }
+
+.ende { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.ende-figur .maskottchen { width: 200px; height: 270px; }
+.mini-scheune svg { width: 50px; height: 46px; }
+.leer-hinweis { min-height: 100dvh; display: grid; place-content: center; gap: 16px; text-align: center; }
+a.knopf { text-decoration: none; color: var(--tinte); }
+
+/* ---------- Mein Bauernhof ---------- */
+.hof { height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--pfirsich); overflow: hidden; }
+.hof-leiste { display: flex; align-items: center; gap: 14px; padding: 14px 18px; position: relative; z-index: 5; }
+.hof-leiste h1 { margin: 0; font-size: 36px; flex: 1; color: var(--holz-dunkel); }
+.regal { display: flex; gap: 10px; background: var(--holz); border: var(--kontur) solid var(--tinte); border-radius: var(--radius); padding: 6px 12px; }
+.orden { width: 64px; height: 64px; border-radius: 50%; border: var(--kontur) solid var(--tinte); background: var(--papier); box-shadow: inset 0 0 0 6px var(--sonne); display: grid; place-items: center; }
+.orden .sterne { display: flex; }
+.orden .stern { width: 20px; height: 20px; }
+.orden.leer { background: var(--holz-dunkel); box-shadow: none; border-style: dashed; opacity: .6; }
+.orden.leer .sterne { opacity: .3; }
+.szene { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--pfirsich) 0%, var(--creme) 55%); }
+.sz-sonne { position: absolute; right: 8%; top: 4%; width: 110px; height: 110px; border-radius: 50%; background: var(--sonne); border: var(--kontur) solid var(--tinte); }
+.sz-huegel { position: absolute; border-radius: 50%; border: var(--kontur) solid var(--tinte); }
+.sz-huegel.h1 { left: -10%; bottom: 30%; width: 70%; height: 40%; background: var(--ocker); }
+.sz-huegel.h2 { right: -15%; bottom: 28%; width: 75%; height: 36%; background: var(--ocker-dunkel); }
+.sz-boden { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: var(--stroh); border-top: var(--kontur) solid var(--tinte); }
+.sz-zaun {
+  position: absolute; left: 30%; right: 0; bottom: 36%; height: 64px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 40px, var(--holz) 40px 54px, transparent 54px 64px),
+    linear-gradient(transparent 14px, var(--holz) 14px 26px, transparent 26px 38px, var(--holz) 38px 50px, transparent 50px);
+}
+.sz-scheune { position: absolute; left: 2%; bottom: 26%; width: 28%; max-width: 330px; }
+.sz-scheune svg { width: 100%; display: block; }
+.platz {
+  position: absolute; width: clamp(110px, 14vw, 180px); aspect-ratio: 1; translate: -50% 0;
+  background: none; border: 0; padding: 0; cursor: pointer;
+}
+.platz.hinten { width: clamp(95px, 12vw, 150px); }
+.platz .tier-ganz { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 0 rgba(62, 42, 28, .15)); }
+.platz.leer {
+  border: 4px dashed var(--stroh-dunkel); border-radius: 50%; background: rgba(255, 253, 248, .45);
+  display: grid; place-items: center; font-size: 54px; color: var(--stroh-dunkel); font-weight: 700; cursor: default;
+}
+.platz.ehrenplatz { border-color: var(--sonne); color: var(--sonne); background: rgba(255, 231, 163, .5); }
+.platz .sprech { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); white-space: nowrap; font-size: 24px; pointer-events: none; z-index: 10; }
+.hof-leer { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); max-width: 80%; text-align: center; }
+
+/* ---------- Hochformat / kleine Bildschirme ---------- */
+@media (max-width: 1060px) { .kacheln { grid-template-columns: repeat(3, minmax(150px, 210px)); } }
+@media (orientation: portrait), (max-width: 900px) {
+  .runde-mitte { grid-template-columns: 1fr; }
+  .begleiter { flex-direction: row; position: static; justify-content: center; }
+  .begleiter .maskottchen { width: 100px; height: 135px; }
+  .begleiter .blase { max-width: 480px; text-align: left; }
+  .begleiter .blase::after { left: -18px; top: 50%; bottom: auto; transform: translateY(-50%) rotate(45deg); }
+  .haus { width: clamp(170px, 28vw, 260px); }
+  .bilder { grid-template-columns: repeat(2, minmax(130px, 200px)); }
+  .vorher-nachher { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .kacheln { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+  .begruessung { margin-left: 0; }
+  .begruessung::after { display: none; }
+  .slot { width: 140px; height: 200px; }
+  .karte { width: 132px; height: 190px; }
+  .karte-bild { width: 90px; height: 90px; }
+  .karte .nomen { font-size: 24px; }
+}

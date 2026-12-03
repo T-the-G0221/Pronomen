@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "id": "bauernhof",
+  "titel": "Bauernhof",
+  "erstelltAm": "2026-12-02T00:00:00.000Z",
+  "schreibgeschuetzt": true,
+  "aufgaben": [
+    {
+      "id": "sortieren",
+      "typ": "sortieren",
+      "stufe": 1,
+      "sichtbar": true,
+      "titel": "Pronomen-Häuser",
+      "anweisung": "Bring jedes Tier in sein Haus: er, sie oder es.",
+      "nomen": [
+        {
+          "wort": "Hund",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "hund"
+          }
+        },
+        {
+          "wort": "Katze",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "katze"
+          }
+        },
+        {
+          "wort": "Pferd",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "pferd"
+          }
+        },
+        {
+          "wort": "Kuh",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "kuh"
+          }
+        },
+        {
+          "wort": "Hase",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "hase"
+          }
+        },
+        {
+          "wort": "Schaf",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "schaf"
+          }
+        },
+        {
+          "wort": "Ente",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "ente"
+          }
+        },
+        {
+          "wort": "Esel",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "esel"
+          }
+        },
+        {
+          "wort": "Schwein",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "schwein"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoersaetze",
+      "typ": "hoersaetze",
+      "stufe": 1,
+      "sichtbar": true,
+      "titel": "Hör-Sätze",
+      "anweisung": "Hör gut zu. Wer ist gemeint: er, sie oder es?",
+      "saetze": [
+        {
+          "text": "Der Hund bellt.",
+          "nomen": {
+            "wort": "Hund",
+            "artikel": "der",
+            "bild": {
+              "quelle": "tier",
+              "wert": "hund"
+            }
+          }
+        },
+        {
+          "text": "Die Katze schnurrt.",
+          "nomen": {
+            "wort": "Katze",
+            "artikel": "die",
+            "bild": {
+              "quelle": "tier",
+              "wert": "katze"
+            }
+          }
+        },
+        {
+          "text": "Das Pferd frisst Heu.",
+          "nomen": {
+            "wort": "Pferd",
+            "artikel": "das",
+            "bild": {
+              "quelle": "tier",
+              "wert": "pferd"
+            }
+          }
+        },
+        {
+          "text": "Die Kuh macht Muh.",
+          "nomen": {
+            "wort": "Kuh",
+            "artikel": "die",
+            "bild": {
+              "quelle": "tier",
+              "wert": "kuh"
+            }
+          }
+        },
+        {
+          "text": "Der Esel ist grau.",
+          "nomen": {
+            "wort": "Esel",
+            "artikel": "der",
+            "bild": {
+              "quelle": "tier",
+              "wert": "esel"
+            }
+          }
+        },
+        {
+          "text": "Das Schaf ist weiß.",
+          "nomen": {
+            "wort": "Schaf",
+            "artikel": "das",
+            "bild": {
+              "quelle": "tier",
+              "wert": "schaf"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "luecken-1",
+      "typ": "lueckentext",
+      "stufe": 2,
+      "sichtbar": true,
+      "titel": "Hund, Katze, Pferd",
+      "anweisung": "Welches Wort passt in die Lücke?",
+      "text": "Der Hund wohnt auf dem Bauernhof. Er ist braun. Er bellt laut. Die Katze liegt in der Sonne. Sie ist müde. Sie schnurrt. Das Pferd steht im Stall. Es ist groß. Es frisst Heu.",
+      "luecken": [
+        {
+          "von": 34,
+          "bis": 36,
+          "falsch": "sie"
+        },
+        {
+          "von": 48,
+          "bis": 50,
+          "falsch": "sie"
+        },
+        {
+          "von": 93,
+          "bis": 96,
+          "falsch": "es"
+        },
+        {
+          "von": 107,
+          "bis": 110,
+          "falsch": "es"
+        },
+        {
+          "von": 147,
+          "bis": 149,
+          "falsch": "er"
+        },
+        {
+          "von": 160,
+          "bis": 162,
+          "falsch": "er"
+        }
+      ]
+    },
+    {
+      "id": "luecken-2",
+      "typ": "lueckentext",
+      "stufe": 2,
+      "sichtbar": true,
+      "titel": "Ente, Schwein, Hase",
+      "anweisung": "Welches Wort passt in die Lücke?",
+      "text": "Die Ente schwimmt im Teich. Sie macht Quak. Das Schwein liegt im Schlamm. Es ist rosa. Der Hase sitzt im Stall. Er frisst eine Möhre.",
+      "luecken": [
+        {
+          "von": 28,
+          "bis": 31,
+          "falsch": "es"
+        },
+        {
+          "von": 74,
+          "bis": 76,
+          "falsch": "er"
+        },
+        {
+          "von": 112,
+          "bis": 114,
+          "falsch": "sie"
+        }
+      ]
+    },
+    {
+      "id": "stellvertreter",
+      "typ": "stellvertreter",
+      "stufe": 3,
+      "sichtbar": true,
+      "titel": "Die langweilige Geschichte",
+      "anweisung": "Mach die Geschichte schöner. Tippe auf die Tiere.",
+      "text": "Der Hund wohnt auf dem Bauernhof. Der Hund ist braun. Der Hund bellt laut. Die Katze liegt in der Sonne. Die Katze ist müde. Die Katze schnurrt. Das Pferd steht im Stall. Das Pferd ist groß. Das Pferd frisst Heu.",
+      "gruppen": [
+        {
+          "von": 0,
+          "bis": 8
+        },
+        {
+          "von": 34,
+          "bis": 42
+        },
+        {
+          "von": 54,
+          "bis": 62
+        },
+        {
+          "von": 75,
+          "bis": 84
+        },
+        {
+          "von": 105,
+          "bis": 114
+        },
+        {
+          "von": 125,
+          "bis": 134
+        },
+        {
+          "von": 145,
+          "bis": 154
+        },
+        {
+          "von": 171,
+          "bis": 180
+        },
+        {
+          "von": 191,
+          "bis": 200
+        }
+      ]
+    },
+    {
+      "id": "fehlerdetektiv",
+      "typ": "fehlerdetektiv",
+      "stufe": 3,
+      "sichtbar": true,
+      "titel": "Fehlerdetektiv",
+      "anweisung": "Hier sind drei Wörter falsch. Findest du sie?",
+      "text": "Der Hase sitzt im Stall. Er frisst eine Möhre. Die Ente schwimmt im Teich. Sie macht Quak. Die Kuh steht auf der Weide. Sie gibt Milch. Das Schaf frisst Gras. Es ist weiß.",
+      "fehler": [
+        {
+          "von": 25,
+          "bis": 27,
+          "falsch": "sie"
+        },
+        {
+          "von": 75,
+          "bis": 78,
+          "falsch": "es"
+        },
+        {
+          "von": 159,
+          "bis": 161,
+          "falsch": "er"
+        }
+      ]
+    },
+    {
+      "id": "werkstatt",
+      "typ": "raetselWerkstatt",
+      "stufe": 3,
+      "sichtbar": true,
+      "titel": "Rätsel-Werkstatt",
+      "anweisung": "Denk dir ein Tier aus und bau ein Rätsel.",
+      "tiere": [
+        {
+          "wort": "Hund",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "hund"
+          }
+        },
+        {
+          "wort": "Hase",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "hase"
+          }
+        },
+        {
+          "wort": "Esel",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "esel"
+          }
+        },
+        {
+          "wort": "Katze",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "katze"
+          }
+        },
+        {
+          "wort": "Kuh",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "kuh"
+          }
+        },
+        {
+          "wort": "Ente",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "ente"
+          }
+        },
+        {
+          "wort": "Pferd",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "pferd"
+          }
+        },
+        {
+          "wort": "Schwein",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "schwein"
+          }
+        },
+        {
+          "wort": "Schaf",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "schaf"
+          }
+        }
+      ],
+      "satzanfaenge": [
+        "hat",
+        "kann",
+        "macht",
+        "ist"
+      ],
+      "minSaetze": 2,
+      "maxSaetze": 3
+    },
+    {
+      "id": "raetsel",
+      "typ": "raetsel",
+      "stufe": "alle",
+      "sichtbar": true,
+      "titel": "Tier-Rätsel",
+      "anweisung": "Welches Tier ist gemeint?",
+      "eintraege": [
+        {
+          "saetze": "Er hat lange Ohren. Er hoppelt schnell.",
+          "loesung": {
+            "wort": "Hase",
+            "artikel": "der",
+            "bild": {
+              "quelle": "tier",
+              "wert": "hase"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Esel",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "esel"
+              }
+            },
+            {
+              "wort": "Katze",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "katze"
+              }
+            },
+            {
+              "wort": "Schaf",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "schaf"
+              }
+            }
+          ]
+        },
+        {
+          "saetze": "Sie gibt Milch. Sie macht Muh.",
+          "loesung": {
+            "wort": "Kuh",
+            "artikel": "die",
+            "bild": {
+              "quelle": "tier",
+              "wert": "kuh"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Ente",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "ente"
+              }
+            },
+            {
+              "wort": "Pferd",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "pferd"
+              }
+            },
+            {
+              "wort": "Hund",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "hund"
+              }
+            }
+          ]
+        },
+        {
+          "saetze": "Es ist rosa. Es wälzt sich im Schlamm.",
+          "loesung": {
+            "wort": "Schwein",
+            "artikel": "das",
+            "bild": {
+              "quelle": "tier",
+              "wert": "schwein"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Schaf",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "schaf"
+              }
+            },
+            {
+              "wort": "Katze",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "katze"
+              }
+            },
+            {
+              "wort": "Hase",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "hase"
+              }
+            }
+          ]
+        },
+        {
+          "saetze": "Sie schwimmt im Teich. Sie macht Quak.",
+          "loesung": {
+            "wort": "Ente",
+            "artikel": "die",
+            "bild": {
+              "quelle": "tier",
+              "wert": "ente"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Kuh",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "kuh"
+              }
+            },
+            {
+              "wort": "Esel",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "esel"
+              }
+            },
+            {
+              "wort": "Pferd",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "pferd"
+              }
+            }
+          ]
+        },
+        {
+          "saetze": "Es hat dicke Wolle. Es macht Mäh.",
+          "loesung": {
+            "wort": "Schaf",
+            "artikel": "das",
+            "bild": {
+              "quelle": "tier",
+              "wert": "schaf"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Pferd",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "pferd"
+              }
+            },
+            {
+              "wort": "Ente",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "ente"
+              }
+            },
+            {
+              "wort": "Hund",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "hund"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schreiben",
+      "typ": "freitext",
+      "stufe": "alle",
+      "sichtbar": true,
+      "titel": "Mein Tier",
+      "anweisung": "Wähle ein Tier vom Bauernhof. Schreibe 3 Sätze über das Tier. Benutze er, sie oder es.",
+      "auftrag": "Wähle ein Tier vom Bauernhof. Schreibe 3 Sätze über das Tier. Benutze er, sie oder es.",
+      "bild": null,
+      "satzanfaenge": [
+        "Mein Tier ist …",
+        "… hat …",
+        "… kann …"
+      ],
+      "minSaetze": 3
+    }
+  ]
+}

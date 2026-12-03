@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pronomen-Bauernhof – Start (Mockup)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    background:
+      linear-gradient(180deg, var(--pfirsich) 0%, var(--creme) 55%);
+    overflow-x: hidden;
+  }
+  /* Boden mit Zaun – Strohgelb, keine grüne Wiese */
+  .boden {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 120px;
+    background: var(--stroh);
+    border-top: var(--kontur) solid var(--stroh-dunkel);
+    z-index: -1;
+  }
+  .zaun {
+    position: fixed; left: 0; right: 0; bottom: 96px; height: 70px; z-index: -1;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 46px, var(--holz) 46px 60px, transparent 60px 70px),
+      linear-gradient(transparent 18px, var(--holz) 18px 30px, transparent 30px 44px, var(--holz) 44px 56px, transparent 56px);
+    opacity: .55;
+  }
+  .sonne {
+    position: fixed; top: -60px; left: 50%; width: 220px; height: 220px; margin-left: -110px;
+    border-radius: 50%; background: var(--sonne-hell); z-index: -1; opacity: .8;
+  }
+
+  .leiste {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 20px 0;
+  }
+  .scheune-knopf {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius);
+    box-shadow: var(--schatten); padding: 6px 18px 6px 8px; cursor: pointer; font-size: 24px; font-weight: 700;
+    min-height: var(--touch);
+  }
+  .scheune-knopf svg { width: 74px; height: 66px; }
+  .scheune-knopf .anzahl {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--sonne); border: 3px solid var(--tinte); border-radius: 999px; padding: 0 12px; font-size: 22px;
+  }
+  .scheune-knopf:active { transform: translateY(4px); box-shadow: var(--schatten-tief); }
+
+  main { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 8px 20px 20px; }
+
+  .held { display: flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .held .maskottchen { width: 170px; height: 230px; cursor: pointer; }
+  .titel-block { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  h1 {
+    margin: 0; font-size: var(--fs-titel); line-height: 1; letter-spacing: .5px;
+    color: var(--holz-dunkel);
+    text-shadow: 0 4px 0 var(--sonne-hell);
+  }
+  .pronomen-zeile { display: flex; gap: 14px; font-size: 36px; }
+  .pronomen-zeile span { padding: 0 14px; border-radius: 999px; background: var(--g-hell); border: 3px solid var(--g); }
+  .held .blase { margin-left: 18px; display: flex; align-items: center; gap: 12px; max-width: 520px; }
+  .held .blase .knopf { flex: none; width: 64px; min-width: 64px; min-height: 64px; height: 64px; }
+
+  .kacheln {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(150px, 200px));
+    gap: 18px;
+    justify-content: center;
+    width: 100%;
+  }
+  .kachel {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 14px 10px 14px;
+    background: var(--papier);
+    border: var(--kontur) solid var(--tinte); border-radius: var(--radius-l);
+    box-shadow: var(--schatten);
+    cursor: pointer;
+    min-height: 230px;
+    transition: transform .12s;
+  }
+  .kachel:active { transform: translateY(4px) scale(.98); box-shadow: var(--schatten-tief); }
+  .kachel .sterne { display: flex; height: 40px; align-items: center; }
+  .kachel .sterne svg { width: 40px; height: 40px; }
+  .kachel .bild { width: 130px; height: 100px; }
+  .kachel .name { font-size: 28px; font-weight: 700; }
+  .kachel .punkte { display: flex; gap: 6px; }
+  .kachel .punkte i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--tinte); background: var(--stroh); }
+  .kachel .punkte i.voll { background: var(--sonne); }
+  .kachel--sonder { background: var(--violett-hell); }
+  .abzeichen {
+    position: absolute; top: -16px; right: -12px; width: 56px; height: 56px;
+    border-radius: 50%; background: var(--sonne); border: var(--kontur) solid var(--tinte);
+    display: grid; place-items: center; font-size: 26px; font-weight: 700; box-shadow: var(--schatten-tief);
+    transform: rotate(10deg);
+  }
+
+  .fuss { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 20px 20px; }
+  .holen {
+    display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700;
+    background: var(--papier); border: 3px solid var(--tinte); border-radius: 999px; padding: 6px 18px 6px 8px;
+    min-height: 64px; cursor: pointer; box-shadow: var(--schatten-tief);
+  }
+  .holen svg { width: 48px; height: 48px; }
+  .paketname { font-size: 18px; color: var(--tinte-weich); text-align: center; }
+  .schloss { width: 52px; height: 52px; border: 0; background: transparent; opacity: .55; cursor: pointer; padding: 0; }
+  .schloss svg { width: 100%; height: 100%; }
+
+  /* --- Overlays --- */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(62, 42, 28, .55);
+    display: none; place-items: center; z-index: 100; padding: 16px;
+  }
+  .overlay.offen { display: grid; }
+  .dialog {
+    background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius-l);
+    padding: 24px; box-shadow: var(--schatten); max-width: 520px; width: 100%; text-align: center;
+  }
+  /* PIN – ruhiger Lehrkraft-Stil */
+  .pin { font-size: 20px; }
+  .pin h2 { font-size: 24px; margin: 0 0 4px; }
+  .pin p { margin: 0 0 16px; color: var(--tinte-weich); font-size: 17px; }
+  .pin-punkte { display: flex; justify-content: center; gap: 16px; margin-bottom: 18px; }
+  .pin-punkte i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--tinte); }
+  .pin-punkte i.voll { background: var(--violett); border-color: var(--violett-dunkel); }
+  .tasten { display: grid; grid-template-columns: repeat(3, 80px); gap: 12px; justify-content: center; }
+  .tasten button {
+    height: 72px; font-size: 30px; border: 3px solid var(--tinte-weich); border-radius: 18px; background: var(--creme); cursor: pointer;
+  }
+  .tasten button:active { background: var(--violett-hell); }
+  .abbrechen { margin-top: 18px; background: none; border: 0; font-size: 18px; text-decoration: underline; cursor: pointer; color: var(--tinte-weich); }
+
+  /* Scanner */
+  .scanner { background: var(--tinte); color: var(--papier); }
+  .kamera {
+    position: relative; width: 100%; aspect-ratio: 4/3; border-radius: var(--radius); margin: 12px 0;
+    background: repeating-linear-gradient(45deg, #4b3627 0 12px, #54402f 12px 24px);
+    display: grid; place-items: center; overflow: hidden;
+  }
+  .kamera .rahmen { width: 55%; aspect-ratio: 1; border: 8px solid var(--sonne); border-radius: 24px; animation: puls 1.6s infinite; }
+  .scanner .zeile { display: flex; align-items: center; gap: 12px; justify-content: center; }
+  .scanner .maskottchen { width: 70px; height: 95px; }
+  .scanner .knopf { color: var(--tinte); }
+  .demo-knopf { font: 14px system-ui; margin-top: 10px; background: none; border: 1px dashed var(--sonne-hell); color: var(--sonne-hell); padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+
+  @media (max-width: 1060px) {
+    .kacheln { grid-template-columns: repeat(3, minmax(150px, 210px)); }
+  }
+  @media (max-width: 560px) {
+    .kacheln { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+    .held .blase { margin-left: 0; }
+    .held .blase::after { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sonne"></div><div class="zaun"></div><div class="boden"></div>
+
+<header class="leiste">
+  <button class="knopf knopf--rund" id="ton" aria-label="Ton an oder aus"></button>
+  <button class="scheune-knopf" onclick="location.href='bauernhof.html'" aria-label="Mein Bauernhof">
+    <span id="scheune-icon"></span>
+    <span class="anzahl" id="tierzahl"></span>
+  </button>
+</header>
+
+<main>
+  <section class="held">
+    <div id="maskottchen"></div>
+    <div class="titel-block">
+      <h1>Pronomen-Bauernhof</h1>
+      <div class="pronomen-zeile">
+        <span class="g-er g-text g-sym">er</span>
+        <span class="g-sie g-text g-sym">sie</span>
+        <span class="g-es g-text g-sym">es</span>
+      </div>
+      <div class="blase" id="begruessung">
+        <button class="knopf knopf--rund" id="vorlesen" aria-label="Vorlesen"></button>
+        <span>Hallo! Was möchtest du spielen?</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="kacheln" aria-label="Was möchtest du spielen?">
+    <button class="kachel" data-ziel="stufe1.html" data-sprich="Ein Stern. Die Pronomen-Häuser.">
+      <span class="abzeichen" title="Abzeichen geschafft">✓</span>
+      <span class="sterne" data-sterne="1"></span>
+      <svg class="bild" viewBox="0 0 130 100" aria-hidden="true">
+        <g transform="translate(0 36) scale(.36)" class="h1"></g>
+        <g transform="translate(36 22) scale(.36)" class="h2"></g>
+        <g transform="translate(72 36) scale(.36)" class="h3"></g>
+      </svg>
+      <span class="name">Häuser</span>
+      <span class="punkte"><i class="voll"></i><i class="voll"></i></span>
+    </button>
+    <button class="kachel" data-sprich="Zwei Sterne. Lückentext.">
+      <span class="sterne" data-sterne="2"></span>
+      <svg class="bild" viewBox="0 0 130 100" aria-hidden="true">
+        <rect x="8" y="12" width="114" height="76" rx="12" fill="#FFFDF8" stroke="#3E2A1C" stroke-width="4"/>
+        <path d="M22 34 H74 M22 66 H44 M86 66 H108" stroke="#3E2A1C" stroke-width="6" stroke-linecap="round"/>
+        <rect x="50" y="54" width="30" height="24" rx="8" fill="#FFE7A3" stroke="#3E2A1C" stroke-width="3.5" stroke-dasharray="6 5"/>
+      </svg>
+      <span class="name">Lücken</span>
+      <span class="punkte"><i class="voll"></i><i></i></span>
+    </button>
+    <button class="kachel" data-sprich="Drei Sterne. Stellvertreter-Profi.">
+      <span class="sterne" data-sterne="3"></span>
+      <svg class="bild" viewBox="0 0 130 100" aria-hidden="true" id="profi-bild"></svg>
+      <span class="name">Profi</span>
+      <span class="punkte"><i></i><i></i><i></i></span>
+    </button>
+    <button class="kachel kachel--sonder" data-sprich="Rätsel. Welches Tier ist gemeint?">
+      <span class="sterne"></span>
+      <svg class="bild" viewBox="0 0 130 100" aria-hidden="true">
+        <circle cx="65" cy="52" r="42" fill="#FFE7A3" stroke="#3E2A1C" stroke-width="4"/>
+        <text x="65" y="76" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="70" fill="#6A52A8">?</text>
+      </svg>
+      <span class="name">Rätsel</span>
+      <span class="punkte"><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <button class="kachel kachel--sonder" data-sprich="Schreiben. Du schreibst selbst Sätze.">
+      <span class="sterne"></span>
+      <svg class="bild" viewBox="0 0 130 100" aria-hidden="true">
+        <rect x="14" y="20" width="76" height="70" rx="8" fill="#FFFDF8" stroke="#3E2A1C" stroke-width="4"/>
+        <path d="M26 40 H76 M26 56 H70 M26 72 H58" stroke="#E8C97E" stroke-width="5" stroke-linecap="round"/>
+        <g transform="rotate(35 92 46)">
+          <rect x="82" y="2" width="20" height="66" rx="4" fill="#FFC23D" stroke="#3E2A1C" stroke-width="4"/>
+          <rect x="82" y="2" width="20" height="12" rx="4" fill="#F28A2E" stroke="#3E2A1C" stroke-width="4"/>
+          <path d="M82 68 L92 86 L102 68 Z" fill="#F6E3B4" stroke="#3E2A1C" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <span class="name">Schreiben</span>
+      <span class="punkte"><i></i></span>
+    </button>
+  </nav>
+</main>
+
+<footer class="fuss">
+  <button class="holen" id="holen"><span id="qr-icon"></span>Neue Aufgaben holen</button>
+  <span class="paketname">Aufgaben: Bauernhof</span>
+  <button class="schloss" id="schloss" aria-label="Lehrkraft-Bereich"></button>
+</footer>
+
+<!-- PIN -->
+<div class="overlay" id="pin-overlay">
+  <div class="dialog pin" role="dialog" aria-label="PIN eingeben">
+    <h2>Lehrkraft-Bereich</h2>
+    <p>Bitte PIN eingeben (im Mockup: beliebige 4 Ziffern)</p>
+    <div class="pin-punkte"><i></i><i></i><i></i><i></i></div>
+    <div class="tasten" id="tasten"></div>
+    <button class="abbrechen" id="pin-zu">Abbrechen</button>
+  </div>
+</div>
+
+<!-- Scanner -->
+<div class="overlay" id="scan-overlay">
+  <div class="dialog scanner" role="dialog" aria-label="Neue Aufgaben holen">
+    <div class="zeile"><span id="scan-maskottchen"></span><span style="font-size:24px">Halte das iPad vor den QR-Code.</span></div>
+    <div class="kamera"><div class="rahmen"></div></div>
+    <button class="knopf knopf--haupt" id="scan-zu">Fertig</button><br>
+    <button class="demo-knopf" id="scan-demo">Mockup: erfolgreichen Scan zeigen</button>
+  </div>
+</div>
+
+<div class="mockup-hinweis">Mockup 1/4 · Startbildschirm · ⭐-Kachel, Scheune, Schloss und „Neue Aufgaben holen“ sind klickbar</div>
+
+<script src="shared.js"></script>
+<script>
+  const $ = (s) => document.querySelector(s);
+  $("#maskottchen").innerHTML = BH.maskottchen("neutral");
+  $("#scheune-icon").innerHTML = BH.ICON.scheune;
+  $("#tierzahl").innerHTML = "5 Tiere";
+  $("#vorlesen").innerHTML = BH.ICON.lautsprecher;
+  $("#qr-icon").innerHTML = BH.ICON.qr;
+  $("#schloss").innerHTML = BH.ICON.schloss;
+  $("#scan-maskottchen").innerHTML = BH.maskottchen("erklaert");
+  document.querySelectorAll("[data-sterne]").forEach((el) => {
+    el.innerHTML = BH.ICON.stern().repeat(+el.dataset.sterne);
+  });
+  [["h1", "er"], ["h2", "sie"], ["h3", "es"]].forEach(([k, p]) => {
+    document.querySelector("." + k).innerHTML = BH.haus(p).replace(/<\/?svg[^>]*>/g, "");
+  });
+  // Profi-Piktogramm: „der Hund → er“
+  $("#profi-bild").innerHTML = `
+    <g transform="translate(2 22) scale(.48)">${BH.tierKopf("hund").replace(/<\/?svg[^>]*>/g, "")}</g>
+    <path d="M62 50 H84 M76 40 L86 50 L76 60" fill="none" stroke="#3E2A1C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="108" y="62" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="34" style="fill:var(--er)">er</text>`;
+
+  const figur = $("#maskottchen");
+  const begruessen = () => {
+    BH.setZustand(figur, "erklaert", 3500);
+    BH.sprich("Hallo! Ich bin der Stellvertreter. Was möchtest du spielen?");
+  };
+  $("#vorlesen").onclick = begruessen;
+  figur.onclick = begruessen;
+
+  // Ton-Schalter
+  const tonKnopf = $("#ton");
+  const zeigeTon = () => (tonKnopf.innerHTML = BH.tonAn ? BH.ICON.lautsprecher : BH.ICON.tonAus);
+  zeigeTon();
+  tonKnopf.onclick = () => { BH.setTon(!BH.tonAn); zeigeTon(); BH.ton("tipp"); };
+
+  // Kacheln
+  document.querySelectorAll(".kachel").forEach((k) => {
+    k.onclick = () => {
+      BH.ton("tipp");
+      if (k.dataset.ziel) {
+        BH.sprich(k.dataset.sprich);
+        setTimeout(() => (location.href = k.dataset.ziel), 350);
+      } else {
+        BH.animiere(k, "wackeln");
+        BH.setZustand(figur, "denkt", 1800);
+        BH.sprich(k.dataset.sprich + " – Im Mockup noch nicht gebaut.");
+      }
+    };
+  });
+
+  // PIN
+  const pinOverlay = $("#pin-overlay");
+  let pin = "";
+  const tasten = $("#tasten");
+  ["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach((t) => {
+    const b = document.createElement("button");
+    b.textContent = t;
+    if (!t) b.style.visibility = "hidden";
+    b.onclick = () => {
+      pin = t === "⌫" ? pin.slice(0, -1) : (pin + t).slice(0, 4);
+      document.querySelectorAll(".pin-punkte i").forEach((i, n) => i.classList.toggle("voll", n < pin.length));
+      if (pin.length === 4) setTimeout(() => (location.href = "editor.html"), 250);
+    };
+    tasten.appendChild(b);
+  });
+  $("#schloss").onclick = () => pinOverlay.classList.add("offen");
+  $("#pin-zu").onclick = () => { pin = ""; document.querySelectorAll(".pin-punkte i").forEach((i) => i.classList.remove("voll")); pinOverlay.classList.remove("offen"); };
+
+  // Scanner
+  const scan = $("#scan-overlay");
+  $("#holen").onclick = () => { scan.classList.add("offen"); BH.sprich("Halte das iPad vor den QR-Code."); };
+  $("#scan-zu").onclick = () => scan.classList.remove("offen");
+  $("#scan-demo").onclick = () => {
+    scan.querySelector(".kamera").innerHTML = `<div style="text-align:center;font-size:28px;color:#FFE7A3" class="ploppen">✓ Neue Aufgaben sind da!<br><span style="font-size:22px">„Tiere im Stall“</span></div>`;
+    BH.setZustand(scan, "feiert", 2000);
+    BH.ton("fertig");
+    BH.sprich("Juhu! Neue Aufgaben sind da.");
+  };
+</script>
+</body>
+</html>

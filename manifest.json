@@ -1,0 +1,17 @@
+{
+  "name": "Pronomen-Bauernhof",
+  "short_name": "Pronomen-Hof",
+  "description": "Lern-App für er, sie, es – Klasse 2",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF6E3",
+  "theme_color": "#FFF6E3",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

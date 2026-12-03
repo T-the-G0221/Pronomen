@@ -1,0 +1,16 @@
+{
+  "name": "pronomen-bauernhof",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lern-Web-App für Personalpronomen (er/sie/es), Klasse 2 – statisch, offline, ohne Server",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/server.mjs 8080",
+    "test": "node --test tests/unit/",
+    "test:e2e": "playwright test --config tests/playwright.config.js",
+    "beispielpaket": "node tools/baue-beispielpaket.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

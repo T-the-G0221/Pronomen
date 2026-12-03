@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Pronomen-Bauernhof – Design-Tokens & Basis (Mockup-Stand, Phase 1)
+   FARBREGEL: --er / --sie / --es (Blau/Rot/Grün) NUR für Grammatik-Elemente.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Andika";
+  src: url("../fonts/Andika-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Andika";
+  src: url("../fonts/Andika-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  /* --- Welt-Palette (Deko, Hintergründe, UI) --- */
+  --creme: #FFF6E3;
+  --papier: #FFFDF8;
+  --stroh: #F6E3B4;
+  --stroh-dunkel: #E8C97E;
+  --sonne: #FFC23D;
+  --sonne-hell: #FFE7A3;
+  --orange: #F28A2E;
+  --orange-dunkel: #C9661A;
+  --pfirsich: #FBD3B0;
+  --holz: #A86B3C;
+  --holz-dunkel: #6B4226;
+  --tinte: #3E2A1C;          /* Text + Konturen */
+  --tinte-weich: #7A6250;    /* Nebentext */
+  --violett: #8E75C9;
+  --violett-dunkel: #6A52A8;
+  --violett-hell: #ECE5F8;
+
+  /* --- Grammatik-Farben (zentral konfigurierbar) --- */
+  --er: #2563D6;    --er-hell: #DDE8FC;    /* der / er  ▲ */
+  --sie: #D7322E;   --sie-hell: #FCE0DE;   /* die / sie ● */
+  --es: #1E8A47;    --es-hell: #D9F1E1;    /* das / es  ■ */
+
+  /* --- Form --- */
+  --kontur: 4px;
+  --radius-s: 14px;
+  --radius: 24px;
+  --radius-l: 36px;
+  --schatten: 0 6px 0 rgba(62, 42, 28, .18);
+  --schatten-tief: 0 3px 0 rgba(62, 42, 28, .18);
+
+  /* --- Typografie --- */
+  --schrift: "Andika", "Trebuchet MS", system-ui, sans-serif;
+  --fs-kind: 28px;
+  --fs-kind-gross: 40px;
+  --fs-titel: clamp(44px, 6vw, 72px);
+  --touch: 72px;            /* Mindestgröße Touch-Ziel Kinder (Spec: ≥ 64 px) */
+}
+
+/* --- iOS-Störungen verhindern --- */
+html {
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;           /* kein Doppeltipp-Zoom */
+  overscroll-behavior: none;            /* kein Pull-to-Refresh */
+}
+body {
+  margin: 0;
+  font-family: var(--schrift);
+  font-size: var(--fs-kind);
+  color: var(--tinte);
+  background: var(--creme);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;          /* kein Long-Press-Menü */
+  -webkit-tap-highlight-color: transparent;
+}
+input, textarea, [contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+img, svg { -webkit-user-drag: none; }
+* { box-sizing: border-box; }
+button { font-family: inherit; color: inherit; }
+
+/* --- Grammatik-Klassen (einzige Stelle, an der Blau/Rot/Grün benutzt wird) --- */
+.g-er  { --g: var(--er);  --g-hell: var(--er-hell); }
+.g-sie { --g: var(--sie); --g-hell: var(--sie-hell); }
+.g-es  { --g: var(--es);  --g-hell: var(--es-hell); }
+.g-text { color: var(--g); font-weight: 700; }
+.g-sym::before { font-size: .75em; margin-right: .2em; }
+.g-er.g-sym::before  { content: "▲"; }
+.g-sie.g-sym::before { content: "●"; }
+.g-es.g-sym::before  { content: "■"; }
+
+/* --- Buttons Kinder --- */
+.knopf {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  border: var(--kontur) solid var(--tinte);
+  border-radius: var(--radius);
+  background: var(--papier);
+  box-shadow: var(--schatten);
+  font-size: var(--fs-kind);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  padding: 0 .8em;
+  transition: transform .12s ease;
+}
+.knopf:active { transform: translateY(4px); box-shadow: var(--schatten-tief); }
+.knopf--haupt { background: var(--sonne); }
+.knopf--rund { border-radius: 50%; padding: 0; width: var(--touch); }
+.knopf svg { width: 60%; height: 60%; }
+
+/* --- Sprechblase --- */
+.blase {
+  position: relative;
+  background: var(--papier);
+  border: var(--kontur) solid var(--tinte);
+  border-radius: var(--radius);
+  padding: .5em .8em;
+  font-size: var(--fs-kind);
+  line-height: 1.3;
+  box-shadow: var(--schatten);
+}
+.blase::after {
+  content: "";
+  position: absolute;
+  left: -18px; top: 50%;
+  width: 26px; height: 26px;
+  background: var(--papier);
+  border-left: var(--kontur) solid var(--tinte);
+  border-bottom: var(--kontur) solid var(--tinte);
+  transform: translateY(-50%) rotate(45deg);
+}
+.blase--unten::after { left: 50%; top: auto; bottom: -17px; transform: translateX(-50%) rotate(-45deg); }
+
+/* --- Maskottchen-Zustände --- */
+.maskottchen { display: block; overflow: visible; }
+.maskottchen .z { display: none; }
+.maskottchen[data-zustand="neutral"]  .z-neutral,
+.maskottchen[data-zustand="freut"]    .z-freut,
+.maskottchen[data-zustand="denkt"]    .z-denkt,
+.maskottchen[data-zustand="feiert"]   .z-feiert,
+.maskottchen[data-zustand="erklaert"] .z-erklaert { display: inline; }
+
+.maskottchen .figur { transform-origin: 100px 255px; transform-box: view-box; }
+.maskottchen .augen-blinzeln { transform-origin: 100px 92px; transform-box: view-box; animation: blinzeln 4.5s infinite; }
+.maskottchen[data-zustand="neutral"] .figur  { animation: wiegen 4s ease-in-out infinite; }
+.maskottchen[data-zustand="freut"] .figur    { animation: nicken .5s ease-out 2; }
+.maskottchen[data-zustand="denkt"] .figur    { animation: denken 1.6s ease-in-out infinite; }
+.maskottchen[data-zustand="feiert"] .figur   { animation: huepfen .55s ease-in-out infinite; }
+.maskottchen[data-zustand="feiert"] .hut     { animation: hutflug .55s ease-in-out infinite; transform-box: view-box; }
+.maskottchen[data-zustand="erklaert"] .zeigearm { animation: zeigen 1s ease-in-out infinite; transform-origin: 138px 148px; transform-box: view-box; }
+.maskottchen .denkblase circle { animation: blubb 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.maskottchen .denkblase circle:nth-child(2) { animation-delay: .2s; }
+.maskottchen .denkblase circle:nth-child(3) { animation-delay: .4s; }
+
+@keyframes blinzeln { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes wiegen   { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes nicken   { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px) rotate(2deg); } }
+@keyframes denken   { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+@keyframes huepfen  { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
+@keyframes hutflug  { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(-8deg); } }
+@keyframes zeigen   { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
+@keyframes blubb    { 0%, 100% { transform: scale(.85); opacity: .6; } 50% { transform: scale(1); opacity: 1; } }
+
+/* --- Wiederkehrende Mikro-Animationen (nur transform/opacity) --- */
+@keyframes wackeln { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px) rotate(-3deg); } 40% { transform: translateX(9px) rotate(3deg); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+@keyframes hops    { 0%, 100% { transform: translateY(0) scale(1); } 35% { transform: translateY(-18px) scale(1.04, .97); } 70% { transform: translateY(0) scale(1.03, .96); } }
+@keyframes ploppen { 0% { transform: scale(.3); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes puls    { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.wackeln { animation: wackeln .45s ease; }
+.hops    { animation: hops .5s ease; }
+.ploppen { animation: ploppen .35s ease-out both; }
+
+/* Funken (Funkenregen in Pronomen-Farbe) */
+.funke {
+  position: fixed;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999;
+  will-change: transform, opacity;
+}
+
+/* --- Mockup-Kennzeichnung --- */
+.mockup-hinweis {
+  position: fixed;
+  left: 50%; bottom: 8px;
+  transform: translateX(-50%);
+  font: 14px/1.3 system-ui, sans-serif;
+  background: rgba(62, 42, 28, .85);
+  color: var(--papier);
+  padding: 6px 12px;
+  border-radius: 999px;
+  z-index: 2000;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -1,0 +1,148 @@
+/* Basis: iOS-Schutz, Knöpfe, Blasen, Overlays */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;          /* kein Doppeltipp-Zoom */
+  overscroll-behavior: none;           /* kein Pull-to-Refresh */
+  height: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--schrift);
+  font-size: var(--fs-kind);
+  color: var(--tinte);
+  background: var(--creme);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;         /* kein Long-Press-Menü */
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+img, svg { -webkit-user-drag: none; }
+* { box-sizing: border-box; }
+button { font-family: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+#app { min-height: 100dvh; }
+
+/* --- Grammatik-Darstellung --- */
+.g-text { color: var(--g); font-weight: 700; }
+.g-sym::before { font-size: .72em; margin-right: .18em; }
+.g-er.g-sym::before  { content: "▲"; }
+.g-sie.g-sym::before { content: "●"; }
+.g-es.g-sym::before  { content: "■"; }
+.ohne-farbhilfe .g-sym::before { content: none; }
+.ohne-farbhilfe .fh { --g: var(--tinte); --g-hell: var(--papier); }
+
+/* --- Knöpfe (Kinder) --- */
+.knopf {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  border: var(--kontur) solid var(--tinte);
+  border-radius: var(--radius);
+  background: var(--papier);
+  box-shadow: var(--schatten);
+  font-size: var(--fs-kind);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  padding: 0 .8em;
+  transition: transform .12s ease;
+}
+.knopf:active { transform: translateY(4px); box-shadow: var(--schatten-tief); }
+.knopf--haupt { background: var(--sonne); }
+.knopf--rund { border-radius: 50%; padding: 0; width: var(--touch); }
+.knopf--klein { min-width: 64px; min-height: 64px; width: 64px; height: 64px; }
+.knopf svg { width: 60%; height: 60%; flex: none; }
+.knopf--haupt svg { width: 44px; height: 44px; }
+.knopf[disabled] { opacity: .45; pointer-events: none; }
+
+/* Pronomen-Knopf (er/sie/es) */
+.pknopf {
+  min-width: 120px; min-height: 84px;
+  font-size: 36px; font-weight: 700;
+  border: var(--kontur) solid var(--g); color: var(--g); background: var(--g-hell);
+  border-radius: var(--radius); box-shadow: var(--schatten); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 .6em;
+  transition: transform .12s ease;
+}
+.pknopf:active { transform: translateY(4px); box-shadow: var(--schatten-tief); }
+.pknopf--klein { min-width: 92px; min-height: 66px; font-size: 28px; }
+.pknopf.hinweis { animation: puls .8s ease-in-out infinite; box-shadow: 0 0 0 8px var(--sonne), var(--schatten); }
+.ohne-farbhilfe .pknopf.fh { border-color: var(--tinte); }
+
+/* --- Sprechblase --- */
+.blase {
+  position: relative;
+  background: var(--papier);
+  border: var(--kontur) solid var(--tinte);
+  border-radius: var(--radius);
+  padding: .45em .8em;
+  font-size: 26px;
+  line-height: 1.3;
+  box-shadow: var(--schatten);
+}
+.blase::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -17px;
+  width: 26px; height: 26px;
+  background: var(--papier);
+  border-left: var(--kontur) solid var(--tinte);
+  border-bottom: var(--kontur) solid var(--tinte);
+  transform: translateX(-50%) rotate(-45deg);
+}
+.blase--links::after { left: -18px; top: 50%; bottom: auto; transform: translateY(-50%) rotate(45deg); }
+
+/* --- Overlays --- */
+.vorhang {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center;
+  background: rgba(255, 246, 227, .9);
+  padding: 16px;
+}
+.dunkel { background: rgba(62, 42, 28, .5); }
+.buehne-karte {
+  position: relative;
+  width: min(640px, 94vw);
+  padding: 26px;
+  text-align: center;
+  background: var(--papier);
+  border: var(--kontur) solid var(--tinte);
+  border-radius: var(--radius-l);
+  box-shadow: var(--schatten);
+}
+.buehne-karte h2 { margin: 0 0 8px; font-size: 36px; }
+.knopfreihe { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+
+/* --- Zeige-Hand (Demo) --- */
+.zeigehand {
+  position: fixed; left: 0; top: 0;
+  width: 84px; height: 84px;
+  z-index: 320; pointer-events: none; opacity: 0;
+  filter: drop-shadow(0 4px 0 rgba(62, 42, 28, .25));
+}
+.demo-sperre { position: fixed; inset: 0; z-index: 310; }
+
+/* --- Funken & Konfetti --- */
+.funke {
+  position: fixed;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999;
+  will-change: transform, opacity;
+}
+
+/* --- Toast --- */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: var(--tinte); color: var(--papier);
+  padding: 12px 20px; border-radius: 14px; z-index: 900; font-size: 20px;
+  max-width: calc(100vw - 32px);
+}

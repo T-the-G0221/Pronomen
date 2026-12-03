@@ -1,0 +1,21 @@
+/* Lehrkraft-Bereich: gleiche Palette, ruhig und sachlich */
+
+.lk { min-height: 100dvh; font-size: 18px; background: var(--creme); }
+.lk-kopf {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 24px; background: var(--papier); border-bottom: 2px solid #E8D9BF; font-size: 20px;
+}
+.lk-inhalt { max-width: 760px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.lk-inhalt h1 { font-size: 30px; margin: 0; }
+.lk-knopf {
+  font: inherit; font-size: 18px; min-height: 48px; padding: 0 18px; border-radius: 12px; cursor: pointer;
+  border: 2px solid var(--tinte-weich); background: var(--papier); color: var(--tinte);
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; align-self: flex-start;
+}
+.lk-hinweis { background: var(--sonne-hell); padding: 14px; border-radius: 12px; margin: 0; line-height: 1.45; }
+.lk-schalter {
+  display: flex; gap: 14px; align-items: flex-start; background: var(--papier); border: 2px solid #E8D9BF;
+  border-radius: 14px; padding: 14px 16px; line-height: 1.45; cursor: pointer;
+}
+.lk-schalter input { width: 26px; height: 26px; margin-top: 2px; accent-color: var(--violett-dunkel); flex: none; }
+.lk-status { color: var(--tinte-weich); margin: 0; }
