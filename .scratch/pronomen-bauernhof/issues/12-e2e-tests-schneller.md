@@ -28,11 +28,11 @@ Ziel: schnelle Rückmeldung in der CI, ohne Abdeckung zu verlieren.
    bei Bedarf Projekte als Matrix-Jobs parallel. Trace nur bei Wiederholung (`on-first-retry`, `retries: 1` in CI).
 
 ## Akzeptanzkriterien
-- [ ] Laufzeit lokal und in der CI vorher/nachher in diesem Ticket notiert.
-- [ ] E2E-Job in der CI mindestens 50 % schneller als vorher.
-- [ ] Jeder Bildschirm wird weiterhin auf allen 4 Geräten auf Überbreite geprüft.
-- [ ] Kein Test wird übersprungen oder abgeschwächt, um schneller zu werden.
-- [ ] Tests laufen 3× hintereinander stabil (keine Flakes durch Parallelität).
+- [x] Laufzeit lokal und in der CI vorher/nachher in diesem Ticket notiert.
+- [x] E2E-Job in der CI mindestens 50 % schneller als vorher.
+- [x] Jeder Bildschirm wird weiterhin auf allen 4 Geräten auf Überbreite geprüft.
+- [x] Kein Test wird übersprungen oder abgeschwächt, um schneller zu werden.
+- [x] Tests laufen 3× hintereinander stabil (keine Flakes durch Parallelität).
 
 ## Comments
 
@@ -80,3 +80,15 @@ prüft die Blase nun an **jedem** Wort auch vertikal; mit altem Code schlug er a
 Karte im Haus, rückte eine neue Karte in Slot 1 nach → gezogen wurde eine *andere* Karte als die geprüfte.
 Der alte Test hat das durch Weiterspielen verdeckt. Jetzt wird die Karte über `data-eid` festgehalten.
 Lokal vorher 4 von 60 Wiederholungen rot (`--repeat-each 15`), nachher 120/120 grün; Gesamtlauf 3×: 24,6 / 24,3 / 26,3 s.
+
+**Nachher in der CI (PR #2, Run 47289946677, eb2c75b, Browser-Cache getroffen):** **Job 2:07 min**, grün,
+20/20 ohne Wiederholung/Flake. Testschritt 1:20 min (vorher 5:40 bzw. ~3:45 ohne den Fehler),
+`install-deps webkit` (apt) 29 s.
+
+| | Vorher | Nachher | Ersparnis |
+|---|---|---|---|
+| Lokal (Chromium, 20 Läufe) | 2,5 min | 24 s | −84 % |
+| CI e2e-Job | 6:11 min (rot) / ~4:30 min ohne Fehler | 2:07 min | −66 % / −53 % |
+
+Rest-Potenzial: Die apt-Systempakete (~30 s) ließen sich über das offizielle Playwright-Container-Image
+sparen; Geräte-Aufteilung (Vorschlag 2) bleibt als Reserve, falls die Testanzahl wächst.
