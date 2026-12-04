@@ -25,9 +25,12 @@ export default defineConfig({
     ? [
         { name: "edge-ipad-hoch", use: { ...devices["iPad (gen 7)"], browserName: "chromium", channel: "msedge" } },
         { name: "edge-ipad-quer", use: { ...devices["iPad (gen 7) landscape"], browserName: "chromium", channel: "msedge" } },
+        { name: "edge-iphone", use: { ...devices["iPhone 13"], browserName: "chromium", channel: "msedge" } },
       ]
     : [
         { name: "ipad-hoch", use: { ...devices["iPad (gen 7)"], browserName: "webkit" } },
         { name: "ipad-quer", use: { ...devices["iPad (gen 7) landscape"], browserName: "webkit" } },
+        { name: "iphone", use: { ...devices["iPhone 13"] } },
+        { name: "iphone-se", use: { ...devices["iPhone SE"] } },
       ],
 });

@@ -30,3 +30,15 @@ Vorführung: Kind spielt alle Stufen + Rätsel, auch offline.
   zweite Reihe (Rätsel, Schreiben) unter den Rand. 3 Spalten nur noch im Hochformat oder unter 940 px.
 - Mein Bauernhof: Freie Plätze sind deckend, Zaun und Hügelkante scheinen nicht mehr durch.
 - `npm test` lief unter Node 22 nicht (Ordner als Argument) → jetzt Glob `tests/unit/*.test.js`, 36/36 grün.
+
+**2026-12-04 – Mobile-Durchsicht (iPhone SE, iPhone 13/15 hoch + quer, iPad)**
+- Ursache für über den Rand ragende Kopfleisten: Grid-Spalten mit `min-width: auto` → jetzt `minmax(0, 1fr)`
+  für Runde, Start und Hof.
+- Neuer Handy-Block (≤ 600 px): kompakte Leiste, kleiner Begleiter, Sortieren mit 3 Karten/3 Häusern
+  in Displaybreite, Rätsel-Werkstatt zweispaltig, Hof-Plätze skaliert.
+- Neuer Block für Handy quer (Höhe ≤ 500 px): Begleiter als eigene Spalte, Sortieren als Zeile, Hof angepasst.
+- Notch/Home-Balken: `env(safe-area-inset-*)` in Leisten, Vorhängen, Toast und Lehrkraft-Bereich;
+  Vorhänge scrollen, wenn sie höher als das Display sind.
+- Plopp-Animation ließ die Seite seitlich wackeln (Rätsel-Karte kurz 115 % breit) → `overflow-x: clip`.
+- CI testet jetzt zusätzlich auf iPhone 13 und iPhone SE (WebKit). Neuer e2e-Test: kein Bildschirm breiter
+  als das Display, Auswahl-Blase bleibt im Bild.

@@ -4,7 +4,7 @@
 
 /* ---------- Start ---------- */
 .start {
-  min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto;
+  min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr);
   background: linear-gradient(180deg, var(--pfirsich) 0%, var(--creme) 55%);
   position: relative; overflow-x: hidden;
 }
@@ -17,7 +17,7 @@
 }
 .welt-sonne { position: fixed; top: -60px; left: 50%; width: 220px; height: 220px; margin-left: -110px; border-radius: 50%; background: var(--sonne-hell); opacity: .8; z-index: 0; }
 .start > header, .start > main, .start > footer { position: relative; z-index: 1; }
-.start-leiste { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px 0; }
+.start-leiste { display: flex; justify-content: space-between; align-items: center; padding: calc(16px + env(safe-area-inset-top)) 20px 0; }
 .scheune-knopf {
   display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--tinte);
   background: var(--papier); border: var(--kontur) solid var(--tinte); border-radius: var(--radius);
@@ -62,8 +62,8 @@
 .schloss svg { width: 100%; height: 100%; }
 
 /* ---------- Runde (Rahmen) ---------- */
-.runde { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--creme); }
-.leiste { display: flex; align-items: center; gap: 12px; padding: 14px 18px 0; }
+.runde { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); background: var(--creme); }
+.leiste { display: flex; align-items: center; gap: 12px; padding: calc(14px + env(safe-area-inset-top)) 18px 0; }
 .leiste .ballen { flex: 1; }
 .ballen { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .ballen i { width: 36px; height: 26px; border-radius: 9px; border: 3px dashed var(--stroh-dunkel); }
@@ -190,7 +190,7 @@
 .vn-weiter { grid-column: 1 / -1; }
 .bleibt-knopf { --g: var(--tinte); --g-hell: var(--papier); }
 
-.wort { font: inherit; color: inherit; background: none; border: 0; padding: 2px 4px; border-radius: 10px; cursor: pointer; min-height: 48px; }
+.wort { font: inherit; color: inherit; background: none; border: 0; padding: 2px 4px; border-radius: 10px; cursor: pointer; min-height: 48px; min-width: 44px; }
 .wort:active { background: var(--sonne-hell); }
 .wort.gefunden { background: var(--sonne-hell); outline: 3px dashed var(--holz); }
 .wort.korrigiert { color: var(--g); font-weight: 700; background: var(--g-hell); }
@@ -269,8 +269,8 @@
 a.knopf { text-decoration: none; color: var(--tinte); }
 
 /* ---------- Mein Bauernhof ---------- */
-.hof { height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--pfirsich); overflow: hidden; }
-.hof-leiste { display: flex; align-items: center; gap: 14px; padding: 14px 18px; position: relative; z-index: 5; }
+.hof { height: 100dvh; display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); background: var(--pfirsich); overflow: hidden; }
+.hof-leiste { display: flex; align-items: center; gap: 14px; padding: calc(14px + env(safe-area-inset-top)) 18px 14px; position: relative; z-index: 5; }
 .hof-leiste h1 { margin: 0; font-size: 36px; flex: 1; color: var(--holz-dunkel); }
 .regal { display: flex; gap: 10px; background: var(--holz); border: var(--kontur) solid var(--tinte); border-radius: var(--radius); padding: 6px 12px; }
 .orden { width: 64px; height: 64px; border-radius: 50%; border: var(--kontur) solid var(--tinte); background: var(--papier); box-shadow: inset 0 0 0 6px var(--sonne); display: grid; place-items: center; }
@@ -323,12 +323,163 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .bilder { grid-template-columns: repeat(2, minmax(130px, 200px)); }
   .vorher-nachher { grid-template-columns: 1fr; }
 }
+/* ---------- Handy (iPhone) hochkant ---------- */
 @media (max-width: 600px) {
-  .kacheln { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
-  .begruessung { margin-left: 0; }
+  :root { --touch: 56px; --kontur: 3px; --radius: 18px; --radius-l: 26px; }
+
+  /* Start */
+  .start-leiste { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  .scheune-knopf { font-size: 18px; padding: 4px 12px 4px 6px; gap: 8px; }
+  .scheune-knopf svg { width: 52px; height: 46px; }
+  .scheune-knopf .anzahl { font-size: 17px; padding: 0 8px; }
+  .start-mitte { padding: 4px 12px 16px; gap: 14px; }
+  .held { gap: 4px; }
+  .held-figur .maskottchen { width: 100px; height: 135px; }
+  .start h1 { font-size: clamp(30px, 9vw, 40px); }
+  .pronomen-zeile { font-size: 26px; gap: 8px; }
+  .pronomen-zeile span { padding: 0 10px; }
+  .begruessung { margin-left: 0; font-size: 20px; }
   .begruessung::after { display: none; }
-  .slot { width: 140px; height: 200px; }
-  .karte { width: 132px; height: 190px; }
-  .karte-bild { width: 90px; height: 90px; }
-  .karte .nomen { font-size: 24px; }
+  .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .kachel { min-height: 180px; padding: 10px 6px; }
+  .kachel .bild { width: 110px; height: 84px; }
+  .kachel .name { font-size: 22px; }
+  .kachel .sterne, .kachel .sterne svg { height: 30px; }
+  .kachel .sterne svg { width: 30px; }
+  .abzeichen { width: 42px; height: 42px; font-size: 20px; top: -10px; right: -6px; }
+  .start-fuss { padding: 0 12px calc(14px + env(safe-area-inset-bottom)); }
+
+  /* Rahmen einer Runde: Leiste passt in 375 px */
+  .leiste { gap: 4px; padding: 8px max(8px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); }
+  .leiste .knopf--rund { width: 48px; min-width: 48px; min-height: 48px; height: 48px; }
+  .leiste .ballen { min-width: 0; gap: 3px; flex-wrap: nowrap; }
+  .ballen i { flex: 0 1 18px; min-width: 6px; height: 14px; border-width: 2px; border-radius: 5px; }
+  .ballen i.voll { border-width: 2px; }
+  .schalter { min-height: 48px; padding: 4px 6px; }
+  .schalter span { display: none; }
+  .schalter i { width: 44px; height: 26px; }
+  .schalter i::after { width: 16px; height: 16px; }
+  .schalter.an i::after { transform: translateX(18px); }
+  .runde-mitte { padding: 6px max(10px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); gap: 8px; }
+  .begleiter { gap: 6px; justify-content: flex-start; }
+  .begleiter .maskottchen { width: 58px; height: 78px; }
+  .begleiter .blase { font-size: 18px; padding: .35em .6em; }
+
+  /* Knöpfe für er/sie/es */
+  .pknopf { min-width: 92px; min-height: 64px; font-size: 28px; }
+  .pknopf--klein { min-width: 64px; min-height: 52px; font-size: 22px; padding: 0 .4em; }
+  .auswahl-pop { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 16px); gap: 8px; padding: 8px; }
+
+  /* Sortieren: 3 Karten und 3 Häuser nebeneinander */
+  .sortieren { gap: 10px; min-height: calc(100dvh - 190px); }
+  .ablage { gap: 8px; min-height: 160px; flex-wrap: nowrap; }
+  .slot { width: calc((100vw - 48px) / 3); max-width: 120px; height: 158px; border-width: 3px; }
+  .karte { width: calc((100vw - 56px) / 3); max-width: 116px; height: 152px; padding-top: 8px; }
+  .karte-bild, .karte .emoji-bild { width: 72px; height: 72px; }
+  .emoji-bild { font-size: 52px; }
+  .karte .nomen { font-size: 18px; }
+  .karte .vorlesen { width: 40px; height: 40px; min-width: 40px; min-height: 40px; right: -8px; top: -10px; }
+  .haeuser { gap: 8px; }
+  .haus { width: calc((100vw - 48px) / 3); max-width: 150px; }
+  .schild { font-size: 24px; padding: 4px 12px; min-height: 48px; }
+
+  /* Hör-Sätze */
+  .hoer-karte { padding: 14px 16px; gap: 10px 16px; }
+  .hoer-knopf { width: 92px; height: 92px; }
+  .hoer-knopf svg { width: 54px !important; height: 54px !important; }
+  .hoer-bild { width: 100px; height: 100px; }
+  .hoer-satz { font-size: 24px; }
+  .pwahl { gap: 10px; }
+  .gesammelt { font-size: 19px; }
+
+  /* Texte */
+  .satz { padding: 6px 10px; gap: 8px; }
+  .satz .vorlesen { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+  .satz-text { font-size: 21px; line-height: 2; }
+  .kl { margin: 0 2px; padding: 2px 4px; border-width: 3px; gap: 4px; }
+  .kl-feld { min-width: 64px; min-height: 40px; }
+  .sv-kopf { font-size: 20px; gap: 8px; }
+  .sv-kopf .vorlesen { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+  .sv-text, .detektiv-text { font-size: 21px; line-height: 2.1; padding: 10px 12px; }
+  .gruppe { min-height: 44px; padding: 0 6px; }
+  .wort { min-height: 44px; min-width: 44px; padding: 2px 2px; }
+  .geschichte-fertig, .vorher-nachher { padding: 14px; }
+  .geschichte { font-size: 21px; }
+  .vn-spalte { font-size: 19px; }
+
+  /* Rätsel + Werkstatt */
+  .raetsel-karte { padding: 12px 14px; gap: 10px; }
+  .raetsel-karte .vorlesen { width: 48px; min-width: 48px; height: 48px; min-height: 48px; }
+  .raetsel-text { font-size: 22px; }
+  .bilder, .bilder--viele { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+  .bildwahl { padding: 8px 4px; }
+  .bildwahl .tier, .bildwahl .emoji-bild { width: 80px; height: 80px; }
+  .bildwahl-name { font-size: 20px; }
+  .werk-titel { font-size: 24px; }
+  .geheim-karte { position: static; align-self: flex-end; font-size: 16px; }
+  .bau-zeile { padding: 10px; gap: 8px; }
+  .baustein { font-size: 20px; min-height: 48px; min-width: 64px; padding: 0 10px; }
+  .bau-ende { min-width: 0; width: 100%; font-size: 22px; min-height: 52px; }
+
+  /* Belohnungen */
+  .buehne-karte { padding: 18px 14px; }
+  .buehne-karte h2 { font-size: 26px; }
+  .meso-tier { width: 160px; height: 160px; }
+  .meso-blase { font-size: 22px; }
+  .urkunde h2 { font-size: 32px; }
+  .fest-maskottchen { display: none; }
+
+  /* Mein Bauernhof */
+  .hof-leiste { gap: 8px; padding: calc(10px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 10px max(10px, env(safe-area-inset-left)); }
+  .hof-leiste h1 { font-size: 22px; line-height: 1.1; }
+  .regal { gap: 4px; padding: 4px 6px; }
+  .orden { width: 40px; height: 40px; box-shadow: inset 0 0 0 4px var(--sonne); }
+  .orden .stern { width: 12px; height: 12px; }
+  .platz { width: clamp(58px, 17vw, 110px); }
+  .platz.hinten { width: clamp(50px, 14vw, 96px); }
+  .platz.leer { font-size: 30px; border-width: 3px; }
+  .platz .sprech { white-space: normal; width: max-content; max-width: 62vw; font-size: 17px; }
+  .hof-leer { font-size: 19px; }
+}
+
+/* ---------- Handy quer (wenig Höhe) ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --touch: 52px; }
+  .runde-mitte { grid-template-columns: 96px minmax(0, 1fr); padding: 6px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  .begleiter .maskottchen { width: 70px; height: 94px; }
+  .begleiter { flex-direction: column-reverse; position: sticky; top: 6px; justify-content: flex-start; }
+  .begleiter .blase { font-size: 15px; max-width: 96px; text-align: center; }
+  .begleiter .blase::after { width: 16px; height: 16px; left: 50%; top: auto; bottom: -11px; transform: translateX(-50%) rotate(-45deg); }
+  .leiste { padding: 6px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
+  .leiste .knopf--rund { width: 46px; min-width: 46px; height: 46px; min-height: 46px; }
+  .ballen i { width: 22px; height: 16px; }
+  /* Sortieren: Karten links, Häuser rechts */
+  .sortieren { flex-direction: row; align-items: center; min-height: 0; gap: 12px; }
+  .ablage { flex: 1; gap: 8px; min-height: 0; flex-wrap: nowrap; }
+  .slot { width: 104px; height: 140px; border-width: 3px; }
+  .karte { width: 100px; height: 136px; padding-top: 6px; }
+  .karte-bild, .karte .emoji-bild { width: 64px; height: 64px; }
+  .karte .nomen { font-size: 18px; }
+  .karte .vorlesen { width: 40px; height: 40px; min-width: 40px; min-height: 40px; right: -8px; top: -10px; }
+  .haeuser { flex: 1; gap: 8px; }
+  .haus { width: 110px; }
+  .schild { font-size: 24px; padding: 2px 12px; min-height: 44px; }
+  /* Belohnung muss ganz auf den Bildschirm */
+  .buehne-karte { padding: 12px 18px; }
+  .buehne-karte h2 { font-size: 24px; margin-bottom: 0; }
+  .meso-tier { width: 120px; height: 120px; }
+  .meso-blase { font-size: 20px; }
+  .knopfreihe { margin-top: 8px; }
+  .medaille { width: 90px; height: 90px; }
+  .fest-maskottchen { display: none; }
+  .start-vorhang .maskottchen { width: 130px; height: 175px; }
+  .los { width: 110px; height: 110px; }
+  /* Hof: Tiere nach Höhe, Scheune kleiner */
+  .hof-leiste { padding: calc(6px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 6px max(14px, env(safe-area-inset-left)); }
+  .hof-leiste h1 { font-size: 26px; }
+  .orden { width: 44px; height: 44px; }
+  .platz { width: clamp(56px, 24vh, 120px); }
+  .platz.hinten { width: clamp(48px, 20vh, 104px); }
+  .sz-scheune { width: min(28%, 34vh); }
+  .platz.ehrenplatz { left: 30% !important; bottom: 62% !important; }
 }

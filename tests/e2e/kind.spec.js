@@ -250,3 +250,41 @@ test("Offline: App lädt ohne Netz neu", async ({ page, context, browserName }) 
   await expect(page.locator(".karte").first()).toBeVisible();
   await context.setOffline(false);
 });
+
+test("Kein Bildschirm ist breiter als das Display (iPad + iPhone)", async ({ page }) => {
+  const breiter = async (wo) => {
+    const m = await page.evaluate(() => {
+      // Animationen ans Ende spulen und den Rand-Schutz (overflow-x: clip) kurz aufheben,
+      // damit echte Layout-Fehler sichtbar werden
+      document.getAnimations().forEach((a) => { try { a.finish(); } catch {} });
+      for (const e of [document.documentElement, document.body]) e.style.overflowX = "visible";
+      const zuBreit = [...document.querySelectorAll("body *")]
+        .filter((e) => e.getBoundingClientRect().right > innerWidth + 1)
+        .slice(0, 3)
+        .map((e) => `${e.tagName.toLowerCase()}.${[...e.classList].join(".")}`);
+      const doc = document.documentElement.scrollWidth;
+      for (const e of [document.documentElement, document.body]) e.style.overflowX = "";
+      return { doc, fenster: innerWidth, zuBreit };
+    });
+    expect(m.doc, `${wo}: Seite ${m.doc}px breit, Display ${m.fenster}px – ${m.zuBreit.join(", ")}`)
+      .toBeLessThanOrEqual(m.fenster + 1);
+  };
+  for (const ziel of ["#/", "#/hof", "#/lehrkraft"]) {
+    await page.goto("/" + ziel);
+    await page.waitForTimeout(400);
+    await breiter(ziel);
+  }
+  for (const [ziel, typ] of [["#/stufe/1", "sortieren"], ["#/stufe/2", "lueckentext"], ["#/stufe/3", "stellvertreter"], ["#/raetsel", "raetsel"]]) {
+    await page.goto("/" + ziel);
+    await demoUeberspringen(page, typ);
+    await breiter(ziel);
+  }
+  // Auswahl-Blase (bleibt / Er / Sie / Es) passt aufs Display – auch am rechten Rand
+  await page.goto("/#/stufe/3");
+  await demoUeberspringen(page, "stellvertreter");
+  await page.locator(".gruppe").last().click();
+  const pop = await page.locator(".auswahl-pop").boundingBox();
+  const breite = page.viewportSize().width;
+  expect(pop.x).toBeGreaterThanOrEqual(0);
+  expect(pop.x + pop.width).toBeLessThanOrEqual(breite + 1);
+});

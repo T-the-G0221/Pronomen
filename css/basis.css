@@ -5,10 +5,14 @@ html {
   touch-action: manipulation;          /* kein Doppeltipp-Zoom */
   overscroll-behavior: none;           /* kein Pull-to-Refresh */
   height: 100%;
+  /* Plopp-/Einlauf-Animationen ragen kurz über den Rand → nie seitlich wackeln */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 body {
   margin: 0;
   min-height: 100%;
+  overflow-x: clip;                    /* kein hidden: würde position: sticky brechen */
   font-family: var(--schrift);
   font-size: var(--fs-kind);
   color: var(--tinte);
@@ -104,7 +108,10 @@ button { font-family: inherit; color: inherit; }
   position: fixed; inset: 0; z-index: 200;
   display: grid; place-items: center;
   background: rgba(255, 246, 227, .9);
-  padding: 16px;
+  /* Notch/Home-Leiste freihalten; zu hohe Inhalte (Handy quer) lassen sich scrollen */
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overflow-y: auto; overscroll-behavior: contain;
 }
 .dunkel { background: rgba(62, 42, 28, .5); }
 .buehne-karte {
@@ -141,7 +148,7 @@ button { font-family: inherit; color: inherit; }
 
 /* --- Toast --- */
 .toast {
-  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   background: var(--tinte); color: var(--papier);
   padding: 12px 20px; border-radius: 14px; z-index: 900; font-size: 20px;
   max-width: calc(100vw - 32px);

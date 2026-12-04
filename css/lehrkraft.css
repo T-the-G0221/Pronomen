@@ -3,9 +3,9 @@
 .lk { min-height: 100dvh; font-size: 18px; background: var(--creme); }
 .lk-kopf {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 12px 24px; background: var(--papier); border-bottom: 2px solid #E8D9BF; font-size: 20px;
+  padding: calc(12px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left)); background: var(--papier); border-bottom: 2px solid #E8D9BF; font-size: 20px;
 }
-.lk-inhalt { max-width: 760px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.lk-inhalt { max-width: 760px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 16px; }
 .lk-inhalt h1 { font-size: 30px; margin: 0; }
 .lk-knopf {
   font: inherit; font-size: 18px; min-height: 48px; padding: 0 18px; border-radius: 12px; cursor: pointer;
