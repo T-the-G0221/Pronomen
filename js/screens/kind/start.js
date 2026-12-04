@@ -48,7 +48,7 @@ export async function zeigeStart(app) {
 
   app.innerHTML = "";
   const s = el(`<div class="start">
-    <div class="welt-sonne"></div><div class="welt-zaun"></div><div class="welt-boden"></div><div class="schnee" aria-hidden="true"></div>
+    <div class="welt-sonne"></div><div class="welt-zaun"></div><div class="welt-boden"></div><div class="schnee" aria-hidden="true"></div><div class="lichter" aria-hidden="true"></div>
     <header class="start-leiste">
       <button class="knopf knopf--rund" data-ton aria-label="Ton an oder aus"></button>
       <a class="scheune-knopf" href="#/hof" aria-label="${thema.ort}">

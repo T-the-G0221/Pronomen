@@ -689,3 +689,61 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .themen-name { font-size: 22px; }
   .themen-eintrag { padding: 10px 8px 8px; }
 }
+
+/* ---------- Winter: Schnee am Rand, Schneehauben, Lichterkette ----------
+   Alles nur Deko (pointer-events: none) und nur im Winter. Farben: Schnee, Flieder, Gelb/Orange/Violett –
+   kein Blau/Rot/Grün (Farbregel). */
+#app::before, #app::after { display: none; }
+[data-thema="winter"] #app::before, [data-thema="winter"] #app::after {
+  display: block; content: ""; position: fixed; left: 0; right: 0; z-index: 50; pointer-events: none;
+}
+/* oben: Schneekante mit kleinen Wehen */
+[data-thema="winter"] #app::before {
+  top: 0; height: 18px;
+  background:
+    radial-gradient(circle at 50% 0, #FFFFFF 0 10px, #CFC8E0 10px 12px, transparent 12.5px) 0 0 / 38px 18px repeat-x,
+    radial-gradient(circle at 50% 0, #FFFFFF 0 7px, #CFC8E0 7px 9px, transparent 9.5px) 19px 0 / 38px 14px repeat-x,
+    linear-gradient(#FFFFFF, #FFFFFF) 0 0 / 100% 5px no-repeat;
+}
+/* unten: Schneewehen in den Ecken */
+[data-thema="winter"] #app::after {
+  bottom: 0; height: 64px; z-index: 0;     /* hinter den Knöpfen am unteren Rand (Footer hat z-index 1) */
+  background:
+    radial-gradient(ellipse 110px 46px at 0 100%, #FFFFFF 0 96%, transparent 100%),
+    radial-gradient(ellipse 80px 32px at 118px 100%, #FFFFFF 0 96%, transparent 100%),
+    radial-gradient(ellipse 110px 46px at 100% 100%, #FFFFFF 0 96%, transparent 100%),
+    radial-gradient(ellipse 80px 32px at calc(100% - 118px) 100%, #FFFFFF 0 96%, transparent 100%);
+  filter: drop-shadow(0 -2px 0 #CFC8E0);
+}
+/* Schneehaube auf den Kacheln */
+[data-thema="winter"] .kachel::before {
+  content: ""; position: absolute; left: 7%; right: 27%; top: -15px; height: 22px; z-index: 1; pointer-events: none;
+  background: #FFFFFF; border: var(--kontur) solid var(--tinte); border-bottom: 0;
+  border-radius: 60% 55% 0 0 / 100% 100% 0 0;
+}
+[data-thema="winter"] .kachel--bald::before { opacity: .6; }
+/* Lichterkette (der kleine Weihnachts-Touch): nur auf dem Startbildschirm, mittig zwischen den Knöpfen */
+.lichter { display: none; }
+[data-thema="winter"] .lichter {
+  display: block; position: absolute; top: 6px; left: 0; right: 0; height: 34px; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 12px 24px, #FFC23D 0 6px, #3E2A1C 6px 7.5px, transparent 8px) 0 0 / 96px 34px repeat-x,
+    radial-gradient(circle at 36px 27px, #F28A2E 0 6px, #3E2A1C 6px 7.5px, transparent 8px) 0 0 / 96px 34px repeat-x,
+    radial-gradient(circle at 60px 24px, #B09BDC 0 6px, #3E2A1C 6px 7.5px, transparent 8px) 0 0 / 96px 34px repeat-x,
+    radial-gradient(circle at 84px 27px, #F7BAC4 0 6px, #3E2A1C 6px 7.5px, transparent 8px) 0 0 / 96px 34px repeat-x,
+    linear-gradient(#3E2A1C, #3E2A1C) 0 15px / 100% 2px no-repeat;
+  animation: glimmen 2.6s ease-in-out infinite alternate;
+}
+@keyframes glimmen { from { opacity: .72; } to { opacity: 1; } }
+.ruhig .lichter { animation: none; }
+@media (max-width: 600px) {
+  [data-thema="winter"] #app::after { height: 44px; background-size: 70% 100%, 50% 100%, 70% 100%, 50% 100%; }
+  [data-thema="winter"] .kachel::before { height: 16px; top: -11px; }
+  [data-thema="winter"] .lichter { display: none; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  [data-thema="winter"] #app::before { height: 10px; background-size: 24px 10px, 24px 8px, 100% 3px; background-position: 0 0, 12px 0, 0 0; }
+  [data-thema="winter"] #app::after { height: 30px; }
+  [data-thema="winter"] .kachel::before { height: 10px; top: -8px; border-width: 3px; }
+  [data-thema="winter"] .lichter { display: none; }
+}
