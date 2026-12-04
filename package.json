@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node tools/server.mjs 8080",
-    "test": "node --test tests/unit/",
+    "test": "node --test \"tests/unit/*.test.js\"",
     "test:e2e": "playwright test --config tests/playwright.config.js",
     "beispielpaket": "node tools/baue-beispielpaket.mjs"
   },

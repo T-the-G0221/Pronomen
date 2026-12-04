@@ -24,3 +24,9 @@ Vorführung: Kind spielt alle Stufen + Rätsel, auch offline.
   - Lehrkraft-Bereich ist ein Platzhalter mit Einstellungen (ruhiger Modus, sprechen, Effekttöne), ohne PIN.
 - Gefundene und behobene Fehler: Tipp „fiel“ beim Überspringen der Demo auf das Element darunter;
   offline konnte das Beispielpaket fehlen, wenn der Service Worker die Seite noch nicht steuerte.
+
+**2026-12-03 – Nachbesserungen nach Durchsicht**
+- Start im Querformat (z. B. 1024×768): Die 5 Kacheln stehen jetzt in einer Reihe. Vorher rutschte die
+  zweite Reihe (Rätsel, Schreiben) unter den Rand. 3 Spalten nur noch im Hochformat oder unter 940 px.
+- Mein Bauernhof: Freie Plätze sind deckend, Zaun und Hügelkante scheinen nicht mehr durch.
+- `npm test` lief unter Node 22 nicht (Ordner als Argument) → jetzt Glob `tests/unit/*.test.js`, 36/36 grün.

@@ -329,10 +329,11 @@ Nach der Freigabe lege ich pro Meilenstein eine Issue-Datei unter `.scratch/pron
 ## 13. Offene Fragen
 
 1. **Hase als Ersatz für den Hahn** – einverstanden? (Alternativen: der Hund + Esel reichen, dann nur 4 Rätsel.)
-2. **Teilen sich mehrere Kinder ein iPad?** Wenn ja, mischen sich Bauernhof und Fortschritt. Varianten:
+2. ✅ **Entschieden 2026-12-04: ein Kind = ein iPad (Variante a), keine Profilwahl.**
+   ~~Teilen sich mehrere Kinder ein iPad?~~ Wenn ja, mischen sich Bauernhof und Fortschritt. Varianten:
    (a) ein iPad = ein Kind (einfach, Plan-Standard), (b) kleine Profilwahl mit Tier-Symbol statt Namen.
 3. **Mehrteilige QR-Codes** (Abschnitt 6) – einverstanden? Sonst muss die Lehrerin große Pakete per Datei/AirDrop verteilen.
-4. **Hosting**: Gibt es ein GitLab (Schule/privat) für GitLab Pages? Die iPads brauchen eine https-Adresse (Kamera, Installation).
+4. ✅ **Entschieden 2026-12-04: GitHub Pages** (Ticket 05). ~~Hosting~~: Gibt es ein GitLab (Schule/privat) für GitLab Pages? Die iPads brauchen eine https-Adresse (Kamera, Installation).
 5. **Entwicklungsrechner**: Node.js fehlt (für `node --test`, Playwright und den Testserver). Darf ich
    Node.js LTS per `winget install OpenJS.NodeJS.LTS` installieren? Python brauche ich dann nicht;
    im README bleibt `python3 -m http.server` als eine von zwei Start-Möglichkeiten.
