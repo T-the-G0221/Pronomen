@@ -2,6 +2,7 @@
 
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { entsperre } from "./hilfen.js";
 import { bereiteVor as detektivVor } from "../../js/kern/fehlerdetektiv.js";
 
 const beispiel = JSON.parse(readFileSync(new URL("../../beispielpaket.json", import.meta.url), "utf8"));
@@ -277,7 +278,7 @@ test("Welt wählen: Winter hat eigene Aufgaben, eigene Tiere und eigenen Ort", a
 });
 
 test("Lehrerin legt fest, welche Welten die Kinder wählen können", async ({ page }) => {
-  await page.goto("/#/lehrkraft");
+  await entsperre(page, "/#/lehrkraft/einstellungen");
   const winter = page.locator('[data-welt="winter"]'), hof = page.locator('[data-welt="bauernhof"]');
   await expect(winter).toBeChecked();
   await expect(hof).toBeChecked();
@@ -291,7 +292,7 @@ test("Lehrerin legt fest, welche Welten die Kinder wählen können", async ({ pa
   await page.goto("/?thema=winter");
   await expect(page.locator("h1")).toHaveText("Pronomen-Bauernhof");
   // Wieder freigeben → Kinder wählen selbst
-  await page.goto("/#/lehrkraft");
+  await entsperre(page, "/#/lehrkraft/einstellungen");
   await page.locator('[data-welt="winter"]').check();
   await expect(page.locator('[data-welt="bauernhof"]')).toBeEnabled();   // gespeichert, Liste neu gezeichnet
   await page.goto("/");
@@ -300,7 +301,7 @@ test("Lehrerin legt fest, welche Welten die Kinder wählen können", async ({ pa
   // Aktive Welt abwählen → Kinder landen in der anderen Welt
   await page.locator('.themen-eintrag[data-thema="winter"]').click();
   await expect(page.locator("h1")).toHaveText("Pronomen-Winter");
-  await page.goto("/#/lehrkraft");
+  await entsperre(page, "/#/lehrkraft/einstellungen");
   await page.locator('[data-welt="winter"]').uncheck();
   await expect(page.locator('[data-welt="bauernhof"]')).toBeDisabled();
   await page.goto("/");

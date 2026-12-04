@@ -4,7 +4,8 @@
 import { zeigeStart } from "./screens/kind/start.js";
 import { zeigeKachel } from "./screens/kind/runde.js";
 import { zeigeBauernhof } from "./screens/kind/bauernhof.js";
-import { zeigeLehrkraft } from "./screens/lehrkraft/platzhalter.js";
+import { zeigeLehrkraft } from "./screens/lehrkraft/bereich.js";
+import { mitPin, sperre } from "./screens/lehrkraft/pin.js";
 import { stopp } from "./ui/vorlesen.js";
 import { schliesseAuswahl } from "./ui/auswahl.js";
 
@@ -12,7 +13,8 @@ const ROUTEN = [
   [/^#\/stufe\/([123])$/, (app, m, s) => zeigeKachel(app, Number(m[1]), s)],
   [/^#\/raetsel$/, (app, m, s) => zeigeKachel(app, "raetsel", s)],
   [/^#\/hof$/, (app, m, s) => zeigeBauernhof(app, s)],
-  [/^#\/lehrkraft/, (app, m, s) => zeigeLehrkraft(app, s)],
+  // Alles unter #/lehrkraft nur nach richtiger PIN (auch bei direkt eingetippter Adresse)
+  [/^#\/lehrkraft(\/.*)?$/, (app, m, s) => mitPin(app, s, () => zeigeLehrkraft(app, m[1] ?? "", s))],
   [/.*/, (app) => zeigeStart(app)],
 ];
 
@@ -26,6 +28,8 @@ export function starteRouter(app) {
     document.querySelectorAll(".vorhang, .demo-sperre, .zeigehand, .geist, .funke").forEach((x) => x.remove());
     aktuell = new AbortController();
     const hash = location.hash || "#/";
+    // Wer den Lehrkraft-Bereich verlässt, muss beim nächsten Mal wieder die PIN eingeben
+    if (!/^#\/lehrkraft(\/|$)/.test(hash)) sperre();
     for (const [muster, screen] of ROUTEN) {
       const m = hash.match(muster);
       if (m) {

@@ -6,6 +6,7 @@ import { tierKopf } from "../../ui/svg/tiere.js";
 import { sprich, entsperren } from "../../ui/vorlesen.js";
 import { ton, tonEntsperren } from "../../ui/ton.js";
 import { einstellungen, setze, aktuellesThema, freieThemen, sprache } from "../../einstellungen.js";
+import { istThemenPaket } from "../../kern/themen.js";
 import { aktivesPaket, geloesteAufgaben, ladeHof } from "../../speicher/daten.js";
 import { aufgabenFuerKachel } from "../../kern/paket.js";
 
@@ -30,7 +31,7 @@ const KACHELN = [
 export async function zeigeStart(app) {
   const e = einstellungen();
   const thema = aktuellesThema();
-  const paket = await aktivesPaket(e.aktivesPaket);
+  const paket = await aktivesPaket(e.aktivesPaket, thema.id);
   const geloest = await geloesteAufgaben(paket.id);
   const hof = await ladeHof(thema.id);
 
@@ -135,7 +136,8 @@ function zeigeThemenWahl(app) {
     ton("tipp");
     const t = freieThemen().find((x) => x.id === id);
     sprich(`${t.name}.`);
-    if (id !== aktuell) await setze({ thema: id, aktivesPaket: id });
+    // Eigenes Paket der Lehrerin bleibt aktiv – dann wechseln nur Aussehen und Belohnungen
+    if (id !== aktuell) await setze(istThemenPaket(einstellungen().aktivesPaket) ? { thema: id, aktivesPaket: id } : { thema: id });
     zu();
     if (id !== aktuell) await zeigeStart(app);
   }));

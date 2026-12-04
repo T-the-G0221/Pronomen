@@ -2,7 +2,7 @@
 
 .lk { min-height: 100dvh; font-size: 18px; background: var(--creme); }
 .lk-kopf {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap;
   padding: calc(12px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left)); background: var(--papier); border-bottom: 2px solid #E8D9BF; font-size: 20px;
 }
 .lk-inhalt { max-width: 760px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 16px; }
@@ -12,6 +12,14 @@
   border: 2px solid var(--tinte-weich); background: var(--papier); color: var(--tinte);
   display: inline-flex; align-items: center; gap: 8px; text-decoration: none; align-self: flex-start;
 }
+.lk-nav { display: flex; gap: 6px; margin-right: auto; }
+.lk-nav a { color: var(--tinte); text-decoration: none; padding: 8px 14px; border-radius: 10px; font-size: 18px; }
+.lk-nav a.aktiv { background: var(--violett-hell); font-weight: 700; }
+.lk-knopf--haupt { background: var(--violett-dunkel); border-color: var(--violett-dunkel); color: var(--papier); font-weight: 700; }
+.lk-knopf--gefahr { background: var(--holz-dunkel); border-color: var(--holz-dunkel); color: var(--papier); font-weight: 700; }
+.lk-knopf--gefahr-leise { border-color: var(--holz); color: var(--holz-dunkel); }
+.lk-knopf--klein { min-height: 44px; font-size: 16px; padding: 0 14px; }
+.lk-knopf:disabled { opacity: .5; cursor: default; }
 .lk-hinweis { background: var(--sonne-hell); padding: 14px; border-radius: 12px; margin: 0; line-height: 1.45; }
 .lk-schalter {
   display: flex; gap: 14px; align-items: flex-start; background: var(--papier); border: 2px solid #E8D9BF;
@@ -19,4 +27,209 @@
 }
 .lk-schalter input { width: 26px; height: 26px; margin-top: 2px; accent-color: var(--violett-dunkel); flex: none; }
 .lk-status { color: var(--tinte-weich); margin: 0; }
-.lk-inhalt h2 { font-size: 22px; margin: 8px 0 0; }
+
+/* PIN-Sperre: große Ziffern-Knöpfe, keine Tastatur */
+.lk-inhalt.pin { align-items: center; text-align: center; gap: 12px; }
+.pin-text { margin: 0; color: var(--tinte-weich); }
+.pin-punkte { display: flex; justify-content: center; gap: 18px; margin: 8px 0 0; }
+.pin-punkte i { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--tinte); }
+.pin-punkte i.voll { background: var(--violett); border-color: var(--violett-dunkel); }
+.pin-punkte.falsch { animation: wackeln .4s; }
+.pin-meldung { min-height: 1.45em; margin: 0; font-weight: 700; color: var(--tinte); }
+.pin-tasten { display: grid; grid-template-columns: repeat(3, 84px); gap: 14px; justify-content: center; }
+.pin-tasten button {
+  font: inherit; font-size: 32px; height: 76px; border-radius: 18px; cursor: pointer;
+  border: 3px solid var(--tinte-weich); background: var(--papier); color: var(--tinte);
+  touch-action: manipulation; -webkit-user-select: none; user-select: none;
+}
+.pin-tasten button:active { background: var(--violett-hell); }
+.pin-tasten .pin-loeschen { font-size: 26px; }
+.pin-hinweis { text-align: left; font-size: 16px; }
+@media (max-height: 560px) {
+  .pin-tasten { grid-template-columns: repeat(3, 72px); gap: 10px; }
+  .pin-tasten button { height: 56px; font-size: 26px; }
+}
+
+/* Pakete + Paket */
+.lk-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.lk-zeile--links { justify-content: flex-start; }
+.lk-zeile .lk-knopf { align-self: center; }
+.lk-text { margin: 0; color: var(--tinte-weich); line-height: 1.45; }
+.lk-leer { margin: 0; padding: 24px; text-align: center; border: 2px dashed #E8D9BF; border-radius: 14px; color: var(--tinte-weich); }
+.lk-zurueck { color: var(--tinte-weich); align-self: flex-start; }
+.lk-liste, .lk-aufgaben { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.lk-karte { background: var(--papier); border: 2px solid #E8D9BF; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.lk-karte--aktiv { border-color: var(--violett); box-shadow: 0 0 0 2px var(--violett-hell); }
+.lk-karte-kopf { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lk-karte-titel { font-size: 21px; margin-right: 4px; overflow-wrap: anywhere; }
+.lk-karte-info { margin: 0; color: var(--tinte-weich); }
+.lk-karte-knoepfe { display: flex; gap: 8px; flex-wrap: wrap; }
+.lk-marke { font-size: 14px; padding: 3px 10px; border-radius: 99px; background: var(--creme); border: 1px solid #E8D9BF; white-space: nowrap; }
+.lk-marke--aktiv { background: var(--violett-hell); border-color: var(--violett); font-weight: 700; }
+.lk-marke--warnung { background: var(--sonne-hell); border-color: var(--stroh-dunkel); }
+
+.lk-aufgabe {
+  display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 12px;
+  background: var(--papier); border: 2px solid #E8D9BF; border-radius: 14px; padding: 10px 14px;
+}
+.lk-aufgabe--aus { opacity: .6; }
+.lk-aufgabe--zieht { opacity: 1; box-shadow: var(--schatten); border-color: var(--violett); position: relative; z-index: 2; }
+.lk-griff {
+  font-size: 26px; line-height: 1; padding: 10px 6px; cursor: grab; color: var(--tinte-weich);
+  touch-action: none; -webkit-user-select: none; user-select: none;
+}
+.lk-typ-bild { display: inline-grid; width: 48px; height: 40px; flex: none; }
+.lk-typ-bild svg { width: 100%; height: 100%; }
+.lk-typ-bild--gross { width: 72px; height: 60px; }
+.lk-aufgabe-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lk-aufgabe-text > span { color: var(--tinte-weich); font-size: 16px; }
+.lk-warnung { margin: 4px 0 0; font-size: 15px; background: var(--sonne-hell); padding: 4px 8px; border-radius: 8px; }
+.lk-aufgabe-knoepfe { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+.lk-stufe, .lk-sichtbar { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; white-space: nowrap; }
+.lk-stufe select { font: inherit; min-height: 40px; padding: 0 8px; border-radius: 10px; border: 2px solid var(--tinte-weich); background: var(--papier); }
+.lk-sichtbar input { width: 24px; height: 24px; accent-color: var(--violett-dunkel); }
+.lk-stufe-fest { font-size: 15px; color: var(--tinte-weich); }
+@media (max-width: 620px) {
+  .lk-aufgabe { grid-template-columns: auto auto 1fr; }
+  .lk-aufgabe-knoepfe { grid-column: 1 / -1; justify-content: flex-start; }
+}
+
+/* Dialog */
+.lk-dialog-hinter {
+  position: fixed; inset: 0; z-index: 100; background: rgba(62, 42, 28, .5);
+  display: grid; place-items: center; padding: 16px; overflow-y: auto;
+}
+.lk-dialog {
+  background: var(--papier); border-radius: 18px; padding: 22px; width: min(560px, 100%);
+  display: flex; flex-direction: column; gap: 14px; font-size: 18px; box-shadow: var(--schatten);
+}
+.lk-dialog h2 { margin: 0; font-size: 24px; overflow-wrap: anywhere; }
+.lk-dialog p { margin: 0; line-height: 1.45; }
+.lk-dialog [data-inhalt]:empty { display: none; }
+.lk-dialog-knoepfe { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.lk-dialog-knoepfe .lk-knopf { align-self: auto; }
+.lk-eingabe { font: inherit; font-size: 20px; min-height: 52px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--tinte-weich); background: var(--papier); width: 100%; box-sizing: border-box; }
+.lk-typen { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.lk-typ {
+  font: inherit; font-size: 16px; text-align: left; line-height: 1.35; cursor: pointer; color: var(--tinte);
+  display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 14px;
+  border: 2px solid #E8D9BF; background: var(--creme);
+}
+.lk-typ:active, .lk-typ:hover { border-color: var(--violett); }
+.lk-typ b { font-size: 18px; }
+
+/* ---------- Editoren ---------- */
+.lk-inhalt--breit { max-width: 900px; }
+.lk-dialog { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.lk-aufgabe-titel { color: var(--tinte); text-decoration: underline; text-decoration-color: var(--violett); text-underline-offset: 3px; }
+.lk-editor-kopf { display: flex; flex-direction: column; gap: 6px; }
+.lk-speicherstatus { font-size: 16px; color: var(--tinte-weich); white-space: nowrap; }
+.lk-abschnitt { background: var(--papier); border: 2px solid #E8D9BF; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.lk-abschnitt h2 { margin: 0; font-size: 21px; display: flex; align-items: center; gap: 10px; }
+.lk-nr { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--violett-dunkel); color: var(--papier); font-size: 17px; flex: none; }
+.lk-hilfe { margin: 0; color: var(--tinte-weich); line-height: 1.45; font-size: 16px; }
+.lk-klein { color: var(--tinte-weich); font-size: 15px; margin: 0; }
+.lk-feld { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 16px; }
+.lk-feld .lk-eingabe, .lk-feld .lk-textfeld { font-weight: 400; }
+.lk-feldname { font-weight: 700; font-size: 16px; }
+.lk-textfeld {
+  font: inherit; font-size: 19px; line-height: 1.5; padding: 12px 14px; border-radius: 12px; width: 100%; box-sizing: border-box;
+  border: 2px solid var(--tinte-weich); background: var(--papier); color: var(--tinte); resize: vertical; min-height: 3.5em;
+}
+.lk-eingabe:focus, .lk-textfeld:focus { outline: 3px solid var(--violett); outline-offset: 1px; }
+.lk-stufen, .lk-zahlwahl { display: flex; flex-wrap: wrap; gap: 8px; font-weight: 400; }
+.lk-stufen button, .lk-zahlwahl button {
+  font: inherit; font-size: 17px; min-height: 46px; min-width: 52px; padding: 0 14px; border-radius: 12px; cursor: pointer;
+  border: 2px solid var(--tinte-weich); background: var(--papier); color: var(--tinte);
+}
+.lk-stufen button[aria-pressed="true"], .lk-zahlwahl button[aria-pressed="true"] { background: var(--violett-dunkel); border-color: var(--violett-dunkel); color: var(--papier); font-weight: 700; }
+
+/* Wörter antippen */
+.lk-woerter { font-size: 21px; line-height: 2.3; background: var(--creme); border-radius: 12px; padding: 12px 14px; }
+.lk-wort {
+  font: inherit; line-height: 1.3; cursor: pointer; padding: 1px 4px; border-radius: 8px; color: var(--tinte);
+  border: 0; background: transparent; -webkit-user-select: none; user-select: none;
+}
+.lk-wort--moeglich { text-decoration: underline dotted var(--violett-dunkel) 3px; text-underline-offset: 6px; }
+.lk-wort--gesperrt { text-decoration: underline dotted #C9B89C 2px; text-underline-offset: 6px; color: var(--tinte-weich); }
+.lk-wort--luecke { background: var(--violett-hell); border: 2px solid var(--violett); font-weight: 700; }
+.lk-wort--luecke small { font-size: 14px; font-weight: 400; margin-left: 6px; color: var(--violett-dunkel); }
+.lk-luecke { white-space: nowrap; }
+.lk-oder {
+  font: inherit; font-size: 14px; margin-left: 4px; cursor: pointer; padding: 2px 8px; border-radius: 99px;
+  border: 1px solid var(--violett); background: var(--papier); color: var(--violett-dunkel); vertical-align: middle;
+}
+.lk-werkzeuge { display: flex; flex-wrap: wrap; gap: 8px; }
+.lk-ungueltig { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lk-ungueltig li { background: var(--sonne-hell); padding: 6px 10px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+/* Nomen-Felder */
+.lk-nomenliste, .lk-karten { display: flex; flex-direction: column; gap: 10px; }
+.lk-nomenliste [data-zeilen] { display: flex; flex-direction: column; gap: 10px; }
+.lk-nomenliste > .lk-knopf, .lk-karten + .lk-knopf { align-self: flex-start; }
+.lk-nomen { display: flex; align-items: flex-start; gap: 10px; }
+.lk-nomen-mitte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.lk-nomen-eingabe { display: flex; align-items: center; gap: 10px; }
+.lk-nomen-eingabe .lk-eingabe { flex: 1; min-width: 0; }
+.lk-nomen-bild {
+  width: 60px; height: 60px; flex: none; padding: 4px; cursor: pointer; border-radius: 12px; display: grid; place-items: center;
+  border: 2px dashed var(--tinte-weich); background: var(--papier); overflow: hidden;
+}
+.lk-nomen-bild .tier, .lk-nomen-bild svg, .lk-nomen-bild img { width: 100%; height: 100%; }
+.lk-nomen-bild .emoji-bild { font-size: 36px; width: 100%; height: 100%; }
+.lk-bild-leer { font-size: 13px; line-height: 1.2; color: var(--tinte-weich); }
+.lk-pron { font-size: 20px; min-width: 56px; text-align: center; white-space: nowrap; }
+.lk-pron--leer { color: var(--tinte-weich); }
+.lk-feldfehler { margin: 0; font-size: 15px; background: var(--sonne-hell); padding: 4px 8px; border-radius: 8px; }
+.lk-entfernen {
+  font: inherit; font-size: 18px; width: 44px; height: 44px; flex: none; border-radius: 12px; cursor: pointer;
+  border: 2px solid #E8D9BF; background: var(--papier); color: var(--holz-dunkel);
+}
+.lk-satzkarte, .lk-raetselkarte { background: var(--creme); }
+
+/* Bausteine */
+.lk-bausteine { display: flex; flex-direction: column; gap: 10px; }
+.lk-baustein-liste { display: flex; flex-wrap: wrap; gap: 8px; }
+.lk-baustein { display: inline-flex; align-items: center; gap: 6px; padding: 4px 4px 4px 12px; border-radius: 99px; background: var(--violett-hell); border: 1px solid var(--violett); }
+.lk-baustein button { font: inherit; font-size: 14px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--papier); cursor: pointer; }
+.lk-baustein-neu { display: flex; gap: 8px; }
+.lk-baustein-neu .lk-eingabe { flex: 1; min-width: 0; }
+
+/* Meldungen */
+.lk-meldungen { display: flex; flex-direction: column; gap: 10px; }
+.lk-meldung { padding: 12px 14px; border-radius: 12px; line-height: 1.45; }
+.lk-meldung ul { margin: 6px 0 0; padding-left: 22px; }
+.lk-meldung--offen { background: var(--sonne-hell); }
+.lk-meldung--ok { background: var(--violett-hell); font-weight: 700; }
+.lk-hinweise { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.4; }
+.lk-hinweise li { padding: 8px 12px; border-radius: 10px; background: var(--papier); border: 1px solid #E8D9BF; }
+.lk-hinweise .lk-hinweis-warn { border-color: var(--stroh-dunkel); background: #FFF3D6; }
+.lk-editor-fuss { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+/* Bild-Auswahl */
+.lk-bildwahl { display: flex; flex-direction: column; gap: 10px; }
+.lk-bildwahl h3 { margin: 6px 0 0; font-size: 18px; }
+.lk-bildraster { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.lk-bildraster button {
+  aspect-ratio: 1; padding: 6px; cursor: pointer; border-radius: 12px; border: 2px solid #E8D9BF; background: var(--creme);
+  display: grid; place-items: center; font-size: 34px; line-height: 1;
+}
+.lk-bildraster button:hover, .lk-bildraster button:active { border-color: var(--violett); }
+.lk-bildraster .tier { width: 100%; height: 100%; }
+.lk-datei { cursor: pointer; }
+.lk-datei.laedt { opacity: .6; pointer-events: none; }
+@media (max-width: 620px) {
+  .lk-nomen-bild { width: 52px; height: 52px; }
+  .lk-pron { min-width: 44px; font-size: 18px; }
+  .lk-woerter { font-size: 19px; }
+}
+@media (max-width: 420px) {
+  .lk-abschnitt { padding: 12px; }
+  .lk-satzkarte, .lk-raetselkarte { padding: 10px; }
+  .lk-nomen, .lk-nomen-eingabe { gap: 6px; }
+  .lk-nomen-bild { width: 46px; height: 46px; }
+  .lk-pron { min-width: 0; font-size: 16px; }
+  .lk-entfernen { width: 36px; height: 44px; }
+  .lk-eingabe { padding: 0 10px; }
+}
+.lk-inhalt > h2 { font-size: 22px; margin: 8px 0 0; }

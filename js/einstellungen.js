@@ -11,6 +11,7 @@ const STANDARD = Object.freeze({
   thema: STANDARD_THEMA, // Spielwelt (Bauernhof, Winter …) – siehe js/kern/themen.js
   themenFrei: THEMEN.map((t) => t.id), // Welten, die die Kinder sehen und wählen können (Lehrkraft-Bereich)
   demosGesehen: {},
+  pin: null,             // { salz, hash } – Kinder-Sperre für den Lehrkraft-Bereich (kern/pin.js)
 });
 
 let aktuell = { ...STANDARD, demosGesehen: {} };

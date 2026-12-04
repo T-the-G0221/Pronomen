@@ -28,18 +28,52 @@ export async function ladeBeispielpaket(themaId = BEISPIEL_ID) {
   return paket;
 }
 
-/** Das Paket, das die Kinder gerade sehen. Fällt immer auf das Beispielpaket zurück. */
-export async function aktivesPaket(id) {
+/**
+ * Das Paket, das die Kinder gerade sehen. Fällt immer auf ein mitgeliefertes Paket zurück:
+ * das der gespielten Welt (`themaId`), sonst Bauernhof.
+ */
+export async function aktivesPaket(id, themaId = BEISPIEL_ID) {
   if (istThemenPaket(id)) {
     try { return await ladeBeispielpaket(id); } catch { /* Bauernhof */ }
   } else if (id) {
+    await nachSchreiben();
     try {
       const p = await db.hole("pakete", id);
       const v = p && validiere(migriere(p).paket ?? null);
       if (v?.ok) return v.paket;
-    } catch { /* Beispielpaket */ }
+    } catch { /* mitgeliefertes Paket */ }
   }
-  return ladeBeispielpaket();
+  try { return await ladeBeispielpaket(themaVon(themaId).id); } catch { return ladeBeispielpaket(); }
+}
+
+/* ---------- Pakete der Lehrkraft ---------- */
+// Alle Schreibzugriffe laufen der Reihe nach; Lesen wartet, bis vorher Geschriebenes da ist.
+// So sieht ein Screen auch das, was der vorige beim Verlassen noch gespeichert hat.
+let schreiben = Promise.resolve();
+const nachSchreiben = () => schreiben.catch(() => {});
+function inReihe(arbeit) {
+  const p = schreiben.catch(() => {}).then(arbeit);
+  schreiben = p;
+  return p;
+}
+
+/** Alle gespeicherten Pakete, roh (können kaputt sein – siehe kern/verwaltung.js → lesePaket) */
+export async function gespeichertePakete() {
+  await nachSchreiben();
+  try { return await db.alle("pakete"); } catch { return []; }
+}
+export async function holePaket(id) {
+  await nachSchreiben();
+  try { return (await db.hole("pakete", id)) ?? null; } catch { return null; }
+}
+export function speicherePaket(paket) {
+  if (!paket?.id || istThemenPaket(paket.id) || paket.schreibgeschuetzt) return Promise.reject(new Error("Mitgelieferte Pakete können nicht verändert werden."));
+  const neu = { ...paket, geaendertAm: new Date().toISOString() };
+  return inReihe(() => db.lege("pakete", neu)).then(() => neu);
+}
+export function loeschePaket(id) {
+  if (istThemenPaket(id)) return Promise.resolve();
+  return inReihe(() => db.loesche("pakete", id));
 }
 
 /* ---------- Fortschritt ---------- */
