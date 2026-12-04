@@ -1,7 +1,7 @@
 // Sammelt alle Sätze, die die App vorlesen kann und die vorher bekannt sind:
 //  - feste Texte im Code (Anweisungen, Lob, Hinweise, Demos) – automatisch aus "…"-Literalen
 //  - zusammengesetzte Ansagen (z. B. „der Hund – er!“) – hier nachgebaut, für jedes Nomen
-//  - alle Texte des Beispielpakets (Sätze, Rätsel, Geschichten vorher/nachher, Lücken)
+//  - alle Texte der mitgelieferten Pakete aller Themen (Sätze, Rätsel, Geschichten vorher/nachher, Lücken)
 // Frei geschriebene Kindertexte (Rätsel-Werkstatt, Freitext) sind nicht vorher bekannt
 // → dort liest weiter die Gerätestimme.
 //
@@ -19,6 +19,7 @@ import { bereiteVor as svVor, nachherText } from "../js/kern/stellvertreter.js";
 import { bereiteVor as fdVor } from "../js/kern/fehlerdetektiv.js";
 import { analysiere } from "../js/kern/textanalyse.js";
 import { TIER_INFO } from "../js/ui/feste.js";
+import { THEMEN } from "../js/kern/themen.js";
 
 const WURZEL = fileURLToPath(new URL("..", import.meta.url));
 
@@ -132,24 +133,30 @@ function aufgabenTexte(a) {
 
 /**
  * Alle vorher bekannten Sätze, einzeln, sortiert, ohne Doppelte.
- * @param {object} paket z. B. beispielpaket.json
+ * @param {object|object[]} pakete z. B. beispielpaket.json – oder eine Liste von Paketen
  * @returns {string[]}
  */
-export function sammleVorlesetexte(paket) {
+export function sammleVorlesetexte(pakete) {
   const texte = [...festeTexte(), ...LOB];
   for (const tier of Object.values(TIER_INFO)) texte.push(tier.laut, ...nomenTexte(tier));
-  for (const a of paket.aufgaben ?? []) texte.push(...aufgabenTexte(a));
+  for (const t of THEMEN) texte.push(`${t.name}.`, `${t.fest}! Du bist Pronomen-Profi!`);
+  for (const paket of [pakete].flat()) for (const a of paket?.aufgaben ?? []) texte.push(...aufgabenTexte(a));
   const saetze = new Set();
   for (const text of texte) if (text) for (const s of saetzeZumVorlesen(text)) saetze.add(s);
   return [...saetze].sort((x, y) => x.localeCompare(y, "de"));
 }
 
-export function ladeBeispielpaket() {
-  return JSON.parse(readFileSync(join(WURZEL, "beispielpaket.json"), "utf8"));
+export function ladeBeispielpaket(datei = "beispielpaket.json") {
+  return JSON.parse(readFileSync(join(WURZEL, datei), "utf8"));
+}
+
+/** Die mitgelieferten Pakete aller Themen (Bauernhof, Winter, …). */
+export function ladeThemenPakete() {
+  return THEMEN.map((t) => ladeBeispielpaket(t.datei));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const liste = sammleVorlesetexte(ladeBeispielpaket());
+  const liste = sammleVorlesetexte(ladeThemenPakete());
   for (const s of liste) console.log(s);
   console.error(`\n${liste.length} Sätze`);
 }

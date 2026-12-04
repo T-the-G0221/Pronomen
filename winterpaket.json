@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "id": "winter",
+  "titel": "Winter",
+  "erstelltAm": "2026-12-04T00:00:00.000Z",
+  "schreibgeschuetzt": true,
+  "aufgaben": [
+    {
+      "id": "sortieren",
+      "typ": "sortieren",
+      "stufe": 1,
+      "sichtbar": true,
+      "titel": "Pronomen-Häuser",
+      "anweisung": "Bring jedes Tier in sein Haus: er, sie oder es.",
+      "nomen": [
+        {
+          "wort": "Pinguin",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "pinguin"
+          }
+        },
+        {
+          "wort": "Eule",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "eule"
+          }
+        },
+        {
+          "wort": "Rentier",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "rentier"
+          }
+        },
+        {
+          "wort": "Maus",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "maus"
+          }
+        },
+        {
+          "wort": "Fuchs",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "fuchs"
+          }
+        },
+        {
+          "wort": "Reh",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "reh"
+          }
+        },
+        {
+          "wort": "Robbe",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "robbe"
+          }
+        },
+        {
+          "wort": "Eisbär",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "eisbaer"
+          }
+        },
+        {
+          "wort": "Eichhörnchen",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "eichhoernchen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoersaetze",
+      "typ": "hoersaetze",
+      "stufe": 1,
+      "sichtbar": true,
+      "titel": "Hör-Sätze",
+      "anweisung": "Hör gut zu. Wer ist gemeint: er, sie oder es?",
+      "saetze": [
+        {
+          "text": "Der Pinguin watschelt.",
+          "nomen": {
+            "wort": "Pinguin",
+            "artikel": "der",
+            "bild": {
+              "quelle": "tier",
+              "wert": "pinguin"
+            }
+          }
+        },
+        {
+          "text": "Die Eule ruft Schuhu.",
+          "nomen": {
+            "wort": "Eule",
+            "artikel": "die",
+            "bild": {
+              "quelle": "tier",
+              "wert": "eule"
+            }
+          }
+        },
+        {
+          "text": "Das Reh ist scheu.",
+          "nomen": {
+            "wort": "Reh",
+            "artikel": "das",
+            "bild": {
+              "quelle": "tier",
+              "wert": "reh"
+            }
+          }
+        },
+        {
+          "text": "Die Maus piepst.",
+          "nomen": {
+            "wort": "Maus",
+            "artikel": "die",
+            "bild": {
+              "quelle": "tier",
+              "wert": "maus"
+            }
+          }
+        },
+        {
+          "text": "Der Fuchs schleicht durch den Wald.",
+          "nomen": {
+            "wort": "Fuchs",
+            "artikel": "der",
+            "bild": {
+              "quelle": "tier",
+              "wert": "fuchs"
+            }
+          }
+        },
+        {
+          "text": "Das Eichhörnchen knackt Nüsse.",
+          "nomen": {
+            "wort": "Eichhörnchen",
+            "artikel": "das",
+            "bild": {
+              "quelle": "tier",
+              "wert": "eichhoernchen"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "luecken-1",
+      "typ": "lueckentext",
+      "stufe": 2,
+      "sichtbar": true,
+      "titel": "Pinguin, Eule, Rentier",
+      "anweisung": "Welches Wort passt in die Lücke?",
+      "text": "Der Pinguin wohnt im Eis. Er ist schwarz und weiß. Er rutscht auf dem Bauch. Die Eule sitzt auf dem Baum. Sie ist müde. Sie schläft am Tag. Das Rentier steht im Schnee. Es ist stark. Es zieht den Schlitten.",
+      "luecken": [
+        {
+          "von": 26,
+          "bis": 28,
+          "falsch": "sie"
+        },
+        {
+          "von": 51,
+          "bis": 53,
+          "falsch": "sie"
+        },
+        {
+          "von": 106,
+          "bis": 109,
+          "falsch": "es"
+        },
+        {
+          "von": 120,
+          "bis": 123,
+          "falsch": "es"
+        },
+        {
+          "von": 169,
+          "bis": 171,
+          "falsch": "er"
+        },
+        {
+          "von": 183,
+          "bis": 185,
+          "falsch": "er"
+        }
+      ]
+    },
+    {
+      "id": "luecken-2",
+      "typ": "lueckentext",
+      "stufe": 2,
+      "sichtbar": true,
+      "titel": "Robbe, Eichhörnchen, Fuchs",
+      "anweisung": "Welches Wort passt in die Lücke?",
+      "text": "Die Robbe liegt auf dem Eis. Sie hat lange Barthaare. Das Eichhörnchen sucht Nüsse. Es hat einen buschigen Schwanz. Der Fuchs läuft durch den Schnee. Er hat ein warmes Fell.",
+      "luecken": [
+        {
+          "von": 29,
+          "bis": 32,
+          "falsch": "es"
+        },
+        {
+          "von": 84,
+          "bis": 86,
+          "falsch": "er"
+        },
+        {
+          "von": 150,
+          "bis": 152,
+          "falsch": "sie"
+        }
+      ]
+    },
+    {
+      "id": "stellvertreter",
+      "typ": "stellvertreter",
+      "stufe": 3,
+      "sichtbar": true,
+      "titel": "Die langweilige Wintergeschichte",
+      "anweisung": "Mach die Geschichte schöner. Tippe auf die Tiere.",
+      "text": "Der Pinguin wohnt im Eis. Der Pinguin ist schwarz und weiß. Der Pinguin rutscht auf dem Bauch. Die Eule sitzt auf dem Baum. Die Eule ist müde. Die Eule schläft am Tag. Das Rentier steht im Schnee. Das Rentier ist stark. Das Rentier zieht den Schlitten.",
+      "gruppen": [
+        {
+          "von": 0,
+          "bis": 11
+        },
+        {
+          "von": 26,
+          "bis": 37
+        },
+        {
+          "von": 60,
+          "bis": 71
+        },
+        {
+          "von": 95,
+          "bis": 103
+        },
+        {
+          "von": 124,
+          "bis": 132
+        },
+        {
+          "von": 143,
+          "bis": 151
+        },
+        {
+          "von": 168,
+          "bis": 179
+        },
+        {
+          "von": 197,
+          "bis": 208
+        },
+        {
+          "von": 220,
+          "bis": 231
+        }
+      ]
+    },
+    {
+      "id": "fehlerdetektiv",
+      "typ": "fehlerdetektiv",
+      "stufe": 3,
+      "sichtbar": true,
+      "titel": "Fehlerdetektiv",
+      "anweisung": "Hier sind drei Wörter falsch. Findest du sie?",
+      "text": "Der Eisbär lebt im Eis. Er hat dicke Tatzen. Die Maus friert. Sie sucht ein warmes Loch. Die Robbe liegt am Wasser. Sie ist rund. Das Reh steht im Wald. Es frisst Rinde.",
+      "fehler": [
+        {
+          "von": 24,
+          "bis": 26,
+          "falsch": "sie"
+        },
+        {
+          "von": 62,
+          "bis": 65,
+          "falsch": "es"
+        },
+        {
+          "von": 153,
+          "bis": 155,
+          "falsch": "er"
+        }
+      ]
+    },
+    {
+      "id": "werkstatt",
+      "typ": "raetselWerkstatt",
+      "stufe": 3,
+      "sichtbar": true,
+      "titel": "Rätsel-Werkstatt",
+      "anweisung": "Denk dir ein Tier aus und bau ein Rätsel.",
+      "tiere": [
+        {
+          "wort": "Pinguin",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "pinguin"
+          }
+        },
+        {
+          "wort": "Eisbär",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "eisbaer"
+          }
+        },
+        {
+          "wort": "Fuchs",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "fuchs"
+          }
+        },
+        {
+          "wort": "Eule",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "eule"
+          }
+        },
+        {
+          "wort": "Robbe",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "robbe"
+          }
+        },
+        {
+          "wort": "Maus",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "maus"
+          }
+        },
+        {
+          "wort": "Rentier",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "rentier"
+          }
+        },
+        {
+          "wort": "Reh",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "reh"
+          }
+        },
+        {
+          "wort": "Eichhörnchen",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "eichhoernchen"
+          }
+        }
+      ],
+      "satzanfaenge": [
+        "hat",
+        "kann",
+        "macht",
+        "ist"
+      ],
+      "minSaetze": 2,
+      "maxSaetze": 3
+    },
+    {
+      "id": "raetsel",
+      "typ": "raetsel",
+      "stufe": "alle",
+      "sichtbar": true,
+      "titel": "Winter-Rätsel",
+      "anweisung": "Welches Tier ist gemeint?",
+      "eintraege": [
+        {
+          "saetze": "Er kann nicht fliegen. Er rutscht auf dem Bauch über das Eis.",
+          "loesung": {
+            "wort": "Pinguin",
+            "artikel": "der",
+            "bild": {
+              "quelle": "tier",
+              "wert": "pinguin"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Eisbär",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "eisbaer"
+              }
+            },
+            {
+              "wort": "Eule",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "eule"
+              }
+            },
+            {
+              "wort": "Reh",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "reh"
+              }
+            }
+          ]
+        },
+        {
+          "saetze": "Sie schläft am Tag. Sie ruft in der Nacht Schuhu.",
+          "loesung": {
+            "wort": "Eule",
+            "artikel": "die",
+            "bild": {
+              "quelle": "tier",
+              "wert": "eule"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Maus",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "maus"
+              }
+            },
+            {
+              "wort": "Pinguin",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "pinguin"
+              }
+            },
+            {
+              "wort": "Rentier",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "rentier"
+              }
+            }
+          ]
+        },
+        {
+          "saetze": "Es hat ein großes Geweih. Es zieht den Schlitten.",
+          "loesung": {
+            "wort": "Rentier",
+            "artikel": "das",
+            "bild": {
+              "quelle": "tier",
+              "wert": "rentier"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Reh",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "reh"
+              }
+            },
+            {
+              "wort": "Fuchs",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "fuchs"
+              }
+            },
+            {
+              "wort": "Robbe",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "robbe"
+              }
+            }
+          ]
+        },
+        {
+          "saetze": "Er ist ganz weiß. Er hat dicke Tatzen.",
+          "loesung": {
+            "wort": "Eisbär",
+            "artikel": "der",
+            "bild": {
+              "quelle": "tier",
+              "wert": "eisbaer"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Fuchs",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "fuchs"
+              }
+            },
+            {
+              "wort": "Maus",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "maus"
+              }
+            },
+            {
+              "wort": "Eichhörnchen",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "eichhoernchen"
+              }
+            }
+          ]
+        },
+        {
+          "saetze": "Es hat einen buschigen Schwanz. Es sammelt Nüsse.",
+          "loesung": {
+            "wort": "Eichhörnchen",
+            "artikel": "das",
+            "bild": {
+              "quelle": "tier",
+              "wert": "eichhoernchen"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Rentier",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "rentier"
+              }
+            },
+            {
+              "wort": "Fuchs",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "fuchs"
+              }
+            },
+            {
+              "wort": "Eule",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "eule"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schreiben",
+      "typ": "freitext",
+      "stufe": "alle",
+      "sichtbar": true,
+      "titel": "Mein Wintertier",
+      "anweisung": "Wähle ein Tier aus dem Winter. Schreibe 3 Sätze über das Tier. Benutze er, sie oder es.",
+      "auftrag": "Wähle ein Tier aus dem Winter. Schreibe 3 Sätze über das Tier. Benutze er, sie oder es.",
+      "bild": null,
+      "satzanfaenge": [
+        "Mein Tier ist …",
+        "… hat …",
+        "… kann …"
+      ],
+      "minSaetze": 3
+    }
+  ]
+}

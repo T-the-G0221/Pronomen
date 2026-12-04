@@ -93,6 +93,18 @@ export const ICON = {
     <rect x="44" y="64" width="32" height="40" fill="#FFE7A3" ${K} stroke-width="4"/>
     <path d="M44 64 L76 104 M76 64 L44 104" ${K} stroke-width="4"/>
     <circle cx="60" cy="36" r="7" fill="#FFE7A3" ${K} stroke-width="3.5"/></svg>`,
+  huette: `<svg viewBox="0 0 120 110" aria-hidden="true">
+    <rect x="80" y="16" width="12" height="26" fill="#6B4226" ${K} stroke-width="3.5"/>
+    <rect x="22" y="50" width="76" height="54" rx="4" fill="#A86B3C" ${K}/>
+    <path d="M22 66 H98 M22 80 H98 M22 94 H98" stroke="#6B4226" stroke-width="3"/>
+    <rect x="34" y="70" width="24" height="34" fill="#6B4226" ${K} stroke-width="3.5"/>
+    <rect x="70" y="68" width="18" height="16" fill="#FFE7A3" ${K} stroke-width="3.5"/>
+    <path d="M6 56 L60 14 L114 56 Q108 66 100 60 Q92 68 84 60 Q76 68 68 60 Q60 68 52 60 Q44 68 36 60 Q28 68 20 60 Q12 66 6 56 Z" fill="#FFFDF8" ${K}/>
+    <path d="M78 16 Q86 8 94 16" fill="#FFFDF8" ${K} stroke-width="3"/></svg>`,
+  tanne: `<svg viewBox="0 0 80 110" aria-hidden="true">
+    <rect x="34" y="86" width="12" height="20" fill="#6B4226" ${K} stroke-width="3.5"/>
+    <path d="M40 6 L66 44 H54 L74 72 H58 L78 92 H2 L22 72 H6 L26 44 H14 Z" fill="#8A8496" ${K}/>
+    <path d="M40 6 L52 24 Q46 28 40 24 Q34 28 28 24 Z M26 44 Q40 52 54 44 L60 52 Q40 58 20 52 Z M22 72 Q40 80 58 72 L64 80 Q40 86 16 80 Z" fill="#FFFDF8"/></svg>`,
   hand: `<svg class="zeigehand" viewBox="0 0 64 64" aria-hidden="true">
     <path d="M26 6 Q32 4 33 10 L34 28 Q40 24 44 28 Q50 26 52 32 Q58 32 58 40 L56 50 Q52 60 40 60 L30 60 Q20 58 16 48 L10 36 Q8 30 14 30 Q18 30 22 36 L24 10 Q24 6 26 6 Z" fill="#FFFDF8" ${K} stroke-width="3.5"/>
     <path d="M34 28 L34 38 M44 28 L44 38" ${K} stroke-width="3"/></svg>`,

@@ -242,6 +242,37 @@ test("Stufe 3 komplett: Stellvertreter-Profi, Fehlerdetektiv, Rätsel-Werkstatt"
   await expect(page.locator(".ende")).toBeVisible();
 });
 
+test("Welt wählen: Winter hat eigene Aufgaben, eigene Tiere und eigenen Ort", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("h1")).toHaveText("Pronomen-Bauernhof");
+  await page.locator("[data-themen]").click();
+  await expect(page.locator(".themen-eintrag")).toHaveCount(2);
+  await page.locator('.themen-eintrag[data-thema="winter"]').click();
+  await expect(page.locator("h1")).toHaveText("Pronomen-Winter");
+  await expect(page.locator("html")).toHaveAttribute("data-thema", "winter");
+  await expect(page.locator(".paketname")).toHaveText("Aufgaben: Winter");
+
+  await page.locator('.kachel[data-ziel="#/stufe/1"]').click();
+  await demoUeberspringen(page, "sortieren");
+  await expect(page.locator(".karte .nomen").first()).toContainText(/Pinguin|Eule|Rentier/);
+  await sortierenSpielen(page, "tippen");
+  await expect(page.locator(".meso h2")).toHaveText("Ein neues Tier zieht ein!");
+  await expect(page.locator(".meso-blase")).toContainText("Pinguin");
+
+  // Auswahl bleibt nach dem Neuladen; Winterland hat den Pinguin, der Bauernhof bleibt leer
+  await page.goto("/#/hof");
+  await expect(page.locator(".hof-leiste h1")).toHaveText("Mein Winterland");
+  await expect(page.locator(".platz:not(.leer)")).toHaveCount(1);
+  await expect(page.locator('.platz[data-tier="pinguin"]:not(.leer)')).toHaveCount(1);
+  await page.goto("/");
+  await page.locator("[data-themen]").click();
+  await page.locator('.themen-eintrag[data-thema="bauernhof"]').click();
+  await expect(page.locator("h1")).toHaveText("Pronomen-Bauernhof");
+  await page.goto("/#/hof");
+  await expect(page.locator(".hof-leiste h1")).toHaveText("Mein Bauernhof");
+  await expect(page.locator(".platz:not(.leer)")).toHaveCount(0);
+});
+
 test("Offline: App lädt ohne Netz neu", async ({ page, context, browserName }) => {
   await page.goto("/");
   const bereit = await page.evaluate(async () => {
