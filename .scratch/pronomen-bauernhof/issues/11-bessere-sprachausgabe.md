@@ -1,6 +1,6 @@
 # Bessere Sprachausgabe (Vorlesen)
 
-Status: needs-triage (A und B umgesetzt, Aufnahmen mit Piper „Kerstin“; auf dem iPhone anhören)
+Status: wontfix (B ohne Schlüssel verworfen – es bleibt bei der Gerätestimme, A ist umgesetzt)
 
 Die Vorlese-Stimme klingt heute schlecht (Rückmeldung 2026-12-04). Heute nutzt die App die
 Stimmen des Geräts über die Web Speech API (`js/ui/vorlesen.js`, de-DE, Tempo 0.85,
@@ -84,6 +84,13 @@ und als MP3 mitgeliefert werden (offline, keine Kinderdaten verlassen das iPad):
 - Grenze: Kerstin klingt klar modern, aber weniger lebendig als ein Cloud-Dienst. Wenn es später einen
   Schlüssel gibt: `ANBIETER=openai OPENAI_API_KEY=… npm run audio` erzeugt alles neu.
 
-## Nächster Schritt
-Auf dem iPhone/iPad anhören (nach dem Merge ist es live). Einzelne Sätze, die schlecht klingen,
-hier notieren. Abhilfe: Text leicht umformulieren oder `TEMPO` anpassen.
+**2026-12-04 – Freie Stimmen klingen zu schlecht → zurück zur Gerätestimme**
+- Rückmeldung: Piper (Kerstin, Thorsten) klingt schlecht. Auch Chatterbox Multilingual (MIT-Lizenz,
+  lokal auf der CPU) ausprobiert: Bei 1 von 9 Sätzen kam Müll heraus, abgelehnt.
+- Entscheidung: Gerätestimme (A). Die Aufnahmen sind wieder entfernt, `audio/index.json` ist leer,
+  sw.js steht auf VERSION pb-0.1.15.
+- Die Technik bleibt drin und tut ohne Aufnahmen nichts: `vorlesen.js` (Aufnahmen > Gerätestimme),
+  `tools/vorlesetexte.mjs`, `tools/erzeuge-audio.mjs`. Gibt es später einen Schlüssel:
+  `ANBIETER=openai OPENAI_API_KEY=… npm run audio`.
+- Tipp fürs iPhone/iPad: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch
+  → „Anna (Premium)“ oder „Helena (Premium)“ laden. Die App wählt eine Premium-Stimme automatisch.
