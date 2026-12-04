@@ -1,7 +1,7 @@
 // ⭐⭐⭐ Fehlerdetektiv: falsches Pronomen antippen → richtiges wählen.
 // Richtiges Wort antippen → „Das passt schon!“
 
-import { el, esc, animiere } from "../../ui/dom.js";
+import { el, esc, animiere, nachPause } from "../../ui/dom.js";
 import { ICON } from "../../ui/svg/figuren.js";
 import { sprich } from "../../ui/vorlesen.js";
 import { ton } from "../../ui/ton.js";
@@ -64,7 +64,7 @@ export default {
           ctx.fortschritt(gefunden, gesamt);
           const lob = ctx.lob();
           begleiter.lobe(`${lob} <b class="${farbklasse(f.richtig)} g-text">${esc(f.original)}</b> ist richtig.`, `${lob} ${f.original} ist richtig.`);
-          if (gefunden === gesamt) setTimeout(ende, 700);
+          if (gefunden === gesamt) nachPause(ende, 700);
           return true;
         }
         versuche[f.id] = (versuche[f.id] ?? 0) + 1;

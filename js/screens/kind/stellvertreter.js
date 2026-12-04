@@ -1,7 +1,7 @@
 // ⭐⭐⭐ Stellvertreter-Profi: markierte Nomen-Gruppen antippen → „bleibt“ oder er/sie/es.
 // Regel: erste Nennung bleibt. Am Ende Vorher/Nachher + Vorlesen.
 
-import { el, esc, animiere } from "../../ui/dom.js";
+import { el, esc, animiere, nachPause } from "../../ui/dom.js";
 import { ICON } from "../../ui/svg/figuren.js";
 import { sprich } from "../../ui/vorlesen.js";
 import { funkenAn } from "../../ui/effekte.js";
@@ -68,7 +68,7 @@ export default {
           const lob = ctx.lob();
           if (g.erste) begleiter.lobe(`${lob} Zuerst sagen wir, <b>wer</b> gemeint ist.`, `${lob} Zuerst sagen wir, wer gemeint ist.`);
           else begleiter.lobe(`${lob} <b class="${farbklasse(g.pronomen)} g-text">${esc(g.loesung)}</b> statt ${esc(g.text)}`, `${lob} ${g.loesung} statt ${g.text}.`);
-          if (geschafft === gruppen.length) setTimeout(ende, 700);
+          if (geschafft === gruppen.length) nachPause(ende, 700);
           return true;
         }
         fehler[g.id] = (fehler[g.id] ?? 0) + 1;

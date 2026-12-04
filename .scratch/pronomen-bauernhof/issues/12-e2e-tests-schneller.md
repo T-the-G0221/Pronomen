@@ -33,3 +33,34 @@ Ziel: schnelle Rückmeldung in der CI, ohne Abdeckung zu verlieren.
 - [ ] Jeder Bildschirm wird weiterhin auf allen 4 Geräten auf Überbreite geprüft.
 - [ ] Kein Test wird übersprungen oder abgeschwächt, um schneller zu werden.
 - [ ] Tests laufen 3× hintereinander stabil (keine Flakes durch Parallelität).
+
+## Comments
+
+### 2026-12-04 – Umsetzung (Agent)
+
+**Vorher (gemessen):**
+- Lokal (Chromium statt WebKit, 4 Projekte, 1 Worker, ohne Trace): **2,5 min** (20 Läufe).
+- CI, e2e-Job: bisher gibt es nur Läufe mit 2 Projekten (iPad hoch/quer, vor den Mobile-Fixes):
+  Job **2:32–3:41 min**, davon Testschritt 1:42–1:59 min und `playwright install --with-deps webkit` 25–80 s
+  (Runs 47232891109, 47233524804, 47234240038, 47234838056). Mit 4 Projekten ist der Testschritt
+  hochgerechnet ~3,5–4 min, der Job also **~4,5–5,5 min**.
+
+**Umgesetzt:**
+1. Parallel: `fullyParallel: true`, `workers: 4` in der CI (öffentliches Repo → 4 vCPUs), lokal `"50%"`.
+   Kein Test teilt Zustand (eigener Kontext = eigene IndexedDB/Service Worker).
+2. Geräte-Aufteilung (Tags/grep) **nicht** umgesetzt: nach 1., 3., 4. war sie nicht mehr nötig – alle
+   5 Tests laufen weiter komplett auf allen 4 Geräten.
+3. `reducedMotion: "reduce"` in `use`. JS-Pausen beachten `prefers-reduced-motion` nicht (und sollen es
+   auch nicht: z. B. 900 ms Lesepause im Rätsel). Daher Testschalter: `nachPause()` in `js/ui/dom.js`
+   multipliziert die Pausen nach einer richtigen Antwort mit `window.__pbTempo` (App: immer 1, Tests: 0,1).
+   Sicherheitsnetze (Demo-Sperre, IndexedDB-Timeout, Vorlese-Fallback) bleiben unverändert. VERSION → pb-0.1.8.
+4. Alle 3 `waitForTimeout` ersetzt: Sortieren wartet auf „nächste Karte oder Meso“ bzw. darauf, dass genau
+   die gespielte Karte eingeordnet ist (strenger als vorher); Layout-Test wartet auf den Bildschirm
+   (`#app > .start/.hof/.lk`) und `document.fonts.ready`.
+5. CI: `~/.cache/ms-playwright` gecacht (Schlüssel = OS + Playwright-Version); bei Treffer nur
+   `install-deps webkit`. `trace: "on-first-retry"`, `retries: 1` in der CI.
+
+**Nachher:**
+- Lokal (wie oben, 2 Worker): **35 s**; mit CI-Einstellungen (4 Worker, `--retries 0`) 3× hintereinander
+  stabil: **24,1 s / 23,8 s / 23,2 s**, 20/20 grün.
+- CI: siehe PR-Lauf (wird nachgetragen, sobald der PR-Lauf durch ist).

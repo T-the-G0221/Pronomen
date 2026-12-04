@@ -1,7 +1,7 @@
 // ⭐⭐ Lückentext: pro Lücke zwei große Knöpfe. Vorlese-Taste pro Satz, Farbhilfe-Schalter.
 // Am Ende: ganze Geschichte mit farbigen Pronomen + Vorlesen.
 
-import { el, esc, animiere } from "../../ui/dom.js";
+import { el, esc, animiere, nachPause } from "../../ui/dom.js";
 import { ICON } from "../../ui/svg/figuren.js";
 import { sprich } from "../../ui/vorlesen.js";
 import { funkenAn } from "../../ui/effekte.js";
@@ -66,7 +66,7 @@ export default {
         ctx.fortschritt(geschafft, gesamt);
         const lob = ctx.lob();
         begleiter.lobe(`${lob} <b class="${farbklasse(l.richtig)} g-text">${l.loesung}</b>`, `${lob} ${l.loesung}!`);
-        if (geschafft === gesamt) setTimeout(ende, 700);
+        if (geschafft === gesamt) nachPause(ende, 700);
       } else {
         animiere(b, "wackeln");
         fehler[l.id] = (fehler[l.id] ?? 0) + 1;
