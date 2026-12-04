@@ -1,6 +1,6 @@
 # Hosting: App auf GitHub Pages veröffentlichen
 
-Status: ready-for-human
+Status: ready-for-human (veröffentlicht, wartet auf iPad-Test)
 
 Die iPads brauchen eine https-Adresse, damit die App installiert werden kann und offline läuft
 (Service Worker). Beantwortet die offene Frage 4 im technischen Plan.
@@ -19,3 +19,11 @@ Die iPads brauchen eine https-Adresse, damit die App installiert werden kann und
 ## Hinweis für alle späteren Änderungen
 Bei jeder Änderung an App-Dateien `VERSION` in `sw.js` erhöhen, sonst behalten installierte iPads
 den alten Stand.
+
+## Comments
+
+**2026-12-04 – live**
+- Pages eingeschaltet, PR #1 gemergt, Deploy auf `main` grün.
+- GitHub-Konto umbenannt: Repo ist jetzt `pupi-93/Pronomen`, die App liegt unter
+  https://pupi-93.github.io/Pronomen/ (die alte Adresse mit dem früheren Namen leitet nicht weiter).
+- Offen: Test auf dem iPad (Zum Home-Bildschirm, einmal im Flugmodus starten).
