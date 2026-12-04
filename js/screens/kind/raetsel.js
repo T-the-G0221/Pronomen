@@ -17,8 +17,10 @@ export function bildKnopf(n, i) {
 
 /** Pronomen im Rätseltext farbig markieren (für den Hinweis) */
 function raetselHtml(saetze, mitFarbe) {
-  return esc(saetze).replace(/\p{L}+/gu, (w) =>
+  const html = esc(saetze).replace(/\p{L}+/gu, (w) =>
     mitFarbe && istPronomen(w) ? `<b class="${farbklasse(w.toLowerCase())} g-text g-sym">${w}</b>` : w);
+  // Jeder Satz auf eine eigene Zeile (das Leerzeichen bleibt im Text, damit er gleich bleibt)
+  return html.split(/(?<=[.!?])\s+/).map((z) => `<span class="raetsel-zeile">${z}</span>`).join(" ");
 }
 
 export default {
