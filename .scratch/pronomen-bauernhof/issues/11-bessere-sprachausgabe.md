@@ -1,6 +1,6 @@
 # Bessere Sprachausgabe (Vorlesen)
 
-Status: ready-for-human (A umgesetzt, B gebaut: Aufnahmen erzeugen braucht den OpenAI-Schlüssel)
+Status: needs-triage (A und B umgesetzt, Aufnahmen mit Piper „Kerstin“; auf dem iPhone anhören)
 
 Die Vorlese-Stimme klingt heute schlecht (Rückmeldung 2026-12-04). Heute nutzt die App die
 Stimmen des Geräts über die Web Speech API (`js/ui/vorlesen.js`, de-DE, Tempo 0.85,
@@ -69,8 +69,21 @@ und als MP3 mitgeliefert werden (offline, keine Kinderdaten verlassen das iPad):
   über `speechSynthesis` mit). Deploy kopiert jetzt auch `audio/`.
 - Weiter mit der Gerätestimme: Rätsel-Werkstatt, Freitext und eigene Pakete der Lehrerin (C).
 
-## Nächster Schritt (Mensch)
-Aufnahmen einmal erzeugen und committen. Entweder lokal:
-`OPENAI_API_KEY=sk-… npm run audio -- --probe 5` (Hörprobe), dann `npm run audio`, `npm test`, committen.
-Oder den Schlüssel in der Cloud-Umgebung „Pronomen“ als Netzwerk-Secret für `api.openai.com`
-hinterlegen; dann kann der Agent `npm run audio` ausführen.
+**2026-12-04 – Kein OpenAI-Schlüssel → freie Stimme Piper „Kerstin“**
+- Es gibt keinen Schlüssel. Deshalb kann `tools/erzeuge-audio.mjs` jetzt zwei Anbieter: `piper` (Standard)
+  und `openai`. Piper ist eine freie neuronale Sprachausgabe (Lizenz CC0), läuft lokal, ohne Konto
+  und ohne Kosten.
+- Hörproben Kerstin, Thorsten und Thorsten fröhlich → gewählt: **de_DE-kerstin-medium**, Tempo
+  `length_scale 1.12`. Gedankenstriche spricht Piper als Komma, sonst verschluckt es die Pause
+  („der – er.“).
+- Alle 261 Sätze sind erzeugt (rund 40 s, 3,2 MB, `audio/`), sw.js steht auf VERSION pb-0.1.14.
+  Im Browser geprüft: Die Begrüßung spielt drei MP3s nacheinander, ohne Rückfall auf die Gerätestimme.
+- Einrichtung: `pip install piper-tts`, ffmpeg. Die Stimme lädt beim ersten Lauf von huggingface.co
+  nach `~/.cache/piper-stimmen`. In der Cloud-Umgebung „Pronomen“ sind huggingface.co und die
+  zugehörigen Download-Server freigegeben.
+- Grenze: Kerstin klingt klar modern, aber weniger lebendig als ein Cloud-Dienst. Wenn es später einen
+  Schlüssel gibt: `ANBIETER=openai OPENAI_API_KEY=… npm run audio` erzeugt alles neu.
+
+## Nächster Schritt
+Auf dem iPhone/iPad anhören (nach dem Merge ist es live). Einzelne Sätze, die schlecht klingen,
+hier notieren. Abhilfe: Text leicht umformulieren oder `TEMPO` anpassen.
