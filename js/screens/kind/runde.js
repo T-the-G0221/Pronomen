@@ -11,6 +11,7 @@ import { zeigeMeso, zeigeHoffest } from "../../ui/feste.js";
 import { einstellungen, setze, demoGesehen } from "../../einstellungen.js";
 import { aktivesPaket, geloesteAufgaben, markiereGeloest, ladeHof, speichereHof } from "../../speicher/daten.js";
 import { aufgabenFuerKachel } from "../../kern/paket.js";
+import { ladeBilderFuer } from "../../speicher/bilder.js";
 import { naechstesTier, stufeKomplett, lobNr } from "../../kern/belohnung.js";
 
 import sortieren from "./sortieren.js";
@@ -128,6 +129,7 @@ function startKnopf(signal) {
 export async function zeigeKachel(app, kachel, signal) {
   const paket = await aktivesPaket(einstellungen().aktivesPaket);
   const aufgaben = aufgabenFuerKachel(paket, kachel).filter((a) => MODULE[a.typ]);
+  await ladeBilderFuer(aufgaben);
   if (!aufgaben.length) {
     app.innerHTML = `<div class="leer-hinweis"><p>Hier gibt es noch keine Aufgaben.</p><a class="knopf knopf--haupt" href="#/">${ICON.heim}</a></div>`;
     return;

@@ -1,6 +1,8 @@
 // Eigene Tier-Illustrationen (flach, dicke weiche Konturen).
 // Farbregel: kein Blau/Rot/Grün – Ente gelb, Schwein hellrosa.
 
+import { eigenesBild } from "../bildcache.js";
+
 export const K = 'stroke="#3E2A1C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"';
 
 const augen = (y = 56, dx = 12) =>
@@ -141,9 +143,13 @@ export function tierGanz(name) {
   </svg>`;
 }
 
-/** Bild zu einem Nomen (eingebautes Tier oder Emoji; eigene Bilder ab M2). */
+/** Bild zu einem Nomen: eingebautes Tier, Emoji oder eigenes Foto (vorher mit ladeBilder() geladen). */
 export function nomenBild(nomen, klasse = "") {
   const b = nomen?.bild;
+  if (b?.quelle === "eigen") {
+    const daten = eigenesBild(b.wert);
+    if (daten && /^data:image\/(jpeg|png);base64,/.test(daten)) return `<img class="emoji-bild eigen-bild ${klasse}" src="${daten}" alt="" draggable="false">`;
+  }
   if (b?.quelle === "tier" && KOPF[b.wert]) return tierKopf(b.wert, klasse);
   if (b?.quelle === "emoji" && b.wert) return `<span class="emoji-bild ${klasse}" aria-hidden="true">${b.wert}</span>`;
   const schluessel = String(nomen?.wort ?? "").toLowerCase();

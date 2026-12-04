@@ -27,6 +27,7 @@ export async function ladeBeispielpaket() {
 /** Das Paket, das die Kinder gerade sehen. Fällt immer auf das Beispielpaket zurück. */
 export async function aktivesPaket(id) {
   if (id && id !== BEISPIEL_ID) {
+    await nachSchreiben();
     try {
       const p = await db.hole("pakete", id);
       const v = p && validiere(migriere(p).paket ?? null);
@@ -37,22 +38,33 @@ export async function aktivesPaket(id) {
 }
 
 /* ---------- Pakete der Lehrkraft ---------- */
+// Alle Schreibzugriffe laufen der Reihe nach; Lesen wartet, bis vorher Geschriebenes da ist.
+// So sieht ein Screen auch das, was der vorige beim Verlassen noch gespeichert hat.
+let schreiben = Promise.resolve();
+const nachSchreiben = () => schreiben.catch(() => {});
+function inReihe(arbeit) {
+  const p = schreiben.catch(() => {}).then(arbeit);
+  schreiben = p;
+  return p;
+}
+
 /** Alle gespeicherten Pakete, roh (können kaputt sein – siehe kern/verwaltung.js → lesePaket) */
 export async function gespeichertePakete() {
+  await nachSchreiben();
   try { return await db.alle("pakete"); } catch { return []; }
 }
 export async function holePaket(id) {
+  await nachSchreiben();
   try { return (await db.hole("pakete", id)) ?? null; } catch { return null; }
 }
-export async function speicherePaket(paket) {
-  if (!paket?.id || paket.id === BEISPIEL_ID || paket.schreibgeschuetzt) throw new Error("Das Beispielpaket kann nicht verändert werden.");
+export function speicherePaket(paket) {
+  if (!paket?.id || paket.id === BEISPIEL_ID || paket.schreibgeschuetzt) return Promise.reject(new Error("Das Beispielpaket kann nicht verändert werden."));
   const neu = { ...paket, geaendertAm: new Date().toISOString() };
-  await db.lege("pakete", neu);
-  return neu;
+  return inReihe(() => db.lege("pakete", neu)).then(() => neu);
 }
-export async function loeschePaket(id) {
-  if (id === BEISPIEL_ID) return;
-  await db.loesche("pakete", id);
+export function loeschePaket(id) {
+  if (id === BEISPIEL_ID) return Promise.resolve();
+  return inReihe(() => db.loesche("pakete", id));
 }
 
 /* ---------- Fortschritt ---------- */

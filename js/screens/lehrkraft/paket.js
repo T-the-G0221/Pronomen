@@ -8,7 +8,7 @@ import { dialog } from "./dialog.js";
 import { paketLink, paketListe, dupliziereUndSpeichere } from "./pakete.js";
 import { BEISPIEL_ID, ladeBeispielpaket, holePaket, speicherePaket } from "../../speicher/daten.js";
 import { TYPEN, STUFEN } from "../../kern/paket.js";
-import { TYP_INFO, FESTE_KACHEL, lesePaket, aendereAufgabe, ordneAufgaben, aufgabenStatus, istBekannterTyp } from "../../kern/verwaltung.js";
+import { TYP_INFO, FESTE_KACHEL, lesePaket, aendereAufgabe, ordneAufgaben, aufgabenStatus } from "../../kern/verwaltung.js";
 
 const LUPE = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="#FFFDF8" stroke="#3E2A1C" stroke-width="4"/><path d="M29 29 L41 41" stroke="#3E2A1C" stroke-width="6" stroke-linecap="round"/></svg>`;
 const TYP_BILD = {
@@ -44,15 +44,13 @@ export async function zeigePaket(app, id, signal) {
   let paket = geladen.paket;
   const nurLesen = geladen.schreibgeschuetzt;
 
-  // Stand sofort übernehmen, Schreiben der Reihe nach – schnelle Änderungen gehen nicht verloren
-  let warteschlange = Promise.resolve();
+  // Stand sofort übernehmen; speicherePaket schreibt der Reihe nach – schnelle Änderungen gehen nicht verloren
   const speichere = (neu) => {
     paket = neu;
-    warteschlange = warteschlange.then(() => speicherePaket(neu)).catch((e) => {
+    return speicherePaket(neu).catch((e) => {
       console.error(e);
       toast("Speichern hat nicht geklappt.");
     });
-    return warteschlange;
   };
 
   const zeichne = () => {
@@ -61,8 +59,8 @@ export async function zeigePaket(app, id, signal) {
         ${nurLesen ? "" : `<button type="button" class="lk-knopf lk-knopf--haupt" data-neue-aufgabe>+ Neue Aufgabe</button>`}</div>
       ${nurLesen ? `<div class="lk-hinweis lk-zeile"><span>Das Beispielpaket kann nicht verändert werden. Zum Bearbeiten zuerst eine eigene Kopie anlegen.</span>
         <button type="button" class="lk-knopf lk-knopf--haupt" data-duplizieren>Duplizieren</button></div>`
-        : `<p class="lk-text">Reihenfolge ändern: Aufgabe am Griff ⠿ festhalten und ziehen.</p>`}
-      ${paket.aufgaben.length ? `<ol class="lk-aufgaben">${paket.aufgaben.map((a) => zeile(a, nurLesen)).join("")}</ol>`
+        : `<p class="lk-text">Zum Bearbeiten auf den Namen einer Aufgabe tippen. Reihenfolge ändern: am Griff ⠿ festhalten und ziehen.</p>`}
+      ${paket.aufgaben.length ? `<ol class="lk-aufgaben">${paket.aufgaben.map((a) => zeile(a, nurLesen, paket.id)).join("")}</ol>`
         : `<p class="lk-leer">Noch keine Aufgaben. Mit „+ Neue Aufgabe“ geht es los.</p>`}`;
 
     main.querySelector("[data-duplizieren]")?.addEventListener("click", async () => {
@@ -90,7 +88,7 @@ export async function zeigePaket(app, id, signal) {
   zeichne();
 }
 
-function zeile(a, nurLesen) {
+function zeile(a, nurLesen, paketId) {
   const st = aufgabenStatus(a);
   const info = TYP_INFO[a.typ];
   const stufe = FESTE_KACHEL[a.typ]
@@ -101,7 +99,8 @@ function zeile(a, nurLesen) {
   return `<li class="lk-aufgabe ${st.sichtbar ? "" : "lk-aufgabe--aus"}" data-id="${esc(a.id)}">
     ${nurLesen ? "" : `<span class="lk-griff" aria-label="Ziehen zum Sortieren">⠿</span>`}
     <span class="lk-typ-bild">${typBild(a.typ)}</span>
-    <div class="lk-aufgabe-text"><b>${esc(a.titel || info?.name || a.typ)}</b>
+    <div class="lk-aufgabe-text">${nurLesen ? `<b>${esc(a.titel || info?.name || a.typ)}</b>`
+      : `<a class="lk-aufgabe-titel" href="${paketLink(paketId)}/aufgabe/${encodeURIComponent(a.id)}"><b>${esc(a.titel || info?.name || a.typ)}</b></a>`}
       <span>${esc(info?.name ?? a.typ)}</span>${warnung}</div>
     <div class="lk-aufgabe-knoepfe">${stufe}
       <label class="lk-sichtbar"><input type="checkbox" data-sichtbar ${st.sichtbar ? "checked" : ""} ${nurLesen ? "disabled" : ""}> sichtbar</label></div>
@@ -150,15 +149,4 @@ async function waehleTyp(paketId, signal) {
   });
   const typ = await dialog({ titel: "Neue Aufgabe", text: "Welche Art von Aufgabe?", ok: "", inhalt, signal });
   if (typeof typ === "string") location.hash = `${paketLink(paketId)}/neu/${typ}`;
-}
-
-/** Platzhalter, bis es den Editor für den Typ gibt (Issues 08/09) */
-export async function zeigeNeueAufgabe(app, paketId, typ, signal) {
-  const main = rahmen(app, "pakete");
-  const info = istBekannterTyp(typ) ? TYP_INFO[typ] : null;
-  main.innerHTML = `<a class="lk-zurueck" href="${paketLink(paketId)}">← Zurück zum Paket</a>
-    <div class="lk-zeile lk-zeile--links"><span class="lk-typ-bild lk-typ-bild--gross">${typBild(typ)}</span>
-      <h1>Neue Aufgabe: ${esc(info?.name ?? "unbekannter Typ")}</h1></div>
-    ${info ? `<p class="lk-text">${esc(info.satz)}</p>` : ""}
-    <p class="lk-hinweis">Den Editor für diese Aufgabenart gibt es noch nicht – er kommt mit der nächsten Ausbaustufe.</p>`;
 }

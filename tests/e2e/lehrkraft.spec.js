@@ -1,14 +1,9 @@
 // Lehrkraft-Bereich: PIN-Sperre und Aufgabenpakete verwalten.
 
 import { test, expect } from "@playwright/test";
-
-async function tippePin(page, pin) {
-  for (const z of pin) await page.locator(`.pin-tasten [data-ziffer="${z}"]`).click();
-}
+import { tippePin, entsperre, pinTitel, PIN } from "./hilfen.js";
 
 const einstellungen = (page) => page.getByRole("heading", { name: "Aufgabenpakete" });
-/** Nach richtiger PIN steht man in der Paketliste */
-const pinTitel = (page) => page.locator(".lk-pin h1");
 
 /** Gespeicherte Einstellungen direkt aus IndexedDB lesen */
 const gespeichert = (page) => page.evaluate(() => new Promise((ok, fehler) => {
@@ -79,15 +74,6 @@ test("Direkt eingetippte Adresse im Lehrkraft-Bereich ist ohne PIN gesperrt – 
 
 /* ---------- Aufgabenpakete verwalten ---------- */
 
-const PIN = "1111";
-async function entsperre(page, adresse = "/#/lehrkraft") {
-  await page.goto(adresse);
-  await pinTitel(page).waitFor();
-  const neu = (await pinTitel(page).textContent()) === "Neue PIN festlegen";
-  await tippePin(page, PIN);
-  if (neu) await tippePin(page, PIN);
-  await expect(page.locator(".lk-pin")).toHaveCount(0);
-}
 
 const karte = (page, titel) => page.locator(".lk-karte").filter({ has: page.locator(".lk-karte-titel", { hasText: new RegExp(`^${titel.replace(/[()]/g, "\\$&")}$`) }) });
 const aufgabe = (page, titel) => page.locator(".lk-aufgabe").filter({ has: page.locator(".lk-aufgabe-text b", { hasText: new RegExp(`^${titel}$`) }) });
@@ -165,9 +151,11 @@ test("Neues Paket, Aufgabentyp wählen, umbenennen und löschen (mit Bestätigun
   await expect(page.locator(".lk-typ")).toHaveCount(8);
   await expect(page.locator(".lk-typ svg")).toHaveCount(8);
   await page.locator('.lk-typ[data-typ="lueckentext"]').click();
-  await expect(page.getByRole("heading", { name: "Neue Aufgabe: Lückentext" })).toBeVisible();
-  await page.getByRole("link", { name: "← Zurück zum Paket" }).click();
+  await expect(page.getByRole("heading", { name: "Lückentext" })).toBeVisible();
+  // Nicht angefasst → beim Zurückgehen wieder weg
+  await page.getByRole("link", { name: "← Wald" }).click();
   await expect(page.getByRole("heading", { name: "Wald" })).toBeVisible();
+  await expect(page.locator(".lk-leer")).toBeVisible();
   await page.getByRole("link", { name: "Pakete", exact: true }).click();
 
   // Umbenennen

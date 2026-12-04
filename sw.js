@@ -2,7 +2,7 @@
 // Bei jeder Änderung an Dateien VERSION erhöhen. Ein Unit-Test prüft, dass
 // DATEIEN vollständig ist.
 
-const VERSION = "pb-0.1.17";
+const VERSION = "pb-0.1.18";
 
 const DATEIEN = [
   "./",
@@ -21,7 +21,9 @@ const DATEIEN = [
   "img/icon-512.png",
   "js/einstellungen.js",
   "js/kern/aufnahmen.js",
+  "js/kern/bilder.js",
   "js/kern/belohnung.js",
+  "js/kern/editor.js",
   "js/kern/fehlerdetektiv.js",
   "js/kern/grammatik.js",
   "js/kern/lueckentext.js",
@@ -46,15 +48,29 @@ const DATEIEN = [
   "js/screens/kind/stellvertreter.js",
   "js/screens/lehrkraft/bereich.js",
   "js/screens/lehrkraft/dialog.js",
+  "js/screens/lehrkraft/editor/editor.js",
+  "js/screens/lehrkraft/editor/fehlerdetektiv.js",
+  "js/screens/lehrkraft/editor/felder.js",
+  "js/screens/lehrkraft/editor/freitext.js",
+  "js/screens/lehrkraft/editor/hoersaetze.js",
+  "js/screens/lehrkraft/editor/lueckentext.js",
+  "js/screens/lehrkraft/editor/raetsel.js",
+  "js/screens/lehrkraft/editor/raetselWerkstatt.js",
+  "js/screens/lehrkraft/editor/sortieren.js",
+  "js/screens/lehrkraft/editor/stellvertreter.js",
+  "js/screens/lehrkraft/editor/textEditor.js",
   "js/screens/lehrkraft/einstellungen.js",
   "js/screens/lehrkraft/paket.js",
   "js/screens/lehrkraft/pakete.js",
   "js/screens/lehrkraft/pin.js",
   "js/screens/lehrkraft/rahmen.js",
+  "js/speicher/bilder.js",
   "js/speicher/daten.js",
   "js/speicher/idb.js",
   "js/ui/auswahl.js",
   "js/ui/begleiter.js",
+  "js/ui/bildVerkleinern.js",
+  "js/ui/bildcache.js",
   "js/ui/demo.js",
   "js/ui/dom.js",
   "js/ui/effekte.js",

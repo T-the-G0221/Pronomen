@@ -1,11 +1,13 @@
 // Lehrkraft-Bereich: Unterseiten. Der Router ruft das erst nach richtiger PIN auf.
 
 import { zeigePakete } from "./pakete.js";
-import { zeigePaket, zeigeNeueAufgabe } from "./paket.js";
+import { zeigePaket } from "./paket.js";
+import { zeigeEditor, legeAufgabeAn } from "./editor/editor.js";
 import { zeigeEinstellungen } from "./einstellungen.js";
 
 const UNTERSEITEN = [
-  [/^\/paket\/([^/]+)\/neu\/([A-Za-z]+)$/, (app, m, s) => zeigeNeueAufgabe(app, decodeURIComponent(m[1]), m[2], s)],
+  [/^\/paket\/([^/]+)\/neu\/([A-Za-z]+)$/, (app, m, s) => legeAufgabeAn(app, decodeURIComponent(m[1]), m[2], s)],
+  [/^\/paket\/([^/]+)\/aufgabe\/([^/]+)$/, (app, m, s) => zeigeEditor(app, decodeURIComponent(m[1]), decodeURIComponent(m[2]), s)],
   [/^\/paket\/([^/]+)$/, (app, m, s) => zeigePaket(app, decodeURIComponent(m[1]), s)],
   [/^\/einstellungen$/, (app, m, s) => zeigeEinstellungen(app, s)],
   [/.*/, (app, m, s) => zeigePakete(app, s)],

@@ -580,3 +580,6 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .held { align-self: flex-start; padding-left: 50px; }
   .start h1 { font-size: 22px; }
 }
+
+/* Eigene Fotos der Lehrkraft: gleiche Größe wie Emoji-Bilder, nicht verzerrt */
+img.eigen-bild { object-fit: contain; border-radius: 12px; display: block; -webkit-user-drag: none; user-select: none; }

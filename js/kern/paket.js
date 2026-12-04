@@ -4,12 +4,13 @@ import { pronomenVon } from "./grammatik.js";
 import { baueLueckentext } from "./lueckentext.js";
 import { bereiteVor as bereiteStellvertreterVor } from "./stellvertreter.js";
 import { bereiteVor as bereiteDetektivVor } from "./fehlerdetektiv.js";
+import { pruefeBild } from "./bilder.js";
 
 export const SCHEMA_VERSION = 1;
 export const TYPEN = Object.freeze(["sortieren", "hoersaetze", "lueckentext", "stellvertreter",
   "fehlerdetektiv", "raetsel", "raetselWerkstatt", "freitext"]);
 export const STUFEN = Object.freeze([1, 2, 3, "alle"]);
-const BILD_QUELLEN = ["tier", "emoji", "eigen"];
+export const MAX_BILDKARTEN = 12;
 
 const istText = (x) => typeof x === "string" && x.trim().length > 0;
 const istListe = (x) => Array.isArray(x);
@@ -18,8 +19,7 @@ export function pruefeNomen(n) {
   if (!n || typeof n !== "object") return "fehlt";
   if (!istText(n.wort)) return "Wort fehlt";
   if (!pronomenVon(n.artikel)) return `bei „${n.wort}“ fehlt der, die oder das`;
-  if (n.bild && !BILD_QUELLEN.includes(n.bild.quelle)) return `Bild bei „${n.wort}“ ist unbekannt`;
-  return null;
+  return pruefeBild(n.bild, n.wort);
 }
 
 function nomenListe(liste, mindestens, name, mehrzahl = name) {
@@ -39,6 +39,7 @@ export function pruefeAufgabe(a) {
   switch (a.typ) {
     case "sortieren":
       f.push(...nomenListe(a.nomen, 2, "Bildkarte", "Bildkarten"));
+      if (istListe(a.nomen) && a.nomen.length > MAX_BILDKARTEN) f.push(`hat mehr als ${MAX_BILDKARTEN} Bildkarten`);
       break;
     case "hoersaetze":
       if (!istListe(a.saetze) || !a.saetze.length) f.push("braucht mindestens 1 Satz");
@@ -75,7 +76,12 @@ export function pruefeAufgabe(a) {
         if (!istText(e?.saetze)) f.push(`Rätsel ${i + 1}: Rätselsätze fehlen`);
         const p = pruefeNomen(e?.loesung);
         if (p) f.push(`Rätsel ${i + 1}: Lösung ${p}`);
-        f.push(...nomenListe(e?.ablenker, 1, `Rätsel ${i + 1}: Bild`));
+        if (!istListe(e?.ablenker) || !e.ablenker.length) f.push(`Rätsel ${i + 1}: braucht mindestens 1 anderes Bild zur Auswahl`);
+        else e.ablenker.forEach((n, k) => { const p = pruefeNomen(n); if (p) f.push(`Rätsel ${i + 1}: anderes Bild ${k + 1}: ${p}`); });
+        const loesung = String(e?.loesung?.wort ?? "").trim().toLowerCase();
+        if (loesung && istListe(e?.ablenker) && e.ablenker.some((x) => String(x?.wort ?? "").trim().toLowerCase() === loesung)) {
+          f.push(`Rätsel ${i + 1}: „${e.loesung.wort}“ ist Lösung und zugleich ein anderes Bild`);
+        }
       });
       break;
     case "raetselWerkstatt":
