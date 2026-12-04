@@ -7,9 +7,11 @@ import { bereiteVor as detektivVor } from "../../js/kern/fehlerdetektiv.js";
 const beispiel = JSON.parse(readFileSync(new URL("../../beispielpaket.json", import.meta.url), "utf8"));
 const PRONOMEN = { der: "er", die: "sie", das: "es" };
 
-// Sprachausgabe ersetzen (headless gibt es keine Stimmen; außerdem soll nichts hängen)
+// Sprachausgabe ersetzen (headless gibt es keine Stimmen; außerdem soll nichts hängen).
+// Außerdem: Pausen nach einer richtigen Antwort (js/ui/dom.js → nachPause) auf ein Zehntel kürzen.
 async function ohneSprache(page) {
   await page.addInitScript(() => {
+    window.__pbTempo = 0.1;
     window.__gesprochen = [];
     window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
     Object.defineProperty(window, "speechSynthesis", {
@@ -41,9 +43,13 @@ async function mesoWeiter(page) {
 
 async function sortierenSpielen(page, art) {
   for (let i = 0; i < 40; i++) {
-    if (await page.locator(".meso").isVisible().catch(() => false)) return;
-    const karte = page.locator(".karte:not(.weg)").first();
-    if (!(await karte.isVisible().catch(() => false))) { await page.waitForTimeout(100); continue; }
+    // nächste Karte oder schon die Belohnung (Meso)?
+    await page.locator(".meso, .karte:not(.weg)").first().waitFor();
+    if (await page.locator(".meso").isVisible()) return;
+    // Karte über ihre eid festhalten: „erste Karte“ kann wechseln, sobald die vorige
+    // Karte im Haus gelandet ist und eine neue in den Slot nachrückt.
+    const eid = await page.locator(".karte:not(.weg)").first().getAttribute("data-eid");
+    const karte = page.locator(`.karte[data-eid="${eid}"]`);
     const artikel = (await karte.locator(".nomen b").textContent()).trim();
     const haus = page.locator(`.haus[data-p="${PRONOMEN[artikel]}"] .haus-bild`);
     if (art === "tippen") {
@@ -57,7 +63,8 @@ async function sortierenSpielen(page, art) {
       await page.mouse.move(h.x + h.width / 2, h.y + h.height / 2, { steps: 12 });
       await page.mouse.up();
     }
-    await page.waitForTimeout(80);
+    // Karte ist richtig einsortiert (fliegt ins Haus) – sonst käme sie zurück
+    await expect(page.locator(`.karte[data-eid="${eid}"]:not(.weg)`)).toHaveCount(0);
   }
 }
 
@@ -269,9 +276,10 @@ test("Kein Bildschirm ist breiter als das Display (iPad + iPhone)", async ({ pag
     expect(m.doc, `${wo}: Seite ${m.doc}px breit, Display ${m.fenster}px – ${m.zuBreit.join(", ")}`)
       .toBeLessThanOrEqual(m.fenster + 1);
   };
-  for (const ziel of ["#/", "#/hof", "#/lehrkraft"]) {
+  for (const [ziel, wurzel] of [["#/", ".start"], ["#/hof", ".hof"], ["#/lehrkraft", ".lk"]]) {
     await page.goto("/" + ziel);
-    await page.waitForTimeout(400);
+    await page.locator(`#app > ${wurzel}`).waitFor();
+    await page.evaluate(() => document.fonts.ready);
     await breiter(ziel);
   }
   for (const [ziel, typ] of [["#/stufe/1", "sortieren"], ["#/stufe/2", "lueckentext"], ["#/stufe/3", "stellvertreter"], ["#/raetsel", "raetsel"]]) {
@@ -279,12 +287,23 @@ test("Kein Bildschirm ist breiter als das Display (iPad + iPhone)", async ({ pag
     await demoUeberspringen(page, typ);
     await breiter(ziel);
   }
-  // Auswahl-Blase (bleibt / Er / Sie / Es) passt aufs Display – auch am rechten Rand
+  // Auswahl-Blase (bleibt / Er / Sie / Es) passt aufs Display – für jedes Wort, auch am Rand
   await page.goto("/#/stufe/3");
   await demoUeberspringen(page, "stellvertreter");
-  await page.locator(".gruppe").last().click();
-  const pop = await page.locator(".auswahl-pop").boundingBox();
-  const breite = page.viewportSize().width;
-  expect(pop.x).toBeGreaterThanOrEqual(0);
-  expect(pop.x + pop.width).toBeLessThanOrEqual(breite + 1);
+  const { width: breite, height: hoehe } = page.viewportSize();
+  const gruppen = page.locator(".gruppe");
+  for (let i = 0, n = await gruppen.count(); i < n; i++) {
+    await gruppen.nth(i).click();
+    const pop = page.locator(".auswahl-pop");
+    await pop.evaluate((e) => e.getAnimations().forEach((a) => a.finish()));
+    const b = await pop.boundingBox();
+    const wo = `Auswahl-Blase an Wort ${i + 1}: x ${b.x}–${b.x + b.width}, y ${b.y}–${b.y + b.height}, Display ${breite}×${hoehe}`;
+    expect(b.x, wo).toBeGreaterThanOrEqual(0);
+    expect(b.x + b.width, wo).toBeLessThanOrEqual(breite + 1);
+    expect(b.y, wo).toBeGreaterThanOrEqual(0);
+    expect(b.y + b.height, wo).toBeLessThanOrEqual(hoehe + 1);
+    await page.keyboard.press("Escape");
+    await page.locator(".runde-mitte").click({ position: { x: 5, y: 5 } });   // Tipp daneben schließt
+    await expect(pop).toHaveCount(0);
+  }
 });

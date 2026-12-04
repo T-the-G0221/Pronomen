@@ -1,6 +1,6 @@
 // ⭐ Sortieren – Pronomen-Häuser. Ziehen ODER antippen. Automatisch geprüft.
 
-import { el, esc, animiere, mitte } from "../../ui/dom.js";
+import { el, esc, animiere, mitte, nachPause } from "../../ui/dom.js";
 import { haus, ICON } from "../../ui/svg/figuren.js";
 import { nomenBild } from "../../ui/svg/tiere.js";
 import { ziehOderTipp } from "../../ui/ziehen.js";
@@ -81,7 +81,7 @@ export default {
           animiere(h.querySelector(".schild"), "leuchten");
           funkenAn(h.querySelector(".haus-bild"), 0.4);
           if (slot) neueKarte(slot);
-          if (istFertig(runde)) setTimeout(erledigt, 500);
+          if (istFertig(runde)) nachPause(erledigt, 500);
         };
         haeuser.forEach((x) => x.classList.remove("farbhinweis"));
         const lob = ctx.lob();

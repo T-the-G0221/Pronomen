@@ -5,13 +5,19 @@ const PORT = 8123;
 export default defineConfig({
   testDir: "./e2e",
   timeout: 120_000,
-  fullyParallel: false,
-  workers: 1,
+  // Jeder Test hat einen eigenen Browser-Kontext (eigene IndexedDB, eigener Service Worker)
+  // → Tests teilen keinen Zustand und dürfen parallel laufen.
+  fullyParallel: true,
+  workers: process.env.CI ? 4 : "50%",
+  retries: process.env.CI ? 1 : 0,
   reporter: [["list"]],
   use: {
     baseURL: `http://localhost:${PORT}`,
-    trace: "retain-on-failure",
+    // Trace nur bei Wiederholung: Aufzeichnen kostet bei jedem Test viel CPU
+    trace: "on-first-retry",
     screenshot: "only-on-failure",
+    // css/animation.css kürzt dann alle Animationen auf 0,01 ms; Konfetti/Funken entfallen
+    reducedMotion: "reduce",
   },
   webServer: {
     command: `node tools/server.mjs ${PORT}`,

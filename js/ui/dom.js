@@ -13,6 +13,13 @@ export function el(html) {
   return t.content.firstElementChild;
 }
 
+/**
+ * Kurze Pause, damit das Kind die Rückmeldung sieht, bevor es weitergeht.
+ * Die e2e-Tests setzen `window.__pbTempo` (z. B. 0.1), um diese Pausen abzukürzen;
+ * in der App ist der Faktor immer 1.
+ */
+export const nachPause = (fn, ms) => setTimeout(fn, ms * (globalThis.__pbTempo ?? 1));
+
 export const warte = (ms, signal) =>
   new Promise((ok, abbruch) => {
     const t = setTimeout(ok, ms);

@@ -2,7 +2,7 @@
 // (Pronomen + Satzanfang + freies Ende). Das Pronomen wird SOFORT geprüft.
 // Die freien Enden gehen als Text an die Lehrerin. Danach rät ein Partnerkind.
 
-import { el, esc, animiere } from "../../ui/dom.js";
+import { el, esc, animiere, nachPause } from "../../ui/dom.js";
 import { ICON } from "../../ui/svg/figuren.js";
 import { nomenBild } from "../../ui/svg/tiere.js";
 import { sprich } from "../../ui/vorlesen.js";
@@ -38,7 +38,7 @@ export default {
         geheim = tiere[+b.dataset.i];
         animiere(b, "hops");
         ton("tipp");
-        setTimeout(schritt2, 350);
+        nachPause(schritt2, 350);
       });
     }
 

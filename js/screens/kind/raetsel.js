@@ -1,6 +1,6 @@
 // Rätsel: wird angezeigt und vorgelesen, Kind tippt eines von 4 Bildern.
 
-import { el, esc, animiere } from "../../ui/dom.js";
+import { el, esc, animiere, nachPause } from "../../ui/dom.js";
 import { ICON } from "../../ui/svg/figuren.js";
 import { nomenBild } from "../../ui/svg/tiere.js";
 import { sprich } from "../../ui/vorlesen.js";
@@ -47,7 +47,7 @@ export default {
     function naechstes() {
       ctx.fortschritt(runde.erledigt, runde.gesamt);
       aktuell = naechsterFreier(runde);
-      if (!aktuell) { setTimeout(erledigt, 600); return; }
+      if (!aktuell) { nachPause(erledigt, 600); return; }
       const e = eintraege[+aktuell.id];
       bilder = bilderAuswahl(e);
       wurzel.querySelector(".raetsel-text").innerHTML = raetselHtml(e.saetze, false);
@@ -70,7 +70,7 @@ export default {
         begleiter.lobe(`Ich bin <b class="${k} g-text">${esc(n.artikel)}</b> ${esc(n.wort)} – also <b class="${k} g-text g-sym">${p}</b>!`,
           `Ich bin ${n.artikel} ${n.wort}. Also: ${p}!`);
         meldeRichtig(runde, aktuell.eid);
-        setTimeout(naechstes, 900);
+        nachPause(naechstes, 900);
       } else {
         animiere(b, "wackeln");
         const { hinweis } = meldeFalsch(runde, aktuell.eid);

@@ -1,6 +1,6 @@
 // ⭐ Hör-Sätze: Die App liest einen Satz vor, das Kind tippt er / sie / es.
 
-import { el, esc, animiere } from "../../ui/dom.js";
+import { el, esc, animiere, nachPause } from "../../ui/dom.js";
 import { ICON } from "../../ui/svg/figuren.js";
 import { nomenBild } from "../../ui/svg/tiere.js";
 import { sprich } from "../../ui/vorlesen.js";
@@ -52,7 +52,7 @@ export default {
       ctx.fortschritt(runde.erledigt, runde.gesamt);
       aktuell = naechsterFreier(runde);
       wurzel.querySelectorAll(".pknopf").forEach((b) => b.classList.remove("hinweis"));
-      if (!aktuell) { setTimeout(erledigt, 500); return; }
+      if (!aktuell) { nachPause(erledigt, 500); return; }
       const s = saetze[+aktuell.id];
       wurzel.querySelector(".hoer-bild").innerHTML = nomenBild(s.nomen);
       zeigeSatz(false);
