@@ -7,7 +7,8 @@ import { rahmen } from "./rahmen.js";
 import { testLink } from "./testen.js";
 import { dialog } from "./dialog.js";
 import { paketLink, paketListe, dupliziereUndSpeichere } from "./pakete.js";
-import { BEISPIEL_ID, ladeBeispielpaket, holePaket, speicherePaket } from "../../speicher/daten.js";
+import { ladeBeispielpaket, holePaket, speicherePaket } from "../../speicher/daten.js";
+import { istThemenPaket } from "../../kern/themen.js";
 import { TYPEN, STUFEN } from "../../kern/paket.js";
 import { TYP_INFO, FESTE_KACHEL, lesePaket, aendereAufgabe, ordneAufgaben, aufgabenStatus } from "../../kern/verwaltung.js";
 
@@ -25,7 +26,7 @@ const TYP_BILD = {
 const typBild = (typ) => TYP_BILD[typ] ?? "";
 
 async function ladeFuerLehrkraft(id) {
-  if (id === BEISPIEL_ID) return { paket: await ladeBeispielpaket(), schreibgeschuetzt: true };
+  if (istThemenPaket(id)) return { paket: await ladeBeispielpaket(id), schreibgeschuetzt: true };
   const roh = await holePaket(id);
   if (!roh) return null;
   const l = lesePaket(roh);
@@ -58,7 +59,7 @@ export async function zeigePaket(app, id, signal) {
     main.innerHTML = `${zurueck}
       <div class="lk-zeile"><h1>${esc(paket.titel)}</h1>
         ${nurLesen ? "" : `<button type="button" class="lk-knopf lk-knopf--haupt" data-neue-aufgabe>+ Neue Aufgabe</button>`}</div>
-      ${nurLesen ? `<div class="lk-hinweis lk-zeile"><span>Das Beispielpaket kann nicht verändert werden. Zum Bearbeiten zuerst eine eigene Kopie anlegen.</span>
+      ${nurLesen ? `<div class="lk-hinweis lk-zeile"><span>Mitgelieferte Pakete können nicht verändert werden. Zum Bearbeiten zuerst eine eigene Kopie anlegen.</span>
         <button type="button" class="lk-knopf lk-knopf--haupt" data-duplizieren>Duplizieren</button></div>`
         : `<p class="lk-text">Zum Bearbeiten auf den Namen einer Aufgabe tippen. Reihenfolge ändern: am Griff ⠿ festhalten und ziehen.</p>`}
       ${paket.aufgaben.length ? `<ol class="lk-aufgaben">${paket.aufgaben.map((a) => zeile(a, nurLesen, paket.id)).join("")}</ol>`

@@ -20,19 +20,22 @@ test("Emoji-Auswahl: etwa 40, eindeutig, mit der/die/das", () => {
   assert.equal(new Set(EMOJIS.map((e) => e.zeichen)).size, EMOJIS.length);
   for (const e of EMOJIS) assert.ok(["der", "die", "das"].includes(e.artikel), e.wort);
   // keine Emojis, die schon als SVG-Tier da sind
-  for (const e of EMOJIS) assert.ok(!TIERE.includes(e.wort.toLowerCase()), e.wort);
+  const ohneUmlaut = (w) => w.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
+  for (const e of EMOJIS) assert.ok(!TIERE.includes(ohneUmlaut(e.wort)), e.wort);
 });
 
 test("Bildvorschlag aus dem Wort", () => {
   assert.deepEqual(bildVorschlag("Hund"), { quelle: "tier", wert: "hund" });
-  assert.deepEqual(bildVorschlag("maus"), { quelle: "emoji", wert: "🐭" });
+  assert.deepEqual(bildVorschlag("biene"), { quelle: "emoji", wert: "🐝" });
+  assert.deepEqual(bildVorschlag("Eisbär"), { quelle: "tier", wert: "eisbaer" });
+  assert.deepEqual(bildVorschlag("Mütze"), { quelle: "tier", wert: "muetze" });
   assert.equal(bildVorschlag("Traktor"), null);
 });
 
 test("Bilder prüfen: nur Tiere, Emojis aus der Auswahl und eigene Bild-IDs", () => {
   assert.equal(pruefeBild(undefined), null);
   assert.equal(pruefeBild({ quelle: "tier", wert: "hund" }), null);
-  assert.equal(pruefeBild({ quelle: "emoji", wert: "🐭" }), null);
+  assert.equal(pruefeBild({ quelle: "emoji", wert: "🐝" }), null);
   assert.equal(pruefeBild({ quelle: "eigen", wert: "bild-a1b2c3d4" }), null);
   assert.match(pruefeBild({ quelle: "tier", wert: "drache" }, "Drache"), /Drache/);
   assert.match(pruefeBild({ quelle: "emoji", wert: "🐸" }), /Auswahl/);   // grün → nicht erlaubt
@@ -80,10 +83,10 @@ test("jede neue Aufgabe hat Titel, Anweisung (außer Freitext) und meldet nur, w
 
 /* ---------- Nomen-Eingabe ---------- */
 test("Nomen-Eingabe: Artikel + Wort, Bild wird vorgeschlagen", () => {
-  const r = nomenAusEingabe("die  maus");
-  assert.deepEqual(r.nomen, { wort: "Maus", artikel: "die", bild: { quelle: "emoji", wert: "🐭" } });
+  const r = nomenAusEingabe("die  biene");
+  assert.deepEqual(r.nomen, { wort: "Biene", artikel: "die", bild: { quelle: "emoji", wert: "🐝" } });
   assert.equal(r.pronomen, "sie");
-  assert.equal(nomenAlsText(r.nomen), "die Maus");
+  assert.equal(nomenAlsText(r.nomen), "die Biene");
 });
 
 test("Nomen-Eingabe ohne Artikel bleibt erhalten und meldet den Fehler", () => {

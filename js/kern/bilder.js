@@ -1,21 +1,24 @@
 // Bilder für Nomen: eingebaute Tiere, feste Emoji-Auswahl, eigene Fotos.
 // Reine Logik ohne DOM.
 
-/** Eingebaute SVG-Tiere (js/ui/svg/tiere.js – ein Unit-Test hält beide Listen gleich) */
-export const TIERE = Object.freeze(["hund", "hase", "katze", "pferd", "kuh", "ente", "schwein", "schaf", "esel"]);
+/** Eingebaute SVG-Bilder (js/ui/svg/tiere.js – ein Unit-Test hält beide Listen gleich).
+ *  Bauernhof-Tiere, dann die Winter-Welt (Tiere und Gegenstände). */
+export const TIERE = Object.freeze(["hund", "hase", "katze", "pferd", "kuh", "ente", "schwein", "schaf", "esel",
+  "pinguin", "eisbaer", "fuchs", "eule", "robbe", "maus", "rentier", "reh", "eichhoernchen",
+  "schneemann", "schlitten", "muetze", "geschenk", "kerze", "iglu"]);
 
 /**
  * Geprüfte Emoji-Auswahl: KEINE blauen, roten oder grünen Emojis (die Farben sind für
  * der/er, die/sie, das/es reserviert). Mit Wort + Artikel, damit „die Maus“ das Bild vorschlägt.
  */
 export const EMOJIS = Object.freeze([
-  ["🐭", "die", "Maus"], ["🐹", "der", "Hamster"], ["🦊", "der", "Fuchs"], ["🐻", "der", "Bär"],
+  ["🐹", "der", "Hamster"], ["🐻", "der", "Bär"],
   ["🐼", "der", "Panda"], ["🐨", "der", "Koala"], ["🐯", "der", "Tiger"], ["🦁", "der", "Löwe"],
-  ["🐵", "der", "Affe"], ["🐤", "das", "Küken"], ["🦉", "die", "Eule"], ["🐺", "der", "Wolf"],
-  ["🦔", "der", "Igel"], ["🐿️", "das", "Eichhörnchen"], ["🐝", "die", "Biene"], ["🐘", "der", "Elefant"],
+  ["🐵", "der", "Affe"], ["🐤", "das", "Küken"], ["🐺", "der", "Wolf"],
+  ["🦔", "der", "Igel"], ["🐝", "die", "Biene"], ["🐘", "der", "Elefant"],
   ["🦒", "die", "Giraffe"], ["🦓", "das", "Zebra"], ["🐪", "das", "Kamel"], ["🦘", "das", "Känguru"],
   ["🦙", "das", "Lama"], ["🐐", "die", "Ziege"], ["🦌", "der", "Hirsch"], ["🦦", "der", "Otter"],
-  ["🦫", "der", "Biber"], ["🐧", "der", "Pinguin"], ["🦩", "der", "Flamingo"], ["🦭", "die", "Robbe"],
+  ["🦫", "der", "Biber"], ["🦩", "der", "Flamingo"],
   ["🦄", "das", "Einhorn"], ["🍌", "die", "Banane"], ["🍞", "das", "Brot"], ["🧀", "der", "Käse"],
   ["🥚", "das", "Ei"], ["🍯", "der", "Honig"], ["🍪", "der", "Keks"], ["🥨", "die", "Brezel"],
   ["🍦", "das", "Eis"], ["⭐", "der", "Stern"], ["☀️", "die", "Sonne"], ["🌙", "der", "Mond"],
@@ -30,7 +33,8 @@ export const istEigeneBildId = (id) => typeof id === "string" && /^bild-[0-9a-f]
 export function bildVorschlag(wort) {
   const w = String(wort ?? "").trim().toLowerCase();
   if (!w) return null;
-  if (TIERE.includes(w)) return { quelle: "tier", wert: w };
+  const schluessel = w.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
+  if (TIERE.includes(schluessel)) return { quelle: "tier", wert: schluessel };
   const e = EMOJIS.find((x) => x.wort.toLowerCase() === w);
   return e ? { quelle: "emoji", wert: e.zeichen } : null;
 }

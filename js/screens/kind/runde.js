@@ -8,7 +8,7 @@ import { spieleDemo } from "../../ui/demo.js";
 import { entsperren, stopp } from "../../ui/vorlesen.js";
 import { tonEntsperren, ton } from "../../ui/ton.js";
 import { zeigeMeso, zeigeHoffest } from "../../ui/feste.js";
-import { einstellungen, setze, demoGesehen } from "../../einstellungen.js";
+import { einstellungen, setze, demoGesehen, aktuellesThema } from "../../einstellungen.js";
 import { aktivesPaket, geloesteAufgaben, markiereGeloest, ladeHof, speichereHof } from "../../speicher/daten.js";
 import { aufgabenFuerKachel } from "../../kern/paket.js";
 import { ladeBilderFuer } from "../../speicher/bilder.js";
@@ -133,7 +133,8 @@ function startKnopf(signal) {
 
 /** Route #/stufe/1 … #/raetsel */
 export async function zeigeKachel(app, kachel, signal) {
-  const paket = await aktivesPaket(einstellungen().aktivesPaket);
+  const thema = aktuellesThema();
+  const paket = await aktivesPaket(einstellungen().aktivesPaket, einstellungen().thema);
   const aufgaben = aufgabenFuerKachel(paket, kachel).filter((a) => MODULE[a.typ]);
   await ladeBilderFuer(aufgaben);
   if (!aufgaben.length) {
@@ -149,21 +150,21 @@ export async function zeigeKachel(app, kachel, signal) {
     beiAufgabeFertig: async (a) => {
       const { ersteMal } = await markiereGeloest(paket.id, a.id);
       geloest.add(a.id);
-      const hof = await ladeHof();
-      let tier = ersteMal ? naechstesTier(hof.tiere) : null;
+      const hof = await ladeHof(thema.id);
+      let tier = ersteMal ? naechstesTier(hof.tiere, thema.tiere) : null;
       const neu = !!tier;
-      if (tier) { hof.tiere.push(tier); await speichereHof(hof); }
-      else tier = hof.tiere.length ? hof.tiere[Math.floor(Math.random() * hof.tiere.length)] : "hund";
+      if (tier) { hof.tiere.push(tier); await speichereHof(hof, thema.id); }
+      else tier = hof.tiere.length ? hof.tiere[Math.floor(Math.random() * hof.tiere.length)] : thema.tiere[0];
       await zeigeMeso({ tier, neu });
     },
   });
   if (ergebnis.abgebrochen || signal.aborted) return;
 
   // Makro: Stufe komplett → Hoffest + Abzeichen (einmalig)
-  const hof = await ladeHof();
+  const hof = await ladeHof(thema.id);
   if (typeof kachel === "number" && stufeKomplett(aufgaben, geloest) && !hof.abzeichen.includes(kachel)) {
     hof.abzeichen.push(kachel);
-    await speichereHof(hof);
+    await speichereHof(hof, thema.id);
     await zeigeHoffest({ stufe: kachel, tiere: hof.tiere });
   }
   if (signal.aborted) return;
@@ -172,7 +173,7 @@ export async function zeigeKachel(app, kachel, signal) {
     <div class="ende-figur">${maskottchen("feiert")}</div>
     <div class="blase">Super gemacht!</div>
     <div class="knopfreihe">
-      <a class="knopf knopf--haupt" href="#/hof"><span class="mini-scheune">${ICON.scheune}</span>Mein Bauernhof</a>
+      <a class="knopf knopf--haupt" href="#/hof"><span class="mini-scheune">${ICON[thema.haus]}</span>${thema.ort}</a>
       <a class="knopf knopf--rund" href="#/" aria-label="Zum Start">${ICON.heim}</a>
     </div></div>`));
 }

@@ -2,13 +2,14 @@
 // Bei jeder Änderung an Dateien VERSION erhöhen. Ein Unit-Test prüft, dass
 // DATEIEN vollständig ist.
 
-const VERSION = "pb-0.1.19";
+const VERSION = "pb-0.1.20";
 
 const DATEIEN = [
   "./",
   "index.html",
   "manifest.json",
   "beispielpaket.json",
+  "winterpaket.json",
   "css/animation.css",
   "css/basis.css",
   "css/kind.css",
@@ -33,6 +34,7 @@ const DATEIEN = [
   "js/kern/runde.js",
   "js/kern/stellvertreter.js",
   "js/kern/textanalyse.js",
+  "js/kern/themen.js",
   "js/kern/verwaltung.js",
   "js/main.js",
   "js/router.js",

@@ -168,7 +168,7 @@ test("Neues Paket, Aufgabentyp wählen, umbenennen und löschen (mit Bestätigun
   // Aktiv setzen, dann löschen: erst abbrechen, dann wirklich
   await karte(page, "Wiese").locator('[data-aktion="aktiv"]').click();
   await karte(page, "Wiese").locator('[data-aktion="loeschen"]').click();
-  await expect(page.locator(".lk-dialog")).toContainText("Die Kinder sehen danach wieder das Beispielpaket.");
+  await expect(page.locator(".lk-dialog")).toContainText("Die Kinder sehen danach wieder das Paket der Welt „Bauernhof“.");
   await page.getByRole("button", { name: "Abbrechen" }).click();
   await expect(karte(page, "Wiese")).toBeVisible();
   await karte(page, "Wiese").locator('[data-aktion="loeschen"]').click();
@@ -179,7 +179,7 @@ test("Neues Paket, Aufgabentyp wählen, umbenennen und löschen (mit Bestätigun
 
 test("Kaputtes Paket im Speicher: Kinder sehen das Beispielpaket, Lehrkraft kann es löschen", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".paketname")).toBeVisible();
+  await expect(page.locator(".paketname")).toHaveText("Aufgaben: Bauernhof");
   await page.evaluate(() => new Promise((ok, fehler) => {
     const r = indexedDB.open("pronomen-bauernhof");
     r.onerror = () => fehler(r.error);
@@ -209,4 +209,27 @@ test("Kaputtes Paket im Speicher: Kinder sehen das Beispielpaket, Lehrkraft kann
   await karte(page, "Kaputt").locator('[data-aktion="loeschen"]').click();
   await page.locator(".lk-dialog").getByRole("button", { name: "Löschen" }).click();
   await expect(karte(page, "Kaputt")).toHaveCount(0);
+});
+
+test("Welten-Pakete: Winter aktiv setzen schaltet die Welt um; eigenes Paket bleibt beim Weltwechsel", async ({ page }) => {
+  await entsperre(page);
+  await expect(karte(page, "Winter").locator(".lk-marke").first()).toContainText("mitgeliefert");
+  await karte(page, "Winter").locator('[data-aktion="aktiv"]').click();
+  await expect(karte(page, "Winter").locator(".lk-marke--aktiv")).toBeVisible();
+  await page.goto("/");
+  await expect(page.locator("h1")).toHaveText("Pronomen-Winter");
+  await expect(page.locator(".paketname")).toHaveText("Aufgaben: Winter");
+
+  // Eigenes Paket (Kopie von Bauernhof) aktiv → Kind wechselt die Welt, Aufgaben bleiben
+  await entsperre(page);
+  await karte(page, "Bauernhof").locator('[data-aktion="duplizieren"]').click();
+  await karte(page, "Bauernhof (Kopie)").locator('[data-aktion="aktiv"]').click();
+  await expect(karte(page, "Bauernhof (Kopie)").locator(".lk-marke--aktiv")).toBeVisible();
+  await page.goto("/");
+  await expect(page.locator("h1")).toHaveText("Pronomen-Winter");
+  await expect(page.locator(".paketname")).toHaveText("Aufgaben: Bauernhof (Kopie)");
+  await page.locator("[data-themen]").click();
+  await page.locator('.themen-eintrag[data-thema="bauernhof"]').click();
+  await expect(page.locator("h1")).toHaveText("Pronomen-Bauernhof");
+  await expect(page.locator(".paketname")).toHaveText("Aufgaben: Bauernhof (Kopie)");
 });

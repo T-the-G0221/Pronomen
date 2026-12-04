@@ -598,3 +598,169 @@ img.eigen-bild { object-fit: contain; border-radius: 12px; display: block; -webk
 .vorschau-band a { white-space: nowrap; color: var(--tinte); background: var(--sonne); padding: 4px 12px; border-radius: 99px; text-decoration: none; font-weight: 700; }
 .test-ende .maskottchen { width: 140px; height: 180px; margin: 0 auto; }
 .test-ende .knopfreihe { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+/* ==========================================================================
+   Themen (Welten): Auswahl auf dem Startbildschirm + Aussehen „Winter“
+   Thema steht an <html data-thema="…"> (js/einstellungen.js).
+   Farbregel gilt auch hier: Winter ohne Blau – Schnee, Flieder, Grau.
+   ========================================================================== */
+.themen-knopf {
+  display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; min-height: 56px;
+  background: var(--papier); border: 3px solid var(--tinte); border-radius: 999px; box-shadow: var(--schatten-tief);
+  font: inherit; color: var(--tinte); cursor: pointer;
+}
+.themen-knopf:active { transform: translateY(3px); box-shadow: none; }
+.themen-bild { width: 46px; height: 46px; border-radius: 50%; background: var(--stroh); border: 3px solid var(--tinte); overflow: hidden; display: grid; place-items: center; }
+.themen-bild .tier { width: 40px; height: 40px; }
+.themen-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
+.themen-text b { font-size: 20px; }
+.themen-text small { font-size: 14px; color: var(--tinte-weich); }
+.start-fuss { gap: 12px; }
+.start-fuss .paketname { margin-right: auto; align-self: center; }
+
+.themen-karte { max-width: min(640px, 94vw); }
+.themen-liste { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.themen-eintrag {
+  position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 16px 10px 12px; border: var(--kontur) solid var(--tinte); border-radius: var(--radius-l);
+  background: var(--creme); box-shadow: var(--schatten); font: inherit; color: var(--tinte); cursor: pointer;
+}
+.themen-eintrag:active { transform: translateY(4px); box-shadow: var(--schatten-tief); }
+.themen-eintrag.thema-winter { background: linear-gradient(180deg, #ECE8F6 0%, #FFFFFF 70%); }
+.themen-eintrag.aktiv { outline: 6px solid var(--sonne); outline-offset: 3px; }
+.themen-tiere { display: flex; }
+.themen-tiere .tier { width: 70px; height: 70px; margin: 0 -4px; }
+.themen-name { font-size: 30px; font-weight: 700; }
+.themen-haken {
+  position: absolute; top: -14px; right: -10px; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--sonne); border: var(--kontur) solid var(--tinte); display: grid; place-items: center; font-size: 24px; font-weight: 700;
+}
+
+/* ---------- Winter ---------- */
+.schnee { display: none; }
+[data-thema="winter"] .schnee {
+  display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .95;
+  background-image:
+    radial-gradient(circle, #FFFFFF 0 3px, #CFC8E0 3px 4px, transparent 4.5px),
+    radial-gradient(circle, #FFFFFF 0 2px, #D8D2E6 2px 3px, transparent 3.5px),
+    radial-gradient(circle, #FFFFFF 0 4px, #CFC8E0 4px 5px, transparent 5.5px);
+  background-size: 140px 140px, 90px 90px, 230px 230px;
+  background-position: 0 0, 40px 30px, 100px 60px;
+  animation: schneien 16s linear infinite;
+}
+.hof .schnee { position: absolute; z-index: 4; opacity: .8; }
+.ruhig .schnee { animation: none; }
+@keyframes schneien {
+  from { background-position: 0 0, 40px 30px, 100px 60px; }
+  to   { background-position: 30px 140px, 20px 120px, 140px 290px; }
+}
+[data-thema="winter"] body { background: #F6F4FB; }
+[data-thema="winter"] .start { background: linear-gradient(180deg, #E7E2F3 0%, #F8F6FC 60%); }
+[data-thema="winter"] .welt-sonne { background: #FFF6D8; opacity: .9; }
+[data-thema="winter"] .welt-boden { background: #FFFFFF; border-top-color: #D8D3E6; }
+[data-thema="winter"] .start h1 { text-shadow: 0 4px 0 #FFFFFF; }
+[data-thema="winter"] .scheune-knopf .anzahl { background: #FFFFFF; }
+[data-thema="winter"] .themen-bild { background: #ECE8F6; }
+[data-thema="winter"] .kachel .punkte i { background: #ECE8F6; }
+[data-thema="winter"] .kachel .punkte i.voll { background: var(--sonne); }
+
+[data-thema="winter"] .hof, [data-thema="winter"] .szene { background: linear-gradient(180deg, #E1DBEF 0%, #F8F6FC 60%); }
+[data-thema="winter"] .sz-sonne { background: #FFF6D8; }
+[data-thema="winter"] .sz-huegel.h1 { background: #F3F0F9; }
+[data-thema="winter"] .sz-huegel.h2 { background: #E4DFEE; }
+[data-thema="winter"] .sz-boden { background: #FFFFFF; }
+[data-thema="winter"] .platz.leer { background: #F3F0F9; border-color: #C9C2DA; color: #A69EBA; }
+[data-thema="winter"] .regal { background: #8A8496; }
+[data-thema="winter"] .orden.leer { background: #6E6880; }
+.sz-tanne { position: absolute; width: 9%; max-width: 110px; }
+.sz-tanne svg { width: 100%; display: block; }
+.sz-tanne.t1 { left: 60%; bottom: 52%; width: 6%; }
+.sz-tanne.t2 { left: 90%; bottom: 52%; width: 7%; }
+/* Hochformat: dieselbe Anordnung wie beim Bauernhof (siehe oben) */
+@media (orientation: portrait) {
+  .platz[data-tier="pinguin"]    { left: 18% !important; bottom: 25% !important; }
+  .platz[data-tier="schneemann"] { left: 50% !important; bottom: 25% !important; }
+  .platz[data-tier="eisbaer"]    { left: 82% !important; bottom: 25% !important; }
+  .platz[data-tier="muetze"]     { left: 33% !important; bottom: 3% !important; }
+  .platz[data-tier="geschenk"]   { left: 67% !important; bottom: 3% !important; }
+  .sz-tanne.t1 { bottom: 64%; left: 54%; width: 8%; }
+  .sz-tanne.t2 { bottom: 60%; width: 10%; left: 86%; }
+}
+@media (max-width: 600px) {
+  .themen-knopf { min-height: 48px; padding-right: 10px; }
+  .themen-bild { width: 38px; height: 38px; }
+  .themen-bild .tier { width: 32px; height: 32px; }
+  .themen-text b { font-size: 17px; }
+  .themen-text small { font-size: 12px; }
+  .start-fuss .paketname { display: none; }
+  .themen-liste { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .themen-tiere .tier { width: 48px; height: 48px; }
+  .themen-name { font-size: 22px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .themen-knopf { min-height: 40px; padding: 2px 10px 2px 2px; }
+  .themen-bild { width: 32px; height: 32px; border-width: 2px; }
+  .themen-bild .tier { width: 28px; height: 28px; }
+  .themen-text b { font-size: 15px; }
+  .themen-text small { display: none; }
+  .themen-tiere .tier { width: 50px; height: 50px; }
+  .themen-name { font-size: 22px; }
+  .themen-eintrag { padding: 10px 8px 8px; }
+}
+
+/* ---------- Winter: Schnee am Rand, Schneehauben, Lichterkette ----------
+   Alles nur Deko (pointer-events: none) und nur im Winter. Farben: Schnee, Flieder, Gelb/Orange/Violett –
+   kein Blau/Rot/Grün (Farbregel). */
+#app::before, #app::after { display: none; }
+[data-thema="winter"] #app::before, [data-thema="winter"] #app::after {
+  display: block; content: ""; position: fixed; left: 0; right: 0; z-index: 50; pointer-events: none;
+}
+/* oben: Schneekante mit kleinen Wehen */
+[data-thema="winter"] #app::before {
+  top: 0; height: 18px;
+  background:
+    radial-gradient(circle at 50% 0, #FFFFFF 0 10px, #CFC8E0 10px 12px, transparent 12.5px) 0 0 / 38px 18px repeat-x,
+    radial-gradient(circle at 50% 0, #FFFFFF 0 7px, #CFC8E0 7px 9px, transparent 9.5px) 19px 0 / 38px 14px repeat-x,
+    linear-gradient(#FFFFFF, #FFFFFF) 0 0 / 100% 5px no-repeat;
+}
+/* unten: Schneewehen in den Ecken */
+[data-thema="winter"] #app::after {
+  bottom: 0; height: 64px; z-index: 0;     /* hinter den Knöpfen am unteren Rand (Footer hat z-index 1) */
+  background:
+    radial-gradient(ellipse 110px 46px at 0 100%, #FFFFFF 0 96%, transparent 100%),
+    radial-gradient(ellipse 80px 32px at 118px 100%, #FFFFFF 0 96%, transparent 100%),
+    radial-gradient(ellipse 110px 46px at 100% 100%, #FFFFFF 0 96%, transparent 100%),
+    radial-gradient(ellipse 80px 32px at calc(100% - 118px) 100%, #FFFFFF 0 96%, transparent 100%);
+  filter: drop-shadow(0 -2px 0 #CFC8E0);
+}
+/* Schneehaube auf den Kacheln */
+[data-thema="winter"] .kachel::before {
+  content: ""; position: absolute; left: 7%; right: 27%; top: -15px; height: 22px; z-index: 1; pointer-events: none;
+  background: #FFFFFF; border: var(--kontur) solid var(--tinte); border-bottom: 0;
+  border-radius: 60% 55% 0 0 / 100% 100% 0 0;
+}
+[data-thema="winter"] .kachel--bald::before { opacity: .6; }
+/* Lichterkette (der kleine Weihnachts-Touch): nur auf dem Startbildschirm, mittig zwischen den Knöpfen */
+.lichter { display: none; }
+[data-thema="winter"] .lichter {
+  display: block; position: absolute; top: 6px; left: 0; right: 0; height: 34px; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 12px 24px, #FFC23D 0 6px, #3E2A1C 6px 7.5px, transparent 8px) 0 0 / 96px 34px repeat-x,
+    radial-gradient(circle at 36px 27px, #F28A2E 0 6px, #3E2A1C 6px 7.5px, transparent 8px) 0 0 / 96px 34px repeat-x,
+    radial-gradient(circle at 60px 24px, #B09BDC 0 6px, #3E2A1C 6px 7.5px, transparent 8px) 0 0 / 96px 34px repeat-x,
+    radial-gradient(circle at 84px 27px, #F7BAC4 0 6px, #3E2A1C 6px 7.5px, transparent 8px) 0 0 / 96px 34px repeat-x,
+    linear-gradient(#3E2A1C, #3E2A1C) 0 15px / 100% 2px no-repeat;
+  animation: glimmen 2.6s ease-in-out infinite alternate;
+}
+@keyframes glimmen { from { opacity: .72; } to { opacity: 1; } }
+.ruhig .lichter { animation: none; }
+@media (max-width: 600px) {
+  [data-thema="winter"] #app::after { height: 44px; background-size: 70% 100%, 50% 100%, 70% 100%, 50% 100%; }
+  [data-thema="winter"] .kachel::before { height: 16px; top: -11px; }
+  [data-thema="winter"] .lichter { display: none; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  [data-thema="winter"] #app::before { height: 10px; background-size: 24px 10px, 24px 8px, 100% 3px; background-position: 0 0, 12px 0, 0 0; }
+  [data-thema="winter"] #app::after { height: 30px; }
+  [data-thema="winter"] .kachel::before { height: 10px; top: -8px; border-width: 3px; }
+  [data-thema="winter"] .lichter { display: none; }
+}

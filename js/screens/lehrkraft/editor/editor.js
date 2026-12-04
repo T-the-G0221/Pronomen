@@ -5,7 +5,8 @@ import { el, esc, toast } from "../../../ui/dom.js";
 import { rahmen } from "../rahmen.js";
 import { testLink } from "../testen.js";
 import { dialog } from "../dialog.js";
-import { BEISPIEL_ID, holePaket, speicherePaket } from "../../../speicher/daten.js";
+import { holePaket, speicherePaket } from "../../../speicher/daten.js";
+import { istThemenPaket } from "../../../kern/themen.js";
 import { ladeBilderFuer } from "../../../speicher/bilder.js";
 import { STUFEN, pruefeAufgabe } from "../../../kern/paket.js";
 import { TYP_INFO, FESTE_KACHEL, lesePaket, istBekannterTyp } from "../../../kern/verwaltung.js";
@@ -28,7 +29,7 @@ export const aufgabeLink = (paketId, aufgabeId) => `${paketLink(paketId)}/aufgab
 const frisch = new Set();
 
 async function ladeEigenesPaket(id) {
-  if (id === BEISPIEL_ID) return null;
+  if (istThemenPaket(id)) return null;
   const l = lesePaket(await holePaket(id));
   return l.kaputt ? null : l.paket;
 }
@@ -42,7 +43,7 @@ function fehlerScreen(app, paketId, text) {
 export async function legeAufgabeAn(app, paketId, typ, signal) {
   const paket = await ladeEigenesPaket(paketId);
   if (signal.aborted) return;
-  if (!paket) return fehlerScreen(app, null, "In diesem Paket können keine Aufgaben angelegt werden. Beispielpaket? Dann zuerst duplizieren.");
+  if (!paket) return fehlerScreen(app, null, "In diesem Paket können keine Aufgaben angelegt werden. Mitgeliefertes Paket? Dann zuerst duplizieren.");
   if (!istBekannterTyp(typ)) return fehlerScreen(app, paketId, "Diese Aufgabenart gibt es nicht.");
   const a = neueAufgabe(typ);
   await speicherePaket({ ...paket, aufgaben: [...paket.aufgaben, a] });

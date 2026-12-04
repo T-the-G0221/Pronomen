@@ -6,7 +6,8 @@ import { el, esc } from "../../ui/dom.js";
 import { maskottchen } from "../../ui/svg/figuren.js";
 import { rahmen } from "./rahmen.js";
 import { spieleAufgaben, MODULE } from "../kind/runde.js";
-import { BEISPIEL_ID, ladeBeispielpaket, holePaket } from "../../speicher/daten.js";
+import { ladeBeispielpaket, holePaket } from "../../speicher/daten.js";
+import { istThemenPaket } from "../../kern/themen.js";
 import { ladeBilderFuer } from "../../speicher/bilder.js";
 import { lesePaket } from "../../kern/verwaltung.js";
 import { pruefeAufgabe } from "../../kern/paket.js";
@@ -16,7 +17,7 @@ export const testLink = (paketId, aufgabeId, ausEditor = false) =>
   `#/lehrkraft/test/${encodeURIComponent(paketId)}/${encodeURIComponent(aufgabeId)}${ausEditor ? "/editor" : ""}`;
 
 async function ladeAufgabe(paketId, aufgabeId) {
-  const paket = paketId === BEISPIEL_ID ? await ladeBeispielpaket() : lesePaket(await holePaket(paketId)).paket;
+  const paket = istThemenPaket(paketId) ? await ladeBeispielpaket(paketId) : lesePaket(await holePaket(paketId)).paket;
   return paket?.aufgaben.find((a) => a.id === aufgabeId) ?? null;
 }
 

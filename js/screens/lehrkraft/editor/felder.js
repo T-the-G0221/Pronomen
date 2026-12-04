@@ -16,7 +16,7 @@ export const pronomenMarke = (p) => (p ? `<span class="lk-pron ${farbklasse(p)} 
 /** @returns {Promise<{quelle,wert}|null>} */
 export function waehleBild(signal) {
   const inhalt = el(`<div class="lk-bildwahl">
-    <h3>Tiere</h3>
+    <h3>Bilder aus den Welten</h3>
     <div class="lk-bildraster">${TIERE.map((t) => `<button type="button" data-tier="${t}" aria-label="${t}">${tierKopf(t)}</button>`).join("")}</div>
     <h3>Weitere Bilder</h3>
     <div class="lk-bildraster lk-bildraster--emoji">${EMOJIS.map((e) => `<button type="button" data-emoji="${e.zeichen}" aria-label="${esc(e.artikel + " " + e.wort)}" title="${esc(e.artikel + " " + e.wort)}">${e.zeichen}</button>`).join("")}</div>

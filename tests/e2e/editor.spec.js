@@ -168,12 +168,12 @@ test("Bildkarten mit Emoji und eigenem Foto – das Foto erscheint bei den Kinde
   await neueAufgabe(page, "sortieren");
 
   const karten = page.locator(".lk-nomen");
-  for (const wort of ["die Maus", "der Hund", "das Foto"]) {
+  for (const wort of ["die Biene", "der Hund", "das Foto"]) {
     await page.getByRole("button", { name: "+ Bildkarte" }).click();
     await karten.last().locator("input").fill(wort);
   }
-  // Bild-Vorschläge: Maus → Emoji, Hund → eingebautes Tier, Foto → keins
-  await expect(karten.nth(0).locator(".lk-nomen-bild")).toContainText("🐭");
+  // Bild-Vorschläge: Biene → Emoji, Hund → eingebautes Tier, Foto → keins
+  await expect(karten.nth(0).locator(".lk-nomen-bild")).toContainText("🐝");
   await expect(karten.nth(1).locator(".lk-nomen-bild .tier")).toBeVisible();
   await expect(page.locator(".lk-hinweise")).toContainText("„Foto“ hat noch kein Bild");
 

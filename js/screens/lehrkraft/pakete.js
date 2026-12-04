@@ -4,23 +4,37 @@ import { esc, toast } from "../../ui/dom.js";
 import { rahmen } from "./rahmen.js";
 import { dialog } from "./dialog.js";
 import { einstellungen, setze } from "../../einstellungen.js";
-import { BEISPIEL_ID, ladeBeispielpaket, gespeichertePakete, speicherePaket, loeschePaket } from "../../speicher/daten.js";
+import { ladeBeispielpaket, gespeichertePakete, speicherePaket, loeschePaket } from "../../speicher/daten.js";
+import { THEMEN, istThemenPaket } from "../../kern/themen.js";
 import { lesePaket, neuesPaket, dupliziere, eindeutigerTitel } from "../../kern/verwaltung.js";
 
 export const paketLink = (id) => `#/lehrkraft/paket/${encodeURIComponent(id)}`;
 
-/** Beispielpaket + alle gespeicherten, aufbereitet für die Liste */
+/** Mitgelieferte Pakete der Welten (Bauernhof, Winter …) + alle gespeicherten, aufbereitet für die Liste */
 export async function paketListe() {
-  const beispiel = await ladeBeispielpaket();
-  const eigene = (await gespeichertePakete()).map(lesePaket).filter((p) => p.id && p.id !== BEISPIEL_ID);
+  const mitgeliefert = [];
+  for (const t of THEMEN) {
+    try {
+      const p = await ladeBeispielpaket(t.id);
+      mitgeliefert.push({ id: t.id, titel: p.titel, anzahl: p.aufgaben.length, kaputt: false, paket: p, beispiel: true, welt: t.name });
+    } catch { /* offline und nie geladen → weglassen */ }
+  }
+  const eigene = (await gespeichertePakete()).map(lesePaket).filter((p) => p.id && !istThemenPaket(p.id));
   eigene.sort((a, b) => a.titel.localeCompare(b.titel, "de"));
-  return [{ id: beispiel.id, titel: beispiel.titel, anzahl: beispiel.aufgaben.length, kaputt: false, paket: beispiel, beispiel: true }, ...eigene];
+  return [...mitgeliefert, ...eigene];
 }
 
-/** Welches Paket sehen die Kinder wirklich? (fehlt/kaputt → Beispielpaket) */
+/** Welches Paket sehen die Kinder wirklich? (fehlt/kaputt → Paket der gespielten Welt) */
 export function effektivAktiv(liste) {
-  const id = einstellungen().aktivesPaket;
-  return liste.some((p) => p.id === id && !p.kaputt) ? id : BEISPIEL_ID;
+  const { aktivesPaket: id, thema } = einstellungen();
+  return liste.some((p) => p.id === id && !p.kaputt) ? id : thema;
+}
+
+/** Für Kinder aktiv setzen. Ein Welt-Paket schaltet auch die Welt um (und gibt sie frei). */
+export function setzeAktiv(id) {
+  if (!istThemenPaket(id)) return setze({ aktivesPaket: id });
+  const frei = einstellungen().themenFrei.includes(id) ? einstellungen().themenFrei : [...einstellungen().themenFrei, id];
+  return setze({ themenFrei: frei, thema: id, aktivesPaket: id });
 }
 
 /** Kopie anlegen und speichern; gibt die Kopie zurück */
@@ -52,7 +66,7 @@ export async function zeigePakete(app, signal) {
       const p = liste.find((x) => x.id === k.closest("[data-id]").dataset.id);
       const aktion = k.dataset.aktion;
       if (aktion === "aktiv") {
-        await setze({ aktivesPaket: p.id });
+        await setzeAktiv(p.id);
         toast(`Die Kinder sehen jetzt „${p.titel}“.`);
       } else if (aktion === "duplizieren") {
         const kopie = await dupliziereUndSpeichere(p.paket, liste);
@@ -65,12 +79,12 @@ export async function zeigePakete(app, signal) {
         const warAktiv = p.id === einstellungen().aktivesPaket;
         const ja = await dialog({
           titel: `„${p.titel}“ löschen?`,
-          text: `Das Paket und alle seine Aufgaben sind danach weg. Das lässt sich nicht rückgängig machen.${warAktiv ? " Die Kinder sehen danach wieder das Beispielpaket." : ""}`,
+          text: `Das Paket und alle seine Aufgaben sind danach weg. Das lässt sich nicht rückgängig machen.${warAktiv ? ` Die Kinder sehen danach wieder das Paket der Welt „${THEMEN.find((t) => t.id === einstellungen().thema)?.name ?? "Bauernhof"}“.` : ""}`,
           ok: "Löschen", gefahr: true, signal,
         });
         if (!ja) return;
         await loeschePaket(p.id);
-        if (warAktiv) await setze({ aktivesPaket: BEISPIEL_ID });
+        if (warAktiv) await setze({ aktivesPaket: einstellungen().thema });
       }
       if (!signal.aborted) await zeichne();
     }, { signal }));
@@ -82,7 +96,7 @@ function karte(p, aktiv) {
   const anzahl = `${p.anzahl} ${p.anzahl === 1 ? "Aufgabe" : "Aufgaben"}`;
   const marken = [
     aktiv ? `<span class="lk-marke lk-marke--aktiv">✓ Für Kinder aktiv</span>` : "",
-    p.beispiel ? `<span class="lk-marke">Beispiel · nicht änderbar</span>` : "",
+    p.beispiel ? `<span class="lk-marke">Welt ${esc(p.welt)} · mitgeliefert, nicht änderbar</span>` : "",
     p.kaputt ? `<span class="lk-marke lk-marke--warnung">⚠ beschädigt</span>` : "",
   ].join("");
   const k = (aktion, text, extra = "") => `<button type="button" class="lk-knopf lk-knopf--klein ${extra}" data-aktion="${aktion}">${text}</button>`;
@@ -96,7 +110,7 @@ function karte(p, aktiv) {
         p.beispiel ? "" : k("loeschen", "Löschen", "lk-knopf--gefahr-leise"),
       ].join("");
   const info = p.kaputt
-    ? `${esc(p.meldung ?? "Das Paket ist beschädigt.")} Die Kinder sehen stattdessen das Beispielpaket.`
+    ? `${esc(p.meldung ?? "Das Paket ist beschädigt.")} Die Kinder sehen stattdessen ein mitgeliefertes Paket.`
     : p.anzahl === 0 ? "Noch keine Aufgaben" : anzahl;
   return `<li class="lk-karte ${aktiv ? "lk-karte--aktiv" : ""}" data-id="${esc(p.id)}">
     <div class="lk-karte-kopf"><b class="lk-karte-titel">${esc(p.titel)}</b>${marken}</div>

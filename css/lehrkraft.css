@@ -232,3 +232,4 @@
   .lk-entfernen { width: 36px; height: 44px; }
   .lk-eingabe { padding: 0 10px; }
 }
+.lk-inhalt > h2 { font-size: 22px; margin: 8px 0 0; }
