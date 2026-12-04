@@ -46,8 +46,10 @@ async function sortierenSpielen(page, art) {
     // nächste Karte oder schon die Belohnung (Meso)?
     await page.locator(".meso, .karte:not(.weg)").first().waitFor();
     if (await page.locator(".meso").isVisible()) return;
-    const karte = page.locator(".karte:not(.weg)").first();
-    const eid = await karte.getAttribute("data-eid");
+    // Karte über ihre eid festhalten: „erste Karte“ kann wechseln, sobald die vorige
+    // Karte im Haus gelandet ist und eine neue in den Slot nachrückt.
+    const eid = await page.locator(".karte:not(.weg)").first().getAttribute("data-eid");
+    const karte = page.locator(`.karte[data-eid="${eid}"]`);
     const artikel = (await karte.locator(".nomen b").textContent()).trim();
     const haus = page.locator(`.haus[data-p="${PRONOMEN[artikel]}"] .haus-bild`);
     if (art === "tippen") {

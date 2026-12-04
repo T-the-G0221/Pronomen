@@ -72,4 +72,11 @@ prüft die Blase nun an **jedem** Wort auch vertikal; mit altem Code schlug er a
 **Nachher:**
 - Lokal (wie oben, 2 Worker): **35 s**; mit CI-Einstellungen (4 Worker, `--retries 0`) 3× hintereinander
   stabil: **24,1 s / 23,8 s / 23,2 s**, 20/20 grün; nach dem Blasen-Fix erneut 3×: 24,1 / 23,4 / 23,8 s.
-- CI: siehe PR-Lauf (wird nachgetragen, sobald der PR-Lauf durch ist).
+- CI, PR #2 (Run 47288271943, Browser-Cache noch leer): **Job 1:56 min** (Install 34 s, Testschritt 1:12 min),
+  grün, aber 1 flaky (iPad quer, „Stufe 1 per Ziehen“, erst in der Wiederholung grün) → siehe unten.
+
+**Flake behoben (Test-Wettlauf):** `sortierenSpielen` las die eid über den dynamischen Locator
+`.karte:not(.weg)`.first() und maß danach die Position über denselben Locator. Landete dazwischen die vorige
+Karte im Haus, rückte eine neue Karte in Slot 1 nach → gezogen wurde eine *andere* Karte als die geprüfte.
+Der alte Test hat das durch Weiterspielen verdeckt. Jetzt wird die Karte über `data-eid` festgehalten.
+Lokal vorher 4 von 60 Wiederholungen rot (`--repeat-each 15`), nachher 120/120 grün; Gesamtlauf 3×: 24,6 / 24,3 / 26,3 s.
