@@ -1,6 +1,6 @@
 # Bessere Sprachausgabe (Vorlesen)
 
-Status: needs-info (A umgesetzt, B wartet auf Entscheidung)
+Status: ready-for-human (A umgesetzt, B gebaut: Aufnahmen erzeugen braucht den OpenAI-Schlüssel)
 
 Die Vorlese-Stimme klingt heute schlecht (Rückmeldung 2026-12-04). Heute nutzt die App die
 Stimmen des Geräts über die Web Speech API (`js/ui/vorlesen.js`, de-DE, Tempo 0.85,
@@ -46,3 +46,31 @@ und als MP3 mitgeliefert werden (offline, keine Kinderdaten verlassen das iPad):
 - Dafür wird ein API-Schlüssel gebraucht (nur beim Erzeugen, nie in der App).
 - Umfang: alle festen Texte (Anweisungen, Lob, Demos, Beispielpaket-Sätze, Tierlaute). Frei
   geschriebene Kindertexte und eigene Pakete der Lehrerin bleiben bei der Gerätestimme (A).
+
+**2026-12-04 – Entscheidung B: OpenAI (gpt-4o-mini-tts), Technik umgesetzt**
+- Dienst: OpenAI `gpt-4o-mini-tts`, Stimme `coral`, mit Ton-Anweisung (warm, ruhig, deutlich,
+  für Zweitklässler). Stimme und Anweisung lassen sich per `STIMME=…`/`ANWEISUNG=…` ändern.
+- Aufnahmen gibt es **pro Satz**: `js/kern/aufnahmen.js` zerlegt jeden Vorlese-Text in Sätze; der
+  Dateiname ist ein Hash des Satzes (`audio/<hash>.mp3`). So passen auch zusammengesetzte
+  Ansagen („Super!“ + „der Hund – er!“) und Demos („Ich lese dir einen Satz vor.“ + Paket-Satz).
+- `js/ui/vorlesen.js`: eigene Aufnahme > fertige Aufnahmen > Gerätestimme. Fertige Aufnahmen nur,
+  wenn **jeder** Satz eine hat (kein Stimmen-Mix). Fehlt eine Datei oder schlägt sie fehl, liest die
+  Gerätestimme ab dort weiter. Ein einziges Audio-Element, im ersten Tipp mit Stille freigeschaltet
+  (iOS spielt danach auch Ansagen ohne direkten Tipp, z. B. das Tier, das einzieht).
+- `tools/vorlesetexte.mjs` (`npm run vorlesetexte`) sammelt alle vorher bekannten Sätze: feste Texte
+  aus dem Code (auch feste Teile von `${…}`-Vorlagen), für jedes Nomen gebaute Ansagen und alle
+  Texte des Beispielpakets (Lücken-Sätze, Geschichte vorher/nachher, Fehlerdetektiv falsch/richtig).
+  Heute 261 Sätze, rund 5.000 Zeichen, also wenige Cent pro Durchlauf. Geprüft: alle 74 Texte, die
+  beim E2E-Durchspielen mit `?sprechen=1` gesprochen werden, sind abgedeckt.
+- `tools/erzeuge-audio.mjs` (`npm run audio`) erzeugt nur fehlende Sätze, löscht unbenutzte, schreibt
+  `audio/index.json` und trägt die Dateien in `sw.js` ein (VERSION +1). Optionen: `--trocken`,
+  `--probe 5`, `--neu`.
+- E2E-Tests schalten die Aufnahmen mit `window.__pbOhneAufnahmen` ab (sie schreiben Gesprochenes
+  über `speechSynthesis` mit). Deploy kopiert jetzt auch `audio/`.
+- Weiter mit der Gerätestimme: Rätsel-Werkstatt, Freitext und eigene Pakete der Lehrerin (C).
+
+## Nächster Schritt (Mensch)
+Aufnahmen einmal erzeugen und committen. Entweder lokal:
+`OPENAI_API_KEY=sk-… npm run audio -- --probe 5` (Hörprobe), dann `npm run audio`, `npm test`, committen.
+Oder den Schlüssel in der Cloud-Umgebung „Pronomen“ als Netzwerk-Secret für `api.openai.com`
+hinterlegen; dann kann der Agent `npm run audio` ausführen.

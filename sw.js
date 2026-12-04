@@ -2,7 +2,7 @@
 // Bei jeder Änderung an Dateien VERSION erhöhen. Ein Unit-Test prüft, dass
 // DATEIEN vollständig ist.
 
-const VERSION = "pb-0.1.11";
+const VERSION = "pb-0.1.12";
 
 const DATEIEN = [
   "./",
@@ -20,6 +20,7 @@ const DATEIEN = [
   "img/icon-192.png",
   "img/icon-512.png",
   "js/einstellungen.js",
+  "js/kern/aufnahmen.js",
   "js/kern/belohnung.js",
   "js/kern/fehlerdetektiv.js",
   "js/kern/grammatik.js",
@@ -55,6 +56,9 @@ const DATEIEN = [
   "js/ui/ton.js",
   "js/ui/vorlesen.js",
   "js/ui/ziehen.js",
+  // AUDIO-ANFANG (schreibt tools/erzeuge-audio.mjs)
+  "audio/index.json",
+  // AUDIO-ENDE
 ];
 
 self.addEventListener("install", (e) => {
