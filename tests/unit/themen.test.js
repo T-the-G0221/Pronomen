@@ -96,3 +96,20 @@ test("Winter ist eine ganze Welt: Tiere UND Gegenstände, in Belohnungen und Auf
   }
   assert.equal(texte(themaVon("bauernhof")).frageBild, "Welches Tier ist gemeint?");
 });
+
+test("Maskottchen: Vogelscheuche im Bauernhof, Schneemann im Winter – gleiche Zustände und Bauteile", async () => {
+  const { maskottchen, ZUSTAENDE } = await import("../../js/ui/svg/figuren.js");
+  const alt = globalThis.document;
+  try {
+    globalThis.document = { documentElement: { dataset: { thema: "winter" } } };
+    const schnee = maskottchen("neutral");
+    globalThis.document = { documentElement: { dataset: { thema: "bauernhof" } } };
+    const hof = maskottchen("neutral");
+    assert.ok(schnee.includes("schneemann") && !hof.includes("schneemann"));
+    // die Animationen (css/animation.css) brauchen in beiden dieselben Bauteile
+    for (const teil of ["class=\"figur\"", "class=\"hut\"", "zeigearm", "denkblase", "augen-blinzeln", ...ZUSTAENDE.map((z) => `z-${z}`)]) {
+      assert.ok(schnee.includes(teil), `Schneemann: ${teil}`);
+      assert.ok(hof.includes(teil), `Vogelscheuche: ${teil}`);
+    }
+  } finally { globalThis.document = alt; }
+});

@@ -250,6 +250,7 @@ test("Welt wählen: Winter hat eigene Aufgaben, eigene Tiere und eigenen Ort", a
   await page.locator('.themen-eintrag[data-thema="winter"]').click();
   await expect(page.locator("h1")).toHaveText("Pronomen-Winter");
   await expect(page.locator("html")).toHaveAttribute("data-thema", "winter");
+  await expect(page.locator(".held-figur .maskottchen.schneemann")).toHaveCount(1);   // Maskottchen = Schneemann
   await expect(page.locator(".paketname")).toHaveText("Aufgaben: Winter");
 
   await page.locator('.kachel[data-ziel="#/stufe/1"]').click();
@@ -268,6 +269,8 @@ test("Welt wählen: Winter hat eigene Aufgaben, eigene Tiere und eigenen Ort", a
   await page.locator("[data-themen]").click();
   await page.locator('.themen-eintrag[data-thema="bauernhof"]').click();
   await expect(page.locator("h1")).toHaveText("Pronomen-Bauernhof");
+  await expect(page.locator(".held-figur .maskottchen")).toHaveCount(1);
+  await expect(page.locator(".maskottchen.schneemann")).toHaveCount(0);              // Bauernhof: Vogelscheuche
   await page.goto("/#/hof");
   await expect(page.locator(".hof-leiste h1")).toHaveText("Mein Bauernhof");
   await expect(page.locator(".platz:not(.leer)")).toHaveCount(0);
