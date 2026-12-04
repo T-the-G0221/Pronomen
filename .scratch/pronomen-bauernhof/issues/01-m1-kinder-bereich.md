@@ -42,3 +42,9 @@ Vorführung: Kind spielt alle Stufen + Rätsel, auch offline.
 - Plopp-Animation ließ die Seite seitlich wackeln (Rätsel-Karte kurz 115 % breit) → `overflow-x: clip`.
 - CI testet jetzt zusätzlich auf iPhone 13 und iPhone SE (WebKit). Neuer e2e-Test: kein Bildschirm breiter
   als das Display, Auswahl-Blase bleibt im Bild.
+
+**2026-12-04 – iPhone-Feinschliff nach Screenshot**
+- Sprechblase: Pfeil ragte in den ersten Buchstaben („Welches“) → kleinerer Pfeil, mehr Innenabstand.
+- Große Lücke zwischen Begleiter und Aufgabe (Raster verteilte freien Platz auf alle Zeilen) → `align-content: start`.
+- Fortschritt: gestrichelte Mini-Felder wirkten kaputt → auf dem Handy durchgezogen.
+- Sortieren auf dem Handy: Karten und Häuser rücken zusammen statt Loch in der Mitte.
