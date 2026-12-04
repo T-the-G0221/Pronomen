@@ -304,7 +304,9 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   border: 4px dashed var(--stroh-dunkel); border-radius: 50%; background: var(--creme);
   display: grid; place-items: center; font-size: 54px; color: var(--stroh-dunkel); font-weight: 700; cursor: default;
 }
-.platz.ehrenplatz { border-color: var(--sonne); color: var(--sonne); background: var(--sonne-hell); }
+.platz.ehrenplatz.leer { border-color: var(--sonne); color: var(--sonne); background: var(--sonne-hell); }
+/* Ehrenplatz mit Goldhuhn: runder Sonnenschein statt eckigem Kasten */
+.platz.ehrenplatz:not(.leer) { border-radius: 50%; background: radial-gradient(circle, var(--sonne-hell) 0 60%, transparent 62%); }
 .platz .sprech { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); white-space: nowrap; font-size: 24px; pointer-events: none; z-index: 10; }
 .hof-leer { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); max-width: 80%; text-align: center; }
 
@@ -330,6 +332,32 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .haus { width: clamp(170px, 28vw, 260px); }
   .bilder { grid-template-columns: repeat(2, minmax(130px, 200px)); }
   .vorher-nachher { grid-template-columns: 1fr; }
+  /* Sortieren füllt genau die Höhe unter dem Begleiter (statt fester Mindesthöhe, die auf dem iPad hochkant scrollte) */
+  .runde-mitte:has(.typ-sortieren) { grid-template-rows: auto 1fr; }
+  .aufgabe-bereich.typ-sortieren { align-self: stretch; display: flex; flex-direction: column; }
+  .typ-sortieren > .sortieren { flex: 1; min-height: 0; }
+}
+/* ---------- Bauernhof im Hochformat ----------
+   Die Szene ist fürs Querformat gebaut; hochkant wäre die obere Hälfte leerer Himmel und die Tiere winzig.
+   Hier: Horizont tiefer, vordere Reihe auf zwei größere Reihen verteilt, Goldhuhn auf dem Hügel.
+   (Positionen kommen sonst inline aus PLAETZE, daher !important.) */
+@media (orientation: portrait) {
+  .sz-sonne { width: clamp(64px, 16vw, 110px); height: clamp(64px, 16vw, 110px); top: 3%; }
+  .sz-huegel.h1 { bottom: 47%; height: 30%; }
+  .sz-huegel.h2 { bottom: 45%; height: 26%; }
+  .sz-boden { height: 50%; }
+  .sz-zaun { bottom: 47%; }
+  .sz-scheune { bottom: 43%; width: 27%; }
+  .platz { width: clamp(84px, 25vw, 200px); }
+  .platz.hinten { width: clamp(58px, 15vw, 130px); }
+  .platz.hinten:not(.ehrenplatz) { bottom: 46% !important; }
+  .platz[data-tier="ente"]    { left: 18% !important; bottom: 25% !important; }
+  .platz[data-tier="hund"]    { left: 50% !important; bottom: 25% !important; }
+  .platz[data-tier="pferd"]   { left: 82% !important; bottom: 25% !important; }
+  .platz[data-tier="esel"]    { left: 33% !important; bottom: 3% !important; }
+  .platz[data-tier="schwein"] { left: 67% !important; bottom: 3% !important; }
+  .platz.ehrenplatz { left: 22% !important; bottom: 59% !important; width: clamp(64px, 18vw, 140px); }
+  .hof-leer { top: 3%; left: 46%; max-width: 70%; }
 }
 /* ---------- Handy (iPhone) hochkant ---------- */
 @media (max-width: 600px) {
@@ -383,9 +411,9 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   /* Sortieren: 3 Karten und 3 Häuser nebeneinander */
   .sortieren { gap: 32px; min-height: 0; justify-content: flex-start; }
   .ablage { gap: 8px; min-height: 160px; flex-wrap: nowrap; }
-  .slot { width: calc((100vw - 48px) / 3); max-width: 120px; height: 158px; border-width: 3px; }
-  .karte { width: calc((100vw - 56px) / 3); max-width: 116px; height: 152px; padding-top: 8px; }
-  .karte-bild, .karte .emoji-bild { width: 72px; height: 72px; }
+  .slot { width: calc((100vw - 48px) / 3); max-width: 120px; height: clamp(158px, 30dvh, 212px); border-width: 3px; }
+  .karte { width: calc((100vw - 56px) / 3); max-width: 116px; height: clamp(152px, calc(30dvh - 6px), 206px); padding-top: 8px; justify-content: center; }
+  .karte-bild, .karte .emoji-bild { width: clamp(72px, 14dvh, 96px); height: clamp(72px, 14dvh, 96px); }
   .emoji-bild { font-size: 52px; }
   .karte .nomen { font-size: 18px; }
   .karte .vorlesen { width: 40px; height: 40px; min-width: 40px; min-height: 40px; right: -8px; top: -10px; }
@@ -403,9 +431,9 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .gesammelt { font-size: 19px; }
 
   /* Texte */
-  .satz { padding: 6px 10px; gap: 8px; }
+  .satz { padding: 8px 10px; gap: 10px; align-items: center; }
   .satz .vorlesen { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
-  .satz-text { font-size: 21px; line-height: 2; }
+  .satz-text { font-size: 21px; line-height: 1.45; }
   .kl { margin: 0 2px; padding: 2px 4px; border-width: 3px; gap: 4px; }
   .kl-feld { min-width: 64px; min-height: 40px; }
   .sv-kopf { font-size: 20px; gap: 8px; }
@@ -430,6 +458,8 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .aufgabe-bereich.typ-raetsel { align-self: stretch; display: flex; flex-direction: column; }
   .typ-raetsel > .raetsel { flex: 1; align-items: stretch; }
   .typ-raetsel .bilder:not(.bilder--viele) { flex: 1; grid-auto-rows: minmax(0, 1fr); max-height: 560px; }
+  /* Sortieren: freier Platz gleichmäßig verteilt statt Karten oben / Häuser ganz unten */
+  .typ-sortieren > .sortieren { justify-content: space-evenly; gap: 16px; }
   .werk-titel { font-size: 24px; }
   .geheim-karte { position: static; align-self: flex-end; font-size: 16px; }
   .bau-zeile { padding: 10px; gap: 8px; }
@@ -446,15 +476,13 @@ a.knopf { text-decoration: none; color: var(--tinte); }
 
   /* Mein Bauernhof */
   .hof-leiste { gap: 8px; padding: calc(10px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 10px max(10px, env(safe-area-inset-left)); }
-  .hof-leiste h1 { font-size: 22px; line-height: 1.1; }
+  .hof-leiste h1 { font-size: clamp(18px, 5.6vw, 22px); line-height: 1.1; min-width: 0; }
   .regal { gap: 4px; padding: 4px 6px; }
-  .orden { width: 40px; height: 40px; box-shadow: inset 0 0 0 4px var(--sonne); }
+  .orden { width: clamp(32px, 10vw, 40px); height: clamp(32px, 10vw, 40px); box-shadow: inset 0 0 0 4px var(--sonne); }
   .orden .stern { width: 12px; height: 12px; }
-  .platz { width: clamp(58px, 17vw, 110px); }
-  .platz.hinten { width: clamp(50px, 14vw, 96px); }
   .platz.leer { font-size: 30px; border-width: 3px; }
   .platz .sprech { white-space: normal; width: max-content; max-width: 62vw; font-size: 17px; }
-  .hof-leer { font-size: 19px; }
+  .hof-leer { font-size: 16px; padding: .4em .7em; }
 }
 
 /* Kleine iPhones (SE): weniger Höhe → Rätsel etwas kompakter, damit beide Bildreihen aufs Display passen */

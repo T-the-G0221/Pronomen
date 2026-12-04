@@ -35,7 +35,7 @@ export async function zeigeBauernhof(app, signal) {
 
   for (const [name, x, y, hinten] of PLAETZE) {
     const hat = name === "goldhuhn" ? hof.goldhuehner > 0 : hof.tiere.includes(name);
-    const p = el(`<button class="platz ${hinten ? "hinten" : ""} ${hat ? "" : "leer"} ${name === "goldhuhn" ? "ehrenplatz" : ""}"
+    const p = el(`<button data-tier="${name}" class="platz ${hinten ? "hinten" : ""} ${hat ? "" : "leer"} ${name === "goldhuhn" ? "ehrenplatz" : ""}"
       style="left:${x}%;bottom:${y}%" aria-label="${hat ? TIER_INFO[name].wort : "freier Platz"}">${hat ? tierGanz(name) : name === "goldhuhn" ? "★" : "?"}</button>`);
     szene.appendChild(p);
     if (!hat) { p.disabled = true; continue; }
