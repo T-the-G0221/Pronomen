@@ -8,13 +8,36 @@ let aktuellesAudio = null;
 
 const hatSprache = () => typeof window !== "undefined" && "speechSynthesis" in window;
 
+// Spaß- und Uralt-Stimmen von Apple (Eloquence-Engine bzw. Effektstimmen). Sie klingen wie
+// Sprachausgabe von vor 20 Jahren und werden nie gewählt.
+const ALTE_STIMMEN = /\b(eddy|flo|grandma|grandpa|oma|opa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox)\b/i;
+const BEVORZUGT = /anna|petra|helena|katja|marlene|vicki/i;
+
+/**
+ * Wählt die beste deutsche Stimme: Premium vor „verbessert“ vor Standard,
+ * bekannte gute Namen bevorzugt, Uralt-Stimmen nie. Rein, damit testbar.
+ * @param {{name:string, lang:string, voiceURI?:string, localService?:boolean}[]} stimmen
+ */
+export function besteStimme(stimmen) {
+  const kennung = (v) => `${v.name} ${v.voiceURI ?? ""}`.toLowerCase();
+  const deutsch = stimmen.filter((v) => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith("de")
+    && !ALTE_STIMMEN.test(v.name) && !/eloquence|speech\.synthesis\.voice\./.test(kennung(v)));
+  const punkte = (v) => {
+    const k = kennung(v);
+    let p = 0;
+    if (/premium/.test(k)) p += 100;
+    else if (/enhanced|verbessert|neural|natural/.test(k)) p += 50;
+    if (BEVORZUGT.test(v.name)) p += 20;
+    if (v.lang.toLowerCase().replace("_", "-") === "de-de") p += 5;
+    if (v.localService) p += 1;
+    return p;
+  };
+  return deutsch.reduce((beste, v) => (!beste || punkte(v) > punkte(beste) ? v : beste), null);
+}
+
 function waehleStimme() {
   if (!hatSprache()) return;
-  const deutsch = speechSynthesis.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith("de"));
-  stimme =
-    deutsch.find((v) => /anna|petra|helena|katja|marlene|vicki/i.test(v.name)) ||
-    deutsch.find((v) => v.lang.toLowerCase() === "de-de" && v.localService) ||
-    deutsch[0] || null;
+  stimme = besteStimme(speechSynthesis.getVoices());
 }
 if (hatSprache()) {
   waehleStimme();
@@ -53,6 +76,7 @@ export function sprich(text, opt = {}) {
     });
   }
   if (!hatSprache() || !text) return Promise.resolve();
+  if (!stimme) waehleStimme();
   return new Promise((ok) => {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "de-DE";
