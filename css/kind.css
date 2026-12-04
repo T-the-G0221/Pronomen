@@ -210,6 +210,7 @@
   border: var(--kontur) solid var(--tinte); border-radius: var(--radius-l); padding: 18px 26px; box-shadow: var(--schatten); max-width: 900px;
 }
 .raetsel-text { font-size: 34px; line-height: 1.5; margin: 0; }
+.raetsel-zeile { display: block; }
 .bilder { display: grid; grid-template-columns: repeat(4, minmax(130px, 190px)); gap: 16px; justify-content: center; }
 .bilder--viele { grid-template-columns: repeat(auto-fill, minmax(140px, 170px)); width: 100%; }
 .bildwahl {
@@ -413,9 +414,22 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .raetsel-karte { padding: 12px 14px; gap: 10px; }
   .raetsel-karte .vorlesen { width: 48px; min-width: 48px; height: 48px; min-height: 48px; }
   .raetsel-text { font-size: 22px; }
-  .bilder, .bilder--viele { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
-  .bildwahl { padding: 8px 4px; }
-  .bildwahl .tier, .bildwahl .emoji-bild { width: 80px; height: 80px; }
+  .bilder, .bilder--viele { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+  .bildwahl { padding: 8px 4px; justify-content: center; }
+  .bildwahl .tier, .bildwahl .emoji-bild { width: clamp(72px, min(30vw, 16dvh), 130px); height: clamp(72px, min(30vw, 16dvh), 130px); }
+  .bildwahl-name { font-size: 22px; }
+  /* Rätsel füllt die Höhe: die Bildkarten wachsen in den freien Platz statt ein Loch unten zu lassen */
+  .runde-mitte:has(.typ-raetsel) { grid-template-rows: auto 1fr; }
+  .aufgabe-bereich.typ-raetsel { align-self: stretch; display: flex; flex-direction: column; }
+  .typ-raetsel > .raetsel { flex: 1; align-items: stretch; }
+  .typ-raetsel .bilder:not(.bilder--viele) { flex: 1; grid-auto-rows: minmax(0, 1fr); max-height: 560px; }
+}
+/* Kleine iPhones (SE): weniger Höhe → Rätsel etwas kompakter, damit beide Bildreihen aufs Display passen */
+@media (max-width: 600px) and (max-height: 600px) {
+  .raetsel-karte { padding: 8px 12px; }
+  .raetsel-text { font-size: 20px; line-height: 1.4; }
+  .typ-raetsel > .raetsel { gap: 12px; }
+  .bildwahl { padding: 4px; gap: 0; }
   .bildwahl-name { font-size: 20px; }
   .werk-titel { font-size: 24px; }
   .geheim-karte { position: static; align-self: flex-end; font-size: 16px; }
