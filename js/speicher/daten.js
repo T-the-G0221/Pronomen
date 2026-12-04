@@ -36,6 +36,25 @@ export async function aktivesPaket(id) {
   return ladeBeispielpaket();
 }
 
+/* ---------- Pakete der Lehrkraft ---------- */
+/** Alle gespeicherten Pakete, roh (können kaputt sein – siehe kern/verwaltung.js → lesePaket) */
+export async function gespeichertePakete() {
+  try { return await db.alle("pakete"); } catch { return []; }
+}
+export async function holePaket(id) {
+  try { return (await db.hole("pakete", id)) ?? null; } catch { return null; }
+}
+export async function speicherePaket(paket) {
+  if (!paket?.id || paket.id === BEISPIEL_ID || paket.schreibgeschuetzt) throw new Error("Das Beispielpaket kann nicht verändert werden.");
+  const neu = { ...paket, geaendertAm: new Date().toISOString() };
+  await db.lege("pakete", neu);
+  return neu;
+}
+export async function loeschePaket(id) {
+  if (id === BEISPIEL_ID) return;
+  await db.loesche("pakete", id);
+}
+
 /* ---------- Fortschritt ---------- */
 export async function geloesteAufgaben(paketId) {
   const alle = await db.alle("fortschritt");

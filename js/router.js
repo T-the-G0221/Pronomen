@@ -4,7 +4,7 @@
 import { zeigeStart } from "./screens/kind/start.js";
 import { zeigeKachel } from "./screens/kind/runde.js";
 import { zeigeBauernhof } from "./screens/kind/bauernhof.js";
-import { zeigeLehrkraft } from "./screens/lehrkraft/platzhalter.js";
+import { zeigeLehrkraft } from "./screens/lehrkraft/bereich.js";
 import { mitPin, sperre } from "./screens/lehrkraft/pin.js";
 import { stopp } from "./ui/vorlesen.js";
 import { schliesseAuswahl } from "./ui/auswahl.js";
@@ -14,7 +14,7 @@ const ROUTEN = [
   [/^#\/raetsel$/, (app, m, s) => zeigeKachel(app, "raetsel", s)],
   [/^#\/hof$/, (app, m, s) => zeigeBauernhof(app, s)],
   // Alles unter #/lehrkraft nur nach richtiger PIN (auch bei direkt eingetippter Adresse)
-  [/^#\/lehrkraft(\/|$)/, (app, m, s) => mitPin(app, s, () => zeigeLehrkraft(app, s))],
+  [/^#\/lehrkraft(\/.*)?$/, (app, m, s) => mitPin(app, s, () => zeigeLehrkraft(app, m[1] ?? "", s))],
   [/.*/, (app) => zeigeStart(app)],
 ];
 
