@@ -19,3 +19,25 @@
 }
 .lk-schalter input { width: 26px; height: 26px; margin-top: 2px; accent-color: var(--violett-dunkel); flex: none; }
 .lk-status { color: var(--tinte-weich); margin: 0; }
+
+/* PIN-Sperre: große Ziffern-Knöpfe, keine Tastatur */
+.lk-inhalt.pin { align-items: center; text-align: center; gap: 12px; }
+.pin-text { margin: 0; color: var(--tinte-weich); }
+.pin-punkte { display: flex; justify-content: center; gap: 18px; margin: 8px 0 0; }
+.pin-punkte i { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--tinte); }
+.pin-punkte i.voll { background: var(--violett); border-color: var(--violett-dunkel); }
+.pin-punkte.falsch { animation: wackeln .4s; }
+.pin-meldung { min-height: 1.45em; margin: 0; font-weight: 700; color: var(--tinte); }
+.pin-tasten { display: grid; grid-template-columns: repeat(3, 84px); gap: 14px; justify-content: center; }
+.pin-tasten button {
+  font: inherit; font-size: 32px; height: 76px; border-radius: 18px; cursor: pointer;
+  border: 3px solid var(--tinte-weich); background: var(--papier); color: var(--tinte);
+  touch-action: manipulation; -webkit-user-select: none; user-select: none;
+}
+.pin-tasten button:active { background: var(--violett-hell); }
+.pin-tasten .pin-loeschen { font-size: 26px; }
+.pin-hinweis { text-align: left; font-size: 16px; }
+@media (max-height: 560px) {
+  .pin-tasten { grid-template-columns: repeat(3, 72px); gap: 10px; }
+  .pin-tasten button { height: 56px; font-size: 26px; }
+}

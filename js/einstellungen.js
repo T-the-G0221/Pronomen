@@ -8,6 +8,7 @@ const STANDARD = Object.freeze({
   sprechen: false,       // Maskottchen spricht Lob/Hinweise – sonst nur Blase + belohnender Ton
   aktivesPaket: "bauernhof",
   demosGesehen: {},
+  pin: null,             // { salz, hash } – Kinder-Sperre für den Lehrkraft-Bereich (kern/pin.js)
 });
 
 let aktuell = { ...STANDARD, demosGesehen: {} };

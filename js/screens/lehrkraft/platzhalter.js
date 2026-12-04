@@ -13,8 +13,7 @@ export async function zeigeLehrkraft(app) {
       <header class="lk-kopf"><b>Lehrkraft-Bereich</b><a class="lk-knopf" href="#/">Zurück zur Kinder-Ansicht</a></header>
       <main class="lk-inhalt">
         <h1>Einstellungen</h1>
-        <p class="lk-hinweis">Aufgaben erstellen, Texte ansehen und Verteilen kommen mit den nächsten Ausbaustufen.
-        Die PIN-Sperre kommt ebenfalls mit dem Lehrkraft-Bereich.</p>
+        <p class="lk-hinweis">Aufgaben erstellen, Texte ansehen und Verteilen kommen mit den nächsten Ausbaustufen.</p>
         <label class="lk-schalter"><input type="checkbox" data-e="ruhig" ${e.ruhig ? "checked" : ""}>
           <span><b>Ruhiger Modus</b><br>Keine Effekttöne, kein Konfetti, kurze Feste. Vorlesen bleibt.</span></label>
         <label class="lk-schalter"><input type="checkbox" data-e="sprechen" ${e.sprechen ? "checked" : ""}>
