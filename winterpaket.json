@@ -1,0 +1,667 @@
+{
+  "schemaVersion": 1,
+  "id": "winter",
+  "titel": "Winter",
+  "erstelltAm": "2026-12-04T00:00:00.000Z",
+  "schreibgeschuetzt": true,
+  "aufgaben": [
+    {
+      "id": "sortieren",
+      "typ": "sortieren",
+      "stufe": 1,
+      "sichtbar": true,
+      "titel": "Pronomen-Häuser",
+      "anweisung": "Bring alles in sein Haus: er, sie oder es.",
+      "nomen": [
+        {
+          "wort": "Pinguin",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "pinguin"
+          }
+        },
+        {
+          "wort": "Eule",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "eule"
+          }
+        },
+        {
+          "wort": "Rentier",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "rentier"
+          }
+        },
+        {
+          "wort": "Schneemann",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "schneemann"
+          }
+        },
+        {
+          "wort": "Mütze",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "muetze"
+          }
+        },
+        {
+          "wort": "Geschenk",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "geschenk"
+          }
+        },
+        {
+          "wort": "Schlitten",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "schlitten"
+          }
+        },
+        {
+          "wort": "Kerze",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "kerze"
+          }
+        },
+        {
+          "wort": "Iglu",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "iglu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoersaetze",
+      "typ": "hoersaetze",
+      "stufe": 1,
+      "sichtbar": true,
+      "titel": "Hör-Sätze",
+      "anweisung": "Hör gut zu. Wer oder was ist gemeint: er, sie oder es?",
+      "saetze": [
+        {
+          "text": "Der Pinguin watschelt.",
+          "nomen": {
+            "wort": "Pinguin",
+            "artikel": "der",
+            "bild": {
+              "quelle": "tier",
+              "wert": "pinguin"
+            }
+          }
+        },
+        {
+          "text": "Die Mütze ist warm.",
+          "nomen": {
+            "wort": "Mütze",
+            "artikel": "die",
+            "bild": {
+              "quelle": "tier",
+              "wert": "muetze"
+            }
+          }
+        },
+        {
+          "text": "Das Reh ist scheu.",
+          "nomen": {
+            "wort": "Reh",
+            "artikel": "das",
+            "bild": {
+              "quelle": "tier",
+              "wert": "reh"
+            }
+          }
+        },
+        {
+          "text": "Der Schneemann hat eine Karotte als Nase.",
+          "nomen": {
+            "wort": "Schneemann",
+            "artikel": "der",
+            "bild": {
+              "quelle": "tier",
+              "wert": "schneemann"
+            }
+          }
+        },
+        {
+          "text": "Das Geschenk liegt unter dem Baum.",
+          "nomen": {
+            "wort": "Geschenk",
+            "artikel": "das",
+            "bild": {
+              "quelle": "tier",
+              "wert": "geschenk"
+            }
+          }
+        },
+        {
+          "text": "Die Kerze brennt hell.",
+          "nomen": {
+            "wort": "Kerze",
+            "artikel": "die",
+            "bild": {
+              "quelle": "tier",
+              "wert": "kerze"
+            }
+          }
+        },
+        {
+          "text": "Der Schlitten rutscht den Berg hinunter.",
+          "nomen": {
+            "wort": "Schlitten",
+            "artikel": "der",
+            "bild": {
+              "quelle": "tier",
+              "wert": "schlitten"
+            }
+          }
+        },
+        {
+          "text": "Das Iglu ist aus Schnee.",
+          "nomen": {
+            "wort": "Iglu",
+            "artikel": "das",
+            "bild": {
+              "quelle": "tier",
+              "wert": "iglu"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "luecken-1",
+      "typ": "lueckentext",
+      "stufe": 2,
+      "sichtbar": true,
+      "titel": "Pinguin, Eule, Rentier",
+      "anweisung": "Welches Wort passt in die Lücke?",
+      "text": "Der Pinguin wohnt im Eis. Er ist schwarz und weiß. Er rutscht auf dem Bauch. Die Eule sitzt auf dem Baum. Sie ist müde. Sie schläft am Tag. Das Rentier steht im Schnee. Es ist stark. Es zieht den Schlitten.",
+      "luecken": [
+        {
+          "von": 26,
+          "bis": 28,
+          "falsch": "sie"
+        },
+        {
+          "von": 51,
+          "bis": 53,
+          "falsch": "sie"
+        },
+        {
+          "von": 106,
+          "bis": 109,
+          "falsch": "es"
+        },
+        {
+          "von": 120,
+          "bis": 123,
+          "falsch": "es"
+        },
+        {
+          "von": 169,
+          "bis": 171,
+          "falsch": "er"
+        },
+        {
+          "von": 183,
+          "bis": 185,
+          "falsch": "er"
+        }
+      ]
+    },
+    {
+      "id": "luecken-2",
+      "typ": "lueckentext",
+      "stufe": 2,
+      "sichtbar": true,
+      "titel": "Schneemann, Kerze, Geschenk",
+      "anweisung": "Welches Wort passt in die Lücke?",
+      "text": "Der Schneemann steht im Garten. Er hat eine orange Nase. Die Kerze brennt auf dem Tisch. Sie leuchtet hell. Das Geschenk liegt unter dem Baum. Es ist bunt verpackt.",
+      "luecken": [
+        {
+          "von": 32,
+          "bis": 34,
+          "falsch": "sie"
+        },
+        {
+          "von": 89,
+          "bis": 92,
+          "falsch": "es"
+        },
+        {
+          "von": 143,
+          "bis": 145,
+          "falsch": "er"
+        }
+      ]
+    },
+    {
+      "id": "stellvertreter",
+      "typ": "stellvertreter",
+      "stufe": 3,
+      "sichtbar": true,
+      "titel": "Die langweilige Wintergeschichte",
+      "anweisung": "Mach die Geschichte schöner. Tippe auf die Wörter.",
+      "text": "Der Schneemann steht im Garten. Der Schneemann ist ganz weiß. Der Schneemann hat eine Karotte als Nase. Die Eule sitzt auf dem Baum. Die Eule ist müde. Die Eule schläft am Tag. Das Geschenk liegt unter dem Tannenbaum. Das Geschenk ist groß. Das Geschenk hat eine Schleife.",
+      "gruppen": [
+        {
+          "von": 0,
+          "bis": 14
+        },
+        {
+          "von": 32,
+          "bis": 46
+        },
+        {
+          "von": 62,
+          "bis": 76
+        },
+        {
+          "von": 104,
+          "bis": 112
+        },
+        {
+          "von": 133,
+          "bis": 141
+        },
+        {
+          "von": 152,
+          "bis": 160
+        },
+        {
+          "von": 177,
+          "bis": 189
+        },
+        {
+          "von": 218,
+          "bis": 230
+        },
+        {
+          "von": 241,
+          "bis": 253
+        }
+      ]
+    },
+    {
+      "id": "fehlerdetektiv",
+      "typ": "fehlerdetektiv",
+      "stufe": 3,
+      "sichtbar": true,
+      "titel": "Fehlerdetektiv",
+      "anweisung": "Hier sind drei Wörter falsch. Findest du sie?",
+      "text": "Der Eisbär lebt im Eis. Er hat dicke Tatzen. Die Mütze liegt im Schnee. Sie ist warm. Das Geschenk liegt unter dem Baum. Es ist groß. Der Schlitten steht vor der Tür. Er ist schnell.",
+      "fehler": [
+        {
+          "von": 24,
+          "bis": 26,
+          "falsch": "sie"
+        },
+        {
+          "von": 121,
+          "bis": 123,
+          "falsch": "er"
+        },
+        {
+          "von": 167,
+          "bis": 169,
+          "falsch": "es"
+        }
+      ]
+    },
+    {
+      "id": "werkstatt",
+      "typ": "raetselWerkstatt",
+      "stufe": 3,
+      "sichtbar": true,
+      "titel": "Rätsel-Werkstatt",
+      "anweisung": "Denk dir etwas aus und bau ein Rätsel.",
+      "tiere": [
+        {
+          "wort": "Pinguin",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "pinguin"
+          }
+        },
+        {
+          "wort": "Eule",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "eule"
+          }
+        },
+        {
+          "wort": "Rentier",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "rentier"
+          }
+        },
+        {
+          "wort": "Schneemann",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "schneemann"
+          }
+        },
+        {
+          "wort": "Mütze",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "muetze"
+          }
+        },
+        {
+          "wort": "Geschenk",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "geschenk"
+          }
+        },
+        {
+          "wort": "Eisbär",
+          "artikel": "der",
+          "bild": {
+            "quelle": "tier",
+            "wert": "eisbaer"
+          }
+        },
+        {
+          "wort": "Kerze",
+          "artikel": "die",
+          "bild": {
+            "quelle": "tier",
+            "wert": "kerze"
+          }
+        },
+        {
+          "wort": "Iglu",
+          "artikel": "das",
+          "bild": {
+            "quelle": "tier",
+            "wert": "iglu"
+          }
+        }
+      ],
+      "satzanfaenge": [
+        "hat",
+        "kann",
+        "ist",
+        "macht"
+      ],
+      "minSaetze": 2,
+      "maxSaetze": 3
+    },
+    {
+      "id": "raetsel",
+      "typ": "raetsel",
+      "stufe": "alle",
+      "sichtbar": true,
+      "titel": "Winter-Rätsel",
+      "anweisung": "Welches Bild ist gemeint?",
+      "eintraege": [
+        {
+          "saetze": "Er kann nicht fliegen. Er rutscht auf dem Bauch über das Eis.",
+          "loesung": {
+            "wort": "Pinguin",
+            "artikel": "der",
+            "bild": {
+              "quelle": "tier",
+              "wert": "pinguin"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Eisbär",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "eisbaer"
+              }
+            },
+            {
+              "wort": "Eule",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "eule"
+              }
+            },
+            {
+              "wort": "Schlitten",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "schlitten"
+              }
+            }
+          ]
+        },
+        {
+          "saetze": "Sie ist warm und weich. Sie sitzt auf dem Kopf.",
+          "loesung": {
+            "wort": "Mütze",
+            "artikel": "die",
+            "bild": {
+              "quelle": "tier",
+              "wert": "muetze"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Eule",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "eule"
+              }
+            },
+            {
+              "wort": "Kerze",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "kerze"
+              }
+            },
+            {
+              "wort": "Reh",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "reh"
+              }
+            }
+          ]
+        },
+        {
+          "saetze": "Es hat ein großes Geweih. Es zieht den Schlitten.",
+          "loesung": {
+            "wort": "Rentier",
+            "artikel": "das",
+            "bild": {
+              "quelle": "tier",
+              "wert": "rentier"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Reh",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "reh"
+              }
+            },
+            {
+              "wort": "Geschenk",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "geschenk"
+              }
+            },
+            {
+              "wort": "Fuchs",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "fuchs"
+              }
+            }
+          ]
+        },
+        {
+          "saetze": "Er ist ganz weiß und rund. Er hat eine Karotte als Nase.",
+          "loesung": {
+            "wort": "Schneemann",
+            "artikel": "der",
+            "bild": {
+              "quelle": "tier",
+              "wert": "schneemann"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Schlitten",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "schlitten"
+              }
+            },
+            {
+              "wort": "Eisbär",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "eisbaer"
+              }
+            },
+            {
+              "wort": "Iglu",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "iglu"
+              }
+            }
+          ]
+        },
+        {
+          "saetze": "Sie leuchtet hell. Sie wird immer kürzer.",
+          "loesung": {
+            "wort": "Kerze",
+            "artikel": "die",
+            "bild": {
+              "quelle": "tier",
+              "wert": "kerze"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Mütze",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "muetze"
+              }
+            },
+            {
+              "wort": "Robbe",
+              "artikel": "die",
+              "bild": {
+                "quelle": "tier",
+                "wert": "robbe"
+              }
+            },
+            {
+              "wort": "Iglu",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "iglu"
+              }
+            }
+          ]
+        },
+        {
+          "saetze": "Es liegt unter dem Baum. Es hat eine Schleife.",
+          "loesung": {
+            "wort": "Geschenk",
+            "artikel": "das",
+            "bild": {
+              "quelle": "tier",
+              "wert": "geschenk"
+            }
+          },
+          "ablenker": [
+            {
+              "wort": "Rentier",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "rentier"
+              }
+            },
+            {
+              "wort": "Iglu",
+              "artikel": "das",
+              "bild": {
+                "quelle": "tier",
+                "wert": "iglu"
+              }
+            },
+            {
+              "wort": "Schneemann",
+              "artikel": "der",
+              "bild": {
+                "quelle": "tier",
+                "wert": "schneemann"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schreiben",
+      "typ": "freitext",
+      "stufe": "alle",
+      "sichtbar": true,
+      "titel": "Etwas aus dem Winter",
+      "anweisung": "Wähle ein Tier oder einen Gegenstand aus dem Winter. Schreibe 3 Sätze darüber. Benutze er, sie oder es.",
+      "auftrag": "Wähle ein Tier oder einen Gegenstand aus dem Winter. Schreibe 3 Sätze darüber. Benutze er, sie oder es.",
+      "bild": null,
+      "satzanfaenge": [
+        "Ich wähle …",
+        "… ist …",
+        "… hat …"
+      ],
+      "minSaetze": 3
+    }
+  ]
+}

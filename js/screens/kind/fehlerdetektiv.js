@@ -11,6 +11,7 @@ import { PRONOMEN, farbklasse, wieVorbild } from "../../kern/grammatik.js";
 import { bereiteVor, pruefeAntippen, pruefeKorrektur } from "../../kern/fehlerdetektiv.js";
 import { HINWEIS_AB } from "../../kern/runde.js";
 import { fertigAnzeige } from "./lueckentext.js";
+import { sprache } from "../../einstellungen.js";
 
 export default {
   farbhilfe: (a) => a.stufe !== 3,
@@ -71,9 +72,9 @@ export default {
         animiere(b, "wackeln");
         if (versuche[f.id] >= HINWEIS_AB) {
           b.parentElement.querySelector(`[data-wert="${f.richtig}"]`)?.classList.add("hinweis");
-          begleiter.hinweis("Wer ist gemeint? Schau auf das Tier davor.", "Wer ist gemeint? Schau auf das Tier davor.");
+          begleiter.hinweis(sprache().schauDavor, sprache().schauDavor);
         } else {
-          begleiter.hinweis("Hmm … passt das zum Tier?", "Hmm. Passt das zum Tier?");
+          begleiter.hinweis(sprache().passtZumHtml, sprache().passtZumSprich);
         }
         return false;
       });
@@ -99,7 +100,7 @@ export default {
         const w = d.woerter[erstesFalsch];
         const knopf = wurzel.querySelector(`[data-i="${erstesFalsch}"]`);
         const davor = d.woerter.slice(0, erstesFalsch).reverse().find((x) => /^\p{Lu}/u.test(x.wort) && x.vor === " ");
-        sprich(`Hier sind Wörter falsch. Schau: ${w.wort} passt nicht zu ${davor ? "dem Tier davor" : "dem Tier"}. Tipp auf das falsche Wort und wähle das richtige.`);
+        sprich(`Hier sind Wörter falsch. Schau: ${w.wort} passt nicht zu ${davor ? sprache().zuDavor : sprache().zuDem}. Tipp auf das falsche Wort und wähle das richtige.`);
         await h.zeige(knopf);
         await h.tippe();
         knopf.classList.add("gefunden");

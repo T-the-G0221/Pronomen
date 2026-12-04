@@ -19,3 +19,4 @@
 }
 .lk-schalter input { width: 26px; height: 26px; margin-top: 2px; accent-color: var(--violett-dunkel); flex: none; }
 .lk-status { color: var(--tinte-weich); margin: 0; }
+.lk-inhalt h2 { font-size: 22px; margin: 8px 0 0; }

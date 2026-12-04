@@ -8,6 +8,7 @@ import { funkenAn } from "../../ui/effekte.js";
 import { farbklasse } from "../../kern/grammatik.js";
 import { baueLueckentext, pruefeLuecke } from "../../kern/lueckentext.js";
 import { HINWEIS_AB } from "../../kern/runde.js";
+import { sprache } from "../../einstellungen.js";
 
 export function fertigAnzeige(saetzeHtml, vorleseText, titel = "Geschafft! Jetzt ist die Geschichte schön.") {
   return el(`<div class="geschichte-fertig ploppen">
@@ -72,7 +73,7 @@ export default {
         fehler[l.id] = (fehler[l.id] ?? 0) + 1;
         if (fehler[l.id] >= HINWEIS_AB) {
           kl.querySelector(`[data-wahl="${l.richtig}"]`).classList.add("hinweis");
-          begleiter.hinweis("Wer ist gemeint? Schau auf das Tier davor.", "Wer ist gemeint? Schau auf das Tier davor.");
+          begleiter.hinweis(sprache().schauDavor, sprache().schauDavor);
         } else {
           begleiter.hinweis("Hmm … lies den Satz nochmal.", "Hmm. Lies den Satz nochmal.");
         }

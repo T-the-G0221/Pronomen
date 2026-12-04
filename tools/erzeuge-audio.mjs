@@ -25,7 +25,7 @@ import { homedir, tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { dateiname } from "../js/kern/aufnahmen.js";
-import { sammleVorlesetexte, ladeBeispielpaket } from "./vorlesetexte.mjs";
+import { sammleVorlesetexte, ladeThemenPakete } from "./vorlesetexte.mjs";
 
 // Hinter einem HTTPS-Proxy: Nodes fetch nutzt ihn nur mit NODE_USE_ENV_PROXY=1 → neu starten.
 if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
@@ -131,7 +131,7 @@ function aktualisiereServiceWorker(dateien) {
   writeFileSync(SW, sw);
 }
 
-const saetze = sammleVorlesetexte(ladeBeispielpaket());
+const saetze = sammleVorlesetexte(ladeThemenPakete());
 const alt = ladeIndex();
 const gleicheStimme = alt.modell === MODELL && alt.stimme === STIMME && alt.anweisung === ANWEISUNG;
 const behalten = neu || !gleicheStimme ? {} : alt.dateien ?? {};

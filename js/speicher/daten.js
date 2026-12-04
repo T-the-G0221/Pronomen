@@ -2,31 +2,37 @@
 
 import * as db from "./idb.js";
 import { validiere, migriere } from "../kern/paket.js";
+import { themaVon, istThemenPaket, STANDARD_THEMA } from "../kern/themen.js";
 
-export const BEISPIEL_ID = "bauernhof";
-let beispielCache = null;
+export const BEISPIEL_ID = STANDARD_THEMA;
+const beispielCache = new Map();
 
-export async function ladeBeispielpaket() {
-  if (beispielCache) return beispielCache;
+/** Mitgeliefertes Paket eines Themas (Bauernhof: beispielpaket.json, Winter: winterpaket.json). */
+export async function ladeBeispielpaket(themaId = BEISPIEL_ID) {
+  const { datei } = themaVon(themaId);
+  if (beispielCache.has(datei)) return beispielCache.get(datei);
   let roh;
   try {
-    const antwort = await fetch("beispielpaket.json");
+    const antwort = await fetch(datei);
     if (!antwort.ok) throw new Error(String(antwort.status));
     roh = await antwort.json();
   } catch (e) {
     // Offline und der Service Worker steuert die Seite (noch) nicht → direkt aus dem Offline-Speicher
-    const treffer = typeof caches !== "undefined" ? await caches.match("beispielpaket.json", { ignoreSearch: true }) : null;
+    const treffer = typeof caches !== "undefined" ? await caches.match(datei, { ignoreSearch: true }) : null;
     if (!treffer) throw e;
     roh = await treffer.json();
   }
   const v = validiere(migriere(roh).paket);
-  beispielCache = { ...v.paket, schreibgeschuetzt: true };
-  return beispielCache;
+  const paket = { ...v.paket, schreibgeschuetzt: true };
+  beispielCache.set(datei, paket);
+  return paket;
 }
 
 /** Das Paket, das die Kinder gerade sehen. Fällt immer auf das Beispielpaket zurück. */
 export async function aktivesPaket(id) {
-  if (id && id !== BEISPIEL_ID) {
+  if (istThemenPaket(id)) {
+    try { return await ladeBeispielpaket(id); } catch { /* Bauernhof */ }
+  } else if (id) {
     try {
       const p = await db.hole("pakete", id);
       const v = p && validiere(migriere(p).paket ?? null);
@@ -50,15 +56,17 @@ export async function markiereGeloest(paketId, aufgabeId) {
   return { ersteMal: !alt.geloest };
 }
 
-/* ---------- Mein Bauernhof ---------- */
-const HOF_LEER = { id: "hof", tiere: [], abzeichen: [], goldhuehner: 0 };
+/* ---------- Mein Bauernhof / Mein Winterland (eigener Ort je Thema) ---------- */
+// Bauernhof behält die alte Kennung „hof“ → vorhandene Tiere bleiben erhalten.
+const hofKennung = (themaId) => (themaVon(themaId).id === STANDARD_THEMA ? "hof" : `hof-${themaVon(themaId).id}`);
 
-export async function ladeHof() {
-  return { ...HOF_LEER, ...((await db.hole("hof", "hof")) ?? {}) };
+export async function ladeHof(themaId = STANDARD_THEMA) {
+  const id = hofKennung(themaId);
+  return { tiere: [], abzeichen: [], goldhuehner: 0, ...((await db.hole("hof", id)) ?? {}), id };
 }
 
-export async function speichereHof(hof) {
-  await db.lege("hof", { ...hof, id: "hof" });
+export async function speichereHof(hof, themaId = STANDARD_THEMA) {
+  await db.lege("hof", { ...hof, id: hofKennung(themaId) });
 }
 
 /* ---------- Abgaben (Texte für die Lehrerin) ---------- */
