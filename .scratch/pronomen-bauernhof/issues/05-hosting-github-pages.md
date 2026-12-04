@@ -7,7 +7,7 @@ Die iPads brauchen eine https-Adresse, damit die App installiert werden kann und
 
 ## Umsetzung
 - `.github/workflows/ci.yml`, Job `deploy`: nach einem Push auf `main` und grünen Unit- und E2E-Tests
-  werden nur die App-Dateien (index.html, manifest.json, sw.js, beispielpaket.json, css, js, fonts, img)
+  werden nur die App-Dateien (index.html, manifest.json, sw.js, beispielpaket.json, winterpaket.json, css, js, fonts, img)
   auf GitHub Pages veröffentlicht. Tests, Notizen, Screenshots und Werkzeuge gehen nicht mit.
 - Alle Pfade in der App sind relativ, die App läuft also auch unter `https://<name>.github.io/Pronomen/`.
 
