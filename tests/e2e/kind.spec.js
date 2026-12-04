@@ -285,12 +285,23 @@ test("Kein Bildschirm ist breiter als das Display (iPad + iPhone)", async ({ pag
     await demoUeberspringen(page, typ);
     await breiter(ziel);
   }
-  // Auswahl-Blase (bleibt / Er / Sie / Es) passt aufs Display – auch am rechten Rand
+  // Auswahl-Blase (bleibt / Er / Sie / Es) passt aufs Display – für jedes Wort, auch am Rand
   await page.goto("/#/stufe/3");
   await demoUeberspringen(page, "stellvertreter");
-  await page.locator(".gruppe").last().click();
-  const pop = await page.locator(".auswahl-pop").boundingBox();
-  const breite = page.viewportSize().width;
-  expect(pop.x).toBeGreaterThanOrEqual(0);
-  expect(pop.x + pop.width).toBeLessThanOrEqual(breite + 1);
+  const { width: breite, height: hoehe } = page.viewportSize();
+  const gruppen = page.locator(".gruppe");
+  for (let i = 0, n = await gruppen.count(); i < n; i++) {
+    await gruppen.nth(i).click();
+    const pop = page.locator(".auswahl-pop");
+    await pop.evaluate((e) => e.getAnimations().forEach((a) => a.finish()));
+    const b = await pop.boundingBox();
+    const wo = `Auswahl-Blase an Wort ${i + 1}: x ${b.x}–${b.x + b.width}, y ${b.y}–${b.y + b.height}, Display ${breite}×${hoehe}`;
+    expect(b.x, wo).toBeGreaterThanOrEqual(0);
+    expect(b.x + b.width, wo).toBeLessThanOrEqual(breite + 1);
+    expect(b.y, wo).toBeGreaterThanOrEqual(0);
+    expect(b.y + b.height, wo).toBeLessThanOrEqual(hoehe + 1);
+    await page.keyboard.press("Escape");
+    await page.locator(".runde-mitte").click({ position: { x: 5, y: 5 } });   // Tipp daneben schließt
+    await expect(pop).toHaveCount(0);
+  }
 });

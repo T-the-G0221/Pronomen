@@ -23,10 +23,13 @@ export function zeigeAuswahl(anker, optionen, beiWahl) {
   document.body.appendChild(pop);
   offen = pop;
   const r = anker.getBoundingClientRect();
-  const pr = pop.getBoundingClientRect();
-  const links = Math.min(Math.max(8, r.left + r.width / 2 - pr.width / 2), innerWidth - pr.width - 8);
+  // Größe ohne Transform messen: getBoundingClientRect() sähe die Blase mitten in der
+  // ploppen-Animation (scale .3) viel zu klein → auf kleinen iPhones ragte sie aus dem Display.
+  const pr = { width: pop.offsetWidth, height: pop.offsetHeight };
+  const links = Math.max(8, Math.min(r.left + r.width / 2 - pr.width / 2, innerWidth - pr.width - 8));
   let oben = r.bottom + 10;
   if (oben + pr.height > innerHeight - 8) oben = r.top - pr.height - 10;
+  oben = Math.max(8, Math.min(oben, innerHeight - pr.height - 8));
   pop.style.left = links + "px";
   pop.style.top = oben + "px";
   pop.addEventListener("click", (e) => {

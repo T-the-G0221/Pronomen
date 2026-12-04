@@ -44,6 +44,15 @@ Ziel: schnelle Rückmeldung in der CI, ohne Abdeckung zu verlieren.
   Job **2:32–3:41 min**, davon Testschritt 1:42–1:59 min und `playwright install --with-deps webkit` 25–80 s
   (Runs 47232891109, 47233524804, 47234240038, 47234838056). Mit 4 Projekten ist der Testschritt
   hochgerechnet ~3,5–4 min, der Job also **~4,5–5,5 min**.
+- **CI mit 4 Geräten (gemessen, Run 47285900737 auf main, a261c3f): Job 6:11 min**, davon Install 24 s,
+  Testschritt 5:40 min (ohne den Fehler unten ca. 3:45 min: 19 Tests zusammen 3:44 min).
+  Der Lauf ist **rot**: iPhone SE, Stufe 3 → die Auswahl-Blase ragte unten aus dem Display
+  („element is outside of the viewport“, 2 min Timeout). Deploy wurde dadurch übersprungen.
+
+**Nebenbefund (App-Fehler, mitbehoben):** `zeigeAuswahl()` (`js/ui/auswahl.js`) maß die Blase mit
+`getBoundingClientRect()` mitten in der ploppen-Animation (scale .3) → Größe viel zu klein → Blase lag auf
+kleinen Displays teils außerhalb. Jetzt `offsetWidth/Height` + Begrenzung auf das Display. Der Layout-Test
+prüft die Blase nun an **jedem** Wort auch vertikal; mit altem Code schlug er auf 3 von 4 Geräten fehl.
 
 **Umgesetzt:**
 1. Parallel: `fullyParallel: true`, `workers: 4` in der CI (öffentliches Repo → 4 vCPUs), lokal `"50%"`.
@@ -62,5 +71,5 @@ Ziel: schnelle Rückmeldung in der CI, ohne Abdeckung zu verlieren.
 
 **Nachher:**
 - Lokal (wie oben, 2 Worker): **35 s**; mit CI-Einstellungen (4 Worker, `--retries 0`) 3× hintereinander
-  stabil: **24,1 s / 23,8 s / 23,2 s**, 20/20 grün.
+  stabil: **24,1 s / 23,8 s / 23,2 s**, 20/20 grün; nach dem Blasen-Fix erneut 3×: 24,1 / 23,4 / 23,8 s.
 - CI: siehe PR-Lauf (wird nachgetragen, sobald der PR-Lauf durch ist).
