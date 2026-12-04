@@ -6,7 +6,7 @@ import { ICON, maskottchen } from "./svg/figuren.js";
 import { ton } from "./ton.js";
 import { sprich } from "./vorlesen.js";
 import { konfetti } from "./effekte.js";
-import { einstellungen, aktuellesThema } from "../einstellungen.js";
+import { einstellungen, aktuellesThema, sprache } from "../einstellungen.js";
 import { pronomenVon, farbklasse } from "../kern/grammatik.js";
 
 export const TIER_INFO = Object.freeze({
@@ -30,6 +30,13 @@ export const TIER_INFO = Object.freeze({
   rentier: { artikel: "das", wort: "Rentier", laut: "Klingeling!" },
   reh: { artikel: "das", wort: "Reh", laut: "Tripp trapp!" },
   eichhoernchen: { artikel: "das", wort: "Eichhörnchen", laut: "Knack knack!" },
+  // Winter: Gegenstände
+  schneemann: { artikel: "der", wort: "Schneemann", laut: "Brrr, ist das kalt!" },
+  schlitten: { artikel: "der", wort: "Schlitten", laut: "Wiiii!" },
+  muetze: { artikel: "die", wort: "Mütze", laut: "Schön warm!" },
+  kerze: { artikel: "die", wort: "Kerze", laut: "Flackerflacker!" },
+  geschenk: { artikel: "das", wort: "Geschenk", laut: "Überraschung!" },
+  iglu: { artikel: "das", wort: "Iglu", laut: "Kuschelig hier!" },
 });
 
 /** „Ich bin der Esel – also ER!“ als HTML und als Sprechtext */
@@ -52,7 +59,7 @@ export function zeigeMeso({ tier, neu }) {
     const satz = tierSatz(tier);
     const v = el(`<div class="vorhang dunkel meso" role="dialog">
       <div class="buehne-karte meso-karte">
-        <h2>${neu ? "Ein neues Tier zieht ein!" : "Geschafft!"}</h2>
+        <h2>${neu ? sprache().neu : "Geschafft!"}</h2>
         <div class="meso-tier einlaufen">${tierGanz(tier)}</div>
         <div class="blase meso-blase">${satz.html}</div>
         <div class="knopfreihe">

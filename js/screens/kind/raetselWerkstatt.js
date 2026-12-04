@@ -12,6 +12,7 @@ import { PRONOMEN, farbklasse, gross, pronomenVon } from "../../kern/grammatik.j
 import { pruefeWerkstattPronomen, baueSatz, satzVollstaendig, rateAuswahl, gleichesNomen } from "../../kern/raetsel.js";
 import { speichereAbgabe } from "../../speicher/daten.js";
 import { bildKnopf } from "./raetsel.js";
+import { sprache } from "../../einstellungen.js";
 
 export default {
   farbhilfe: () => true,
@@ -30,7 +31,7 @@ export default {
 
     /* ---------- 1. Geheimes Tier wählen ---------- */
     function schritt1() {
-      wurzel.innerHTML = `<h2 class="werk-titel">Wähle heimlich ein Tier!</h2>
+      wurzel.innerHTML = `<h2 class="werk-titel">${sprache().geheimWaehlen}</h2>
         <div class="bilder bilder--viele">${tiere.map(bildKnopf).join("")}</div>`;
       wurzel.querySelector(".bilder").addEventListener("click", (e) => {
         const b = e.target.closest(".bildwahl");
@@ -47,7 +48,7 @@ export default {
       ctx.fortschritt(1, 4);
       const k = farbklasse(pronomenVon(geheim.artikel));
       wurzel.innerHTML = `
-        <div class="geheim-karte" title="Dein geheimes Tier">${nomenBild(geheim)}<span>Psst!<br><b class="${k} g-text fh">${esc(geheim.artikel)}</b> ${esc(geheim.wort)}</span></div>
+        <div class="geheim-karte" title="${sprache().geheimTitel}">${nomenBild(geheim)}<span>Psst!<br><b class="${k} g-text fh">${esc(geheim.artikel)}</b> ${esc(geheim.wort)}</span></div>
         <h2 class="werk-titel">Bau dein Rätsel</h2>
         <div class="saetze-bau"></div>
         <div class="knopfreihe">
@@ -85,8 +86,8 @@ export default {
           } else {
             animiere(b, "wackeln");
             const p = pronomenVon(geheim.artikel);
-            begleiter.hinweis(`Passt das zu deinem Tier? <b class="${farbklasse(p)} g-text fh">${esc(geheim.artikel)}</b> ${esc(geheim.wort)}`,
-              `Passt das zu deinem Tier? ${geheim.artikel} ${geheim.wort}.`);
+            begleiter.hinweis(`${sprache().passtZuGeheim} <b class="${farbklasse(p)} g-text fh">${esc(geheim.artikel)}</b> ${esc(geheim.wort)}`,
+              `${sprache().passtZuGeheim} ${geheim.artikel} ${geheim.wort}.`);
           }
           pruefeKnoepfe();
         });
@@ -140,7 +141,7 @@ export default {
     function schritt4(text, fertigeSaetze) {
       ctx.fortschritt(3, 4);
       const auswahl = rateAuswahl(geheim, tiere);
-      wurzel.innerHTML = `<h2 class="werk-titel">Welches Tier ist gemeint?</h2>
+      wurzel.innerHTML = `<h2 class="werk-titel">${sprache().frageBild}</h2>
         <div class="raetsel-karte">
           <button class="knopf knopf--rund vorlesen" data-lies aria-label="Vorlesen">${ICON.lautsprecher}</button>
           <p class="raetsel-text">${fertigeSaetze.map((s) => esc(s)).join("<br>")}</p></div>
@@ -175,7 +176,7 @@ export default {
       fertig,
       leerlaufZiel: () => null,
       async demo(h) {
-        sprich("Du denkst dir ein Tier aus. Dann baust du ein Rätsel: Er, Sie oder Es, dann ein Wort wie hat oder kann, und dann schreibst du weiter. Zum Schluss rät ein anderes Kind.");
+        sprich(`${sprache().denkstDir} Dann baust du ein Rätsel: Er, Sie oder Es, dann ein Wort wie hat oder kann, und dann schreibst du weiter. Zum Schluss rät ein anderes Kind.`);
         const erstes = wurzel.querySelector(".bildwahl");
         if (!erstes) return;
         await h.zeige(erstes);

@@ -19,7 +19,7 @@ import { bereiteVor as svVor, nachherText } from "../js/kern/stellvertreter.js";
 import { bereiteVor as fdVor } from "../js/kern/fehlerdetektiv.js";
 import { analysiere } from "../js/kern/textanalyse.js";
 import { TIER_INFO } from "../js/ui/feste.js";
-import { THEMEN } from "../js/kern/themen.js";
+import { THEMEN, texte as themenTexte } from "../js/kern/themen.js";
 
 const WURZEL = fileURLToPath(new URL("..", import.meta.url));
 
@@ -65,7 +65,6 @@ function nomenTexte({ artikel, wort }) {
     `Schau mal! Das ist ${artikel} ${wort}. ${artikel} – ${p}.`,
     `${artikel} ${wort} – das ist ${p}. Dann tippst du auf ${p}.`,
     `Ich bin ${artikel} ${wort}. Also: ${p}!`,              // Rätsel-Lob, Tier zieht ein
-    `Schau. ${p}. Welches Tier passt?`,
   ];
 }
 
@@ -113,7 +112,7 @@ function aufgabenTexte(a) {
       t.push(a.text, d.woerter.map((w) => w.vor + w.wort).join("") + d.rest);
       for (const f of d.fehler) {
         t.push(`${f.original} ist richtig.`);
-        for (const zu of ["dem Tier davor", "dem Tier"]) t.push(`Schau: ${f.angezeigt} passt nicht zu ${zu}.`);
+        for (const th of THEMEN) for (const zu of [themenTexte(th).zuDavor, themenTexte(th).zuDem]) t.push(`Schau: ${f.angezeigt} passt nicht zu ${zu}.`);
       }
       break;
     }
@@ -139,7 +138,14 @@ function aufgabenTexte(a) {
 export function sammleVorlesetexte(pakete) {
   const texte = [...festeTexte(), ...LOB];
   for (const tier of Object.values(TIER_INFO)) texte.push(tier.laut, ...nomenTexte(tier));
-  for (const t of THEMEN) texte.push(`${t.name}.`, `${t.fest}! Du bist Pronomen-Profi!`);
+  for (const t of THEMEN) {
+    texte.push(`${t.name}.`, `${t.fest}! Du bist Pronomen-Profi!`);
+    // Sätze, die je nach Welt anders lauten (Tier / Bild / Wort)
+    const w = themenTexte(t);
+    texte.push(w.frageBild, w.passtBild, w.geheimWaehlen, w.passtZuGeheim, w.denkstDir, w.schauDavor,
+      w.passtZumSprich, w.neu, `Rätsel. ${w.frageBild}`, `${w.frageBild} Tipp auf das Bild.`);
+    for (const p of PRONOMEN) texte.push(`Schau. ${p}. ${w.passtBild}`);
+  }
   for (const paket of [pakete].flat()) for (const a of paket?.aufgaben ?? []) texte.push(...aufgabenTexte(a));
   const saetze = new Set();
   for (const text of texte) if (text) for (const s of saetzeZumVorlesen(text)) saetze.add(s);

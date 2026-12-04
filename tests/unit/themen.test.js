@@ -3,12 +3,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { THEMEN, themaVon, istThemenPaket } from "../../js/kern/themen.js";
+import { THEMEN, themaVon, istThemenPaket, texte } from "../../js/kern/themen.js";
 import { validiere } from "../../js/kern/paket.js";
 import { analysiere } from "../../js/kern/textanalyse.js";
 import { naechstesTier } from "../../js/kern/belohnung.js";
 import { TIER_INFO } from "../../js/ui/feste.js";
-import { BEKANNTE_TIERE, tierGanz, tierSchluessel } from "../../js/ui/svg/tiere.js";
+import { BEKANNTE_TIERE, GEGENSTAENDE, tierGanz, tierSchluessel } from "../../js/ui/svg/tiere.js";
 import { sammleVorlesetexte, ladeThemenPakete } from "../../tools/vorlesetexte.mjs";
 
 const lade = (datei) => JSON.parse(readFileSync(new URL(`../../${datei}`, import.meta.url), "utf8"));
@@ -77,7 +77,22 @@ for (const t of THEMEN) {
 
 test("Vorlesetexte enthalten die Texte aller Themen", () => {
   const liste = sammleVorlesetexte(ladeThemenPakete());
-  for (const s of ["Der Pinguin watschelt.", "Er watschelt.", "Ich bin das Eichhörnchen.", "Schuhu!", "Winterfest!", "Der Hund bellt."]) {
+  for (const s of ["Der Pinguin watschelt.", "Er watschelt.", "Ich bin das Eichhörnchen.", "Ich bin die Mütze.", "Also: er!", "Schuhu!", "Winterfest!", "Welches Bild ist gemeint?", "Schau auf das Wort davor.", "Die Mütze ist warm.", "Der Hund bellt."]) {
     assert.ok(liste.includes(s), `fehlt: ${s}`);
   }
+});
+
+test("Winter ist eine ganze Welt: Tiere UND Gegenstände, in Belohnungen und Aufgaben", () => {
+  const winter = THEMEN.find((t) => t.id === "winter");
+  assert.ok(winter.tiere.some((n) => GEGENSTAENDE.includes(n)), "Gegenstand als Belohnung");
+  assert.ok(winter.tiere.some((n) => !GEGENSTAENDE.includes(n)), "Tier als Belohnung");
+  for (const g of GEGENSTAENDE) assert.ok(tierGanz(g).includes("<svg"), g);
+  const nomen = lade("winterpaket.json").aufgaben.flatMap((a) => [...(a.nomen ?? []), ...(a.tiere ?? [])]);
+  assert.ok(nomen.some((n) => GEGENSTAENDE.includes(tierSchluessel(n))), "Gegenstände in den Aufgaben");
+  // Im Winter heißt es „Bild/Wort“, nicht „Tier“ (es gibt ja auch Gegenstände)
+  const w = texte(winter);
+  for (const satz of [w.frageBild, w.passtBild, w.schauDavor, w.geheimWaehlen, w.passtZuGeheim, w.neu]) {
+    assert.ok(!/Tier/.test(satz), satz);
+  }
+  assert.equal(texte(themaVon("bauernhof")).frageBild, "Welches Tier ist gemeint?");
 });

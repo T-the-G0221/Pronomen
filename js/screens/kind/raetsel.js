@@ -8,6 +8,8 @@ import { funkenAn } from "../../ui/effekte.js";
 import { farbklasse, pronomenVon, istPronomen } from "../../kern/grammatik.js";
 import { bilderAuswahl, pruefeRaetsel } from "../../kern/raetsel.js";
 import { neueRunde, naechsterFreier, meldeFalsch, meldeRichtig } from "../../kern/runde.js";
+import { sprache } from "../../einstellungen.js";
+import { kleinAnfang } from "../../kern/themen.js";
 
 export function bildKnopf(n, i) {
   const k = farbklasse(pronomenVon(n.artikel));
@@ -79,7 +81,7 @@ export default {
         if (hinweis) {
           wurzel.querySelector(".raetsel-text").innerHTML = raetselHtml(e.saetze, true);
           const p = pronomenVon(e.loesung.artikel);
-          begleiter.hinweis(`Schau: <b class="${farbklasse(p)} g-text">${p}</b> – welches Tier passt?`, `Schau. ${p}. Welches Tier passt?`);
+          begleiter.hinweis(`Schau: <b class="${farbklasse(p)} g-text">${p}</b> – ${kleinAnfang(sprache().passtBild)}`, `Schau. ${p}. ${sprache().passtBild}`);
         } else {
           begleiter.hinweis("Hmm … hör nochmal zu!", "Hmm. Hör nochmal zu!");
         }
@@ -97,7 +99,7 @@ export default {
         await h.zeige(wurzel.querySelector("[data-lies]"));
         await h.tippe();
         await sprich(`Ich lese dir ein Rätsel vor. ${e.saetze}`);
-        sprich("Welches Tier ist gemeint? Tipp auf das Bild.");
+        sprich(`${sprache().frageBild} Tipp auf das Bild.`);
         const ziel = wurzel.querySelector(`.bildwahl[data-i="${richtigIdx}"]`);
         await h.bewege(ziel, 900);
         animiere(ziel, "hops");

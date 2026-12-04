@@ -169,6 +169,52 @@ const KOPF = {
     ${augen(58, 13)}
     <ellipse cx="60" cy="74" rx="5" ry="4" fill="#3E2A1C"/>
     <rect x="56" y="84" width="8" height="7" rx="2" fill="#FFFDF8" ${K} stroke-width="2.5"/>`,
+
+  /* ---------- Winter: Gegenstände (gleiche Bildquelle „tier“, siehe DINGE unten) ---------- */
+  schneemann: () => `
+    <circle cx="60" cy="88" r="29" fill="#FFFDF8" ${K}/>
+    <circle cx="60" cy="48" r="22" fill="#FFFDF8" ${K}/>
+    <rect x="45" y="12" width="30" height="18" rx="3" fill="#6A52A8" ${K} stroke-width="3.5"/>
+    <rect x="38" y="27" width="44" height="7" rx="3.5" fill="#6A52A8" ${K} stroke-width="3.5"/>
+    <circle cx="52" cy="44" r="3.2" fill="#3E2A1C"/><circle cx="68" cy="44" r="3.2" fill="#3E2A1C"/>
+    <path d="M60 50 L78 55 L60 58 Z" fill="#F28A2E" ${K} stroke-width="2.5"/>
+    <path d="M50 58 q4 4 8 1 M62 59 q4 3 8 -1" fill="none" stroke="#3E2A1C" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M37 68 Q60 80 83 68 L85 78 Q60 90 35 78 Z" fill="#FFC23D" ${K} stroke-width="3.5"/>
+    <circle cx="60" cy="94" r="3.4" fill="#3E2A1C"/><circle cx="60" cy="106" r="3.4" fill="#3E2A1C"/>`,
+  schlitten: () => `
+    <path d="M12 98 H100 Q116 98 112 78" fill="none" stroke="#3E2A1C" stroke-width="11" stroke-linecap="round"/>
+    <path d="M12 98 H100 Q116 98 112 78" fill="none" stroke="#C9C2DA" stroke-width="5" stroke-linecap="round"/>
+    <path d="M34 72 V94 M82 72 V94" stroke="#3E2A1C" stroke-width="6" stroke-linecap="round"/>
+    <rect x="18" y="56" width="84" height="18" rx="7" fill="#A86B3C" ${K}/>
+    <path d="M42 58 V72 M62 58 V72 M82 58 V72" stroke="#6B4226" stroke-width="3"/>
+    <path d="M106 66 Q120 62 116 46" fill="none" stroke="#FFC23D" stroke-width="5" stroke-linecap="round"/>`,
+  muetze: () => `
+    <path d="M22 84 Q22 30 60 30 Q98 30 98 84 Z" fill="#8E75C9" ${K}/>
+    <path d="M26 62 Q60 50 94 62" fill="none" stroke="#FFC23D" stroke-width="7" stroke-linecap="round"/>
+    <rect x="14" y="78" width="92" height="24" rx="11" fill="#FFFDF8" ${K}/>
+    <path d="M28 80 V100 M42 80 V100 M56 80 V100 M70 80 V100 M84 80 V100 M98 80 V100" stroke="#E8C97E" stroke-width="3"/>
+    <circle cx="60" cy="22" r="14" fill="#FFC23D" ${K}/>
+    <path d="M52 18 q3 -4 7 -3 M60 28 q5 1 8 -4" fill="none" stroke="#F28A2E" stroke-width="2.5" stroke-linecap="round"/>`,
+  geschenk: () => `
+    <rect x="16" y="52" width="88" height="58" rx="6" fill="#8E75C9" ${K}/>
+    <rect x="10" y="36" width="100" height="22" rx="6" fill="#B09BDC" ${K}/>
+    <rect x="50" y="36" width="20" height="74" fill="#FFC23D" ${K} stroke-width="3.5"/>
+    <path d="M60 36 Q36 4 28 22 Q30 36 60 36 Z M60 36 Q84 4 92 22 Q90 36 60 36 Z" fill="#FFC23D" ${K} stroke-width="3.5"/>
+    <g fill="#FFFDF8" opacity=".85"><circle cx="30" cy="76" r="3.5"/><circle cx="36" cy="94" r="3.5"/><circle cx="90" cy="78" r="3.5"/><circle cx="84" cy="96" r="3.5"/></g>`,
+  kerze: () => `
+    <circle cx="60" cy="30" r="24" fill="#FFE7A3" opacity=".7"/>
+    <rect x="42" y="52" width="36" height="54" rx="8" fill="#FFF3DF" ${K}/>
+    <path d="M42 66 Q50 80 56 66" fill="#FFFDF8" stroke="#3E2A1C" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="106" rx="34" ry="9" fill="#E8C97E" ${K}/>
+    <path d="M60 52 V44" fill="none" ${K} stroke-width="3"/>
+    <path d="M60 10 Q76 28 68 40 Q60 47 52 40 Q44 28 60 10 Z" fill="#FFC23D" ${K} stroke-width="3.5"/>
+    <path d="M60 26 Q67 34 63 40 Q58 43 56 38 Q56 32 60 26 Z" fill="#F28A2E"/>`,
+  iglu: () => `
+    <path d="M8 102 Q8 26 60 26 Q112 26 112 102 Z" fill="#FFFDF8" ${K}/>
+    <path d="M14 80 H106 M24 58 H96 M40 40 H80" fill="none" stroke="#C9C2DA" stroke-width="3.5"/>
+    <path d="M36 80 V102 M84 80 V102 M60 58 V80 M40 58 V40 M80 58 V40 M24 58 V80 M96 58 V80" fill="none" stroke="#C9C2DA" stroke-width="3.5"/>
+    <path d="M38 102 Q38 70 60 70 Q82 70 82 102 Z" fill="#7A6250" ${K}/>
+    <path d="M44 102 Q44 80 60 80 Q76 80 76 102 Z" fill="#3E2A1C"/>`,
   // Goldenes Huhn – besondere Belohnung für den Lehrerin-Stempel
   goldhuhn: () => `
     <circle cx="52" cy="32" r="8" fill="#F28A2E" ${K}/><circle cx="64" cy="28" r="9" fill="#F28A2E" ${K}/>
@@ -180,7 +226,10 @@ const KOPF = {
     ${baeckchen(68)}`,
 };
 
-export const BEKANNTE_TIERE = Object.freeze(Object.keys(KOPF));
+export const BEKANNTE_TIERE = Object.freeze(Object.keys(KOPF));   // Tiere UND Gegenstände
+
+/** Gegenstände (keine Tiere): kein Körper, kein Laut – sie stehen als ganzes Bild auf dem Boden. */
+export const GEGENSTAENDE = Object.freeze(["schneemann", "schlitten", "muetze", "geschenk", "kerze", "iglu"]);
 
 export function tierKopf(name, klasse = "") {
   const f = KOPF[name];
@@ -199,6 +248,11 @@ const VOEGEL = ["ente", "goldhuhn", "pinguin", "eule"];
 /** Ganzes Tier (Körper + Kopf) für „Mein Bauernhof“ / „Mein Winterland“, viewBox 0 0 170 170 */
 export function tierGanz(name) {
   if (!KOPF[name]) return "";
+  if (GEGENSTAENDE.includes(name)) {
+    return `<svg class="tier tier-ganz" viewBox="0 0 170 170" aria-hidden="true">
+      <ellipse cx="85" cy="156" rx="50" ry="8" fill="#3E2A1C" opacity=".14"/>
+      <g transform="translate(14 18) scale(1.1)">${KOPF[name]()}</g></svg>`;
+  }
   const vogel = VOEGEL.includes(name);
   const f = KOERPERFARBE[name];
   let beine = vogel

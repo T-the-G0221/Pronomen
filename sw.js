@@ -2,7 +2,7 @@
 // Bei jeder Änderung an Dateien VERSION erhöhen. Ein Unit-Test prüft, dass
 // DATEIEN vollständig ist.
 
-const VERSION = "pb-0.1.16";
+const VERSION = "pb-0.1.17";
 
 const DATEIEN = [
   "./",

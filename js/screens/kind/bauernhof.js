@@ -6,7 +6,7 @@ import { ICON } from "../../ui/svg/figuren.js";
 import { tierGanz } from "../../ui/svg/tiere.js";
 import { sprich, entsperren } from "../../ui/vorlesen.js";
 import { ladeHof } from "../../speicher/daten.js";
-import { aktuellesThema } from "../../einstellungen.js";
+import { aktuellesThema, sprache } from "../../einstellungen.js";
 import { tierSatz, TIER_INFO } from "../../ui/feste.js";
 
 // [tier, links %, unten %, hinten?]  – hinten: 4 Plätze, vorne: 5 Plätze
@@ -19,8 +19,8 @@ const PLAETZE = {
     ["goldhuhn", 16, 71, true],
   ],
   winter: [
-    ...["eule", "fuchs", "rentier", "reh"].map((t, i) => [t, ...HINTEN[i], true]),
-    ...["pinguin", "maus", "eisbaer", "eichhoernchen", "robbe"].map((t, i) => [t, ...VORNE[i]]),
+    ...["eule", "rentier", "iglu", "kerze"].map((t, i) => [t, ...HINTEN[i], true]),
+    ...["pinguin", "schneemann", "eisbaer", "muetze", "geschenk"].map((t, i) => [t, ...VORNE[i]]),
   ],
 };
 
@@ -67,6 +67,6 @@ export async function zeigeBauernhof(app, signal) {
   }
 
   if (!hof.tiere.length) {
-    szene.appendChild(el(`<div class="blase hof-leer">Noch ist es leer hier. Löse Aufgaben – dann ziehen Tiere ein!</div>`));
+    szene.appendChild(el(`<div class="blase hof-leer">${sprache().leer}</div>`));
   }
 }

@@ -660,11 +660,11 @@ a.knopf { text-decoration: none; color: var(--tinte); }
 .sz-tanne.t2 { left: 90%; bottom: 52%; width: 7%; }
 /* Hochformat: dieselbe Anordnung wie beim Bauernhof (siehe oben) */
 @media (orientation: portrait) {
-  .platz[data-tier="pinguin"]       { left: 18% !important; bottom: 25% !important; }
-  .platz[data-tier="maus"]          { left: 50% !important; bottom: 25% !important; }
-  .platz[data-tier="eisbaer"]       { left: 82% !important; bottom: 25% !important; }
-  .platz[data-tier="eichhoernchen"] { left: 33% !important; bottom: 3% !important; }
-  .platz[data-tier="robbe"]         { left: 67% !important; bottom: 3% !important; }
+  .platz[data-tier="pinguin"]    { left: 18% !important; bottom: 25% !important; }
+  .platz[data-tier="schneemann"] { left: 50% !important; bottom: 25% !important; }
+  .platz[data-tier="eisbaer"]    { left: 82% !important; bottom: 25% !important; }
+  .platz[data-tier="muetze"]     { left: 33% !important; bottom: 3% !important; }
+  .platz[data-tier="geschenk"]   { left: 67% !important; bottom: 3% !important; }
   .sz-tanne.t1 { bottom: 64%; left: 54%; width: 8%; }
   .sz-tanne.t2 { bottom: 60%; width: 10%; left: 86%; }
 }
