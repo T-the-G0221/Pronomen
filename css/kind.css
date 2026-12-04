@@ -319,7 +319,14 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .begleiter { flex-direction: row; position: static; justify-content: center; }
   .begleiter .maskottchen { width: 100px; height: 135px; }
   .begleiter .blase { max-width: 480px; text-align: left; }
-  .begleiter .blase::after { left: -18px; top: 50%; bottom: auto; transform: translateY(-50%) rotate(45deg); }
+  .begleiter .blase::before {
+    left: auto; right: calc(100% + var(--kontur)); top: 50%; transform: translateY(-50%);
+    border-width: var(--zipfel) var(--zipfel) var(--zipfel) 0; border-color: transparent var(--tinte) transparent transparent;
+  }
+  .begleiter .blase::after {
+    left: auto; right: 100%; top: 50%; transform: translateY(-50%);
+    border-width: var(--zipfel-innen) var(--zipfel-innen) var(--zipfel-innen) 0; border-color: transparent var(--papier) transparent transparent;
+  }
   .haus { width: clamp(170px, 28vw, 260px); }
   .bilder { grid-template-columns: repeat(2, minmax(130px, 200px)); }
   .vorher-nachher { grid-template-columns: 1fr; }
@@ -340,7 +347,7 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .pronomen-zeile { font-size: 26px; gap: 8px; }
   .pronomen-zeile span { padding: 0 10px; }
   .begruessung { margin-left: 0; font-size: 20px; }
-  .begruessung::after { display: none; }
+  .begruessung::before, .begruessung::after { display: none; }
   .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .kachel { min-height: 180px; padding: 10px 6px; }
   .kachel .bild { width: 110px; height: 84px; }
@@ -366,7 +373,7 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .begleiter .maskottchen { width: 58px; height: 78px; }
   .begleiter .blase { font-size: 18px; padding: .35em .7em; }
   /* kleiner Pfeil, der nicht in den ersten Buchstaben ragt */
-  .begleiter .blase::after { width: 16px; height: 16px; left: -11px; }
+  .begleiter .blase { --zipfel: 11px; }
 
   /* Knöpfe für er/sie/es */
   .pknopf { min-width: 92px; min-height: 64px; font-size: 28px; }
@@ -465,7 +472,16 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .begleiter .maskottchen { width: 70px; height: 94px; }
   .begleiter { flex-direction: column-reverse; position: sticky; top: 6px; justify-content: flex-start; }
   .begleiter .blase { font-size: 15px; max-width: 96px; text-align: center; }
-  .begleiter .blase::after { width: 16px; height: 16px; left: 50%; top: auto; bottom: -11px; transform: translateX(-50%) rotate(-45deg); }
+  /* Zipfel nach unten zur Figur */
+  .begleiter .blase { --zipfel: 11px; }
+  .begleiter .blase::before {
+    left: 50%; right: auto; top: calc(100% + var(--kontur)); transform: translateX(-50%);
+    border-width: var(--zipfel) var(--zipfel) 0; border-color: var(--tinte) transparent transparent;
+  }
+  .begleiter .blase::after {
+    left: 50%; right: auto; top: 100%; transform: translateX(-50%);
+    border-width: var(--zipfel-innen) var(--zipfel-innen) 0; border-color: var(--papier) transparent transparent;
+  }
   .leiste { padding: 6px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
   .leiste .knopf--rund { width: 46px; min-width: 46px; height: 46px; min-height: 46px; }
   .ballen i { width: 22px; height: 16px; }
