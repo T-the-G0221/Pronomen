@@ -8,7 +8,9 @@
     "start": "node tools/server.mjs 8080",
     "test": "node --test \"tests/unit/*.test.js\"",
     "test:e2e": "playwright test --config tests/playwright.config.js",
-    "beispielpaket": "node tools/baue-beispielpaket.mjs"
+    "beispielpaket": "node tools/baue-beispielpaket.mjs",
+    "vorlesetexte": "node tools/vorlesetexte.mjs",
+    "audio": "node tools/erzeuge-audio.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1"

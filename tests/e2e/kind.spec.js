@@ -8,10 +8,12 @@ const beispiel = JSON.parse(readFileSync(new URL("../../beispielpaket.json", imp
 const PRONOMEN = { der: "er", die: "sie", das: "es" };
 
 // Sprachausgabe ersetzen (headless gibt es keine Stimmen; außerdem soll nichts hängen).
+// Fertige Aufnahmen (audio/*.mp3) werden abgeschaltet, damit alles Gesprochene mitgeschrieben wird.
 // Außerdem: Pausen nach einer richtigen Antwort (js/ui/dom.js → nachPause) auf ein Zehntel kürzen.
 async function ohneSprache(page) {
   await page.addInitScript(() => {
     window.__pbTempo = 0.1;
+    window.__pbOhneAufnahmen = true;     // fertige MP3s aus /audio nicht nutzen → alles über speechSynthesis
     window.__gesprochen = [];
     window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
     Object.defineProperty(window, "speechSynthesis", {

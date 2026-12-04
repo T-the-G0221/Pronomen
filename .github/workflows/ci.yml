@@ -75,7 +75,7 @@ jobs:
       - name: Nur die App-Dateien einpacken
         run: |
           mkdir _site
-          cp -r index.html manifest.json sw.js beispielpaket.json css js fonts img _site/
+          cp -r index.html manifest.json sw.js beispielpaket.json css js fonts img audio _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
