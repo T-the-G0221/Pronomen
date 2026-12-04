@@ -430,14 +430,6 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .aufgabe-bereich.typ-raetsel { align-self: stretch; display: flex; flex-direction: column; }
   .typ-raetsel > .raetsel { flex: 1; align-items: stretch; }
   .typ-raetsel .bilder:not(.bilder--viele) { flex: 1; grid-auto-rows: minmax(0, 1fr); max-height: 560px; }
-}
-/* Kleine iPhones (SE): weniger Höhe → Rätsel etwas kompakter, damit beide Bildreihen aufs Display passen */
-@media (max-width: 600px) and (max-height: 600px) {
-  .raetsel-karte { padding: 8px 12px; }
-  .raetsel-text { font-size: 20px; line-height: 1.4; }
-  .typ-raetsel > .raetsel { gap: 12px; }
-  .bildwahl { padding: 4px; gap: 0; }
-  .bildwahl-name { font-size: 20px; }
   .werk-titel { font-size: 24px; }
   .geheim-karte { position: static; align-self: flex-end; font-size: 16px; }
   .bau-zeile { padding: 10px; gap: 8px; }
@@ -465,9 +457,49 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .hof-leer { font-size: 19px; }
 }
 
+/* Kleine iPhones (SE): weniger Höhe → Rätsel etwas kompakter, damit beide Bildreihen aufs Display passen */
+@media (max-width: 600px) and (max-height: 600px) {
+  .raetsel-karte { padding: 8px 12px; }
+  .raetsel-text { font-size: 20px; line-height: 1.4; }
+  .typ-raetsel > .raetsel { gap: 12px; }
+  .bildwahl { padding: 4px; gap: 0; }
+  .bildwahl-name { font-size: 20px; }
+}
+
 /* ---------- Handy quer (wenig Höhe) ---------- */
 @media (orientation: landscape) and (max-height: 500px) {
   :root { --touch: 52px; }
+  /* Start: alles auf eine Bildschirmhöhe – kleine Figur, Titel daneben, 5 Kacheln in einer Reihe */
+  .start-leiste { padding: calc(6px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
+  .start-leiste .knopf--rund { width: 46px; min-width: 46px; height: 46px; min-height: 46px; }
+  .scheune-knopf { font-size: 16px; padding: 2px 10px 2px 4px; gap: 6px; min-height: 46px; }
+  .scheune-knopf svg { width: 44px; height: 38px; }
+  .scheune-knopf .anzahl { font-size: 15px; padding: 0 8px; }
+  .start-mitte { padding: 0 max(12px, env(safe-area-inset-right)) 2px max(12px, env(safe-area-inset-left)); gap: 6px; }
+  .held { flex-wrap: nowrap; gap: 6px; margin-top: -40px; }
+  .held-figur .maskottchen { width: 72px; height: 97px; }
+  .titel-block { gap: 4px; }
+  .start h1 { font-size: 26px; }
+  .pronomen-zeile { font-size: 18px; gap: 6px; }
+  .pronomen-zeile span { padding: 0 8px; border-width: 2px; }
+  .begruessung { font-size: 15px; margin-left: 10px; gap: 8px; padding: .25em .6em; }
+  .begruessung .knopf--rund { width: 34px; min-width: 34px; height: 34px; min-height: 34px; }
+  .begruessung .knopf--rund svg { width: 20px; height: 20px; }
+  .kacheln { grid-template-columns: repeat(5, minmax(0, 120px)); gap: 8px; }
+  .kachel { min-height: 0; padding: 6px 4px; gap: 2px; }
+  .kachel .sterne, .kachel .sterne svg { height: 18px; }
+  .kachel .sterne svg { width: 18px; }
+  .kachel .bild { width: 64px; height: 42px; }
+  .kachel .name { font-size: 17px; }
+  .kachel .punkte i { width: 10px; height: 10px; border-width: 2px; }
+  .abzeichen { width: 34px; height: 34px; font-size: 16px; top: -8px; right: -6px; }
+  .start-fuss { padding: 0 max(12px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  .paketname { font-size: 13px; }
+  .schloss { width: 30px; height: 30px; }
+  .welt-boden { height: 56px; }
+  .welt-zaun { bottom: 40px; height: 50px; }
+  /* Figur steht hier links neben der Begrüßung → Zipfel wieder zeigen (Hochformat-Regel blendet ihn aus) */
+  .begruessung::before, .begruessung::after { display: block; }
   .runde-mitte { grid-template-columns: 96px minmax(0, 1fr); padding: 6px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
   .begleiter .maskottchen { width: 70px; height: 94px; }
   .begleiter { flex-direction: column-reverse; position: sticky; top: 6px; justify-content: flex-start; }
@@ -514,4 +546,9 @@ a.knopf { text-decoration: none; color: var(--tinte); }
   .platz.hinten { width: clamp(48px, 20vh, 104px); }
   .sz-scheune { width: min(28%, 34vh); }
   .platz.ehrenplatz { left: 30% !important; bottom: 62% !important; }
+}
+/* Schmale Handys quer (iPhone SE): Titel kleiner und links neben dem Ton-Knopf, damit er nicht unter die Scheune rutscht */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 640px) {
+  .held { align-self: flex-start; padding-left: 50px; }
+  .start h1 { font-size: 22px; }
 }
