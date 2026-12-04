@@ -3,6 +3,7 @@
 
 import { el, esc, toast } from "../../../ui/dom.js";
 import { rahmen } from "../rahmen.js";
+import { testLink } from "../testen.js";
 import { dialog } from "../dialog.js";
 import { BEISPIEL_ID, holePaket, speicherePaket } from "../../../speicher/daten.js";
 import { ladeBilderFuer } from "../../../speicher/bilder.js";
@@ -102,7 +103,8 @@ export async function zeigeEditor(app, paketId, aufgabeId, signal) {
 
   const meldungen = el(`<section class="lk-meldungen" aria-live="polite"></section>`);
   const fuss = el(`<div class="lk-editor-fuss">
-    <a class="lk-knopf lk-knopf--haupt" href="${paketLink(paketId)}" data-fertig>Fertig</a>
+    <div class="lk-zeile lk-zeile--links"><a class="lk-knopf lk-knopf--haupt" href="${paketLink(paketId)}" data-fertig>Fertig</a>
+    <a class="lk-knopf" href="${testLink(paketId, aufgabe.id, true)}" data-testen>▶ Als Kind testen</a></div>
     <button type="button" class="lk-knopf lk-knopf--gefahr-leise" data-loeschen>Aufgabe löschen</button></div>`);
 
   const zeigeMeldungen = () => {

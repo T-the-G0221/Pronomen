@@ -4,6 +4,7 @@ import { el, esc, toast } from "../../ui/dom.js";
 import { ICON, haus } from "../../ui/svg/figuren.js";
 import { tierKopf } from "../../ui/svg/tiere.js";
 import { rahmen } from "./rahmen.js";
+import { testLink } from "./testen.js";
 import { dialog } from "./dialog.js";
 import { paketLink, paketListe, dupliziereUndSpeichere } from "./pakete.js";
 import { BEISPIEL_ID, ladeBeispielpaket, holePaket, speicherePaket } from "../../speicher/daten.js";
@@ -102,7 +103,7 @@ function zeile(a, nurLesen, paketId) {
     <div class="lk-aufgabe-text">${nurLesen ? `<b>${esc(a.titel || info?.name || a.typ)}</b>`
       : `<a class="lk-aufgabe-titel" href="${paketLink(paketId)}/aufgabe/${encodeURIComponent(a.id)}"><b>${esc(a.titel || info?.name || a.typ)}</b></a>`}
       <span>${esc(info?.name ?? a.typ)}</span>${warnung}</div>
-    <div class="lk-aufgabe-knoepfe">${stufe}
+    <div class="lk-aufgabe-knoepfe"><a class="lk-knopf lk-knopf--klein" href="${testLink(paketId, a.id)}" aria-label="„${esc(a.titel || info?.name || a.typ)}“ als Kind testen">▶ Testen</a>${stufe}
       <label class="lk-sichtbar"><input type="checkbox" data-sichtbar ${st.sichtbar ? "checked" : ""} ${nurLesen ? "disabled" : ""}> sichtbar</label></div>
   </li>`;
 }

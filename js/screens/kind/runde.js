@@ -28,9 +28,10 @@ export const MODULE = { sortieren, hoersaetze, lueckentext, stellvertreter, fehl
  * Baut den Rahmen und spielt eine Liste von Aufgaben.
  * @param {HTMLElement} app
  * @param {object[]} aufgaben
- * @param {{signal: AbortSignal, vorschau?: boolean, beiAufgabeFertig?: (a) => Promise}} o
+ * @param {{signal: AbortSignal, vorschau?: boolean, zurueck?: string, beiAufgabeFertig?: (a) => Promise}} o
+ *   vorschau: „Als Kind testen“ – nichts wird gespeichert, Heim führt nach `zurueck`
  */
-export async function spieleAufgaben(app, aufgaben, { signal, vorschau = false, paketId = null, beiAufgabeFertig } = {}) {
+export async function spieleAufgaben(app, aufgaben, { signal, vorschau = false, zurueck = "#/lehrkraft", paketId = null, beiAufgabeFertig } = {}) {
   app.innerHTML = "";
   const rahmen = el(`<div class="runde">
     <header class="leiste">
@@ -45,6 +46,11 @@ export async function spieleAufgaben(app, aufgaben, { signal, vorschau = false, 
       <main class="aufgabe-bereich"></main>
     </div>
   </div>`);
+  if (vorschau) {
+    rahmen.classList.add("runde--vorschau");
+    rahmen.prepend(el(`<div class="vorschau-band" role="status"><span>Testansicht – es wird nichts gespeichert.</span>
+      <a href="${esc(zurueck)}">Test beenden</a></div>`));
+  }
   app.appendChild(rahmen);
   const begleiter = erstelleBegleiter({ signal });
   rahmen.querySelector(".begleiter-platz").appendChild(begleiter.element);
@@ -55,7 +61,7 @@ export async function spieleAufgaben(app, aufgaben, { signal, vorschau = false, 
   const zeigeTon = () => (tonKnopf.innerHTML = einstellungen().effekttoene ? ICON.lautsprecher : ICON.tonAus);
   zeigeTon();
   tonKnopf.addEventListener("click", async () => { await setze({ effekttoene: !einstellungen().effekttoene }); zeigeTon(); ton("tipp"); });
-  rahmen.querySelector("[data-heim]").addEventListener("click", () => { stopp(); location.hash = vorschau ? "#/lehrkraft" : "#/"; });
+  rahmen.querySelector("[data-heim]").addEventListener("click", () => { stopp(); location.hash = vorschau ? zurueck : "#/"; });
 
   let lobZaehler = 0;
   const fortschritt = (erledigt, gesamt) => {

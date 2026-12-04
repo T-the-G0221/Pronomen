@@ -583,3 +583,18 @@ a.knopf { text-decoration: none; color: var(--tinte); }
 
 /* Eigene Fotos der Lehrkraft: gleiche Größe wie Emoji-Bilder, nicht verzerrt */
 img.eigen-bild { object-fit: contain; border-radius: 12px; display: block; -webkit-user-drag: none; user-select: none; }
+
+/* „Als Kind testen“ (Lehrkraft) */
+.runde--vorschau { grid-template-rows: auto auto 1fr; }
+.vorschau-band {
+  /* oben im Ablauf (verdeckt keine Knöpfe); position + z-index heben es über Startvorhang (200)
+     und Demo-Sperre (310): „Test beenden“ geht immer */
+  position: relative; z-index: 320;
+  background: var(--tinte); color: var(--papier); font: 15px/1.3 system-ui, sans-serif;
+  padding: calc(6px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+  display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center;
+}
+.runde--vorschau .leiste { padding-top: 10px; }
+.vorschau-band a { white-space: nowrap; color: var(--tinte); background: var(--sonne); padding: 4px 12px; border-radius: 99px; text-decoration: none; font-weight: 700; }
+.test-ende .maskottchen { width: 140px; height: 180px; margin: 0 auto; }
+.test-ende .knopfreihe { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }

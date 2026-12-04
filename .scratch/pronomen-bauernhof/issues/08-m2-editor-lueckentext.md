@@ -1,6 +1,6 @@
 # M2.3 – Editor Lückentext (erster Editor, Vorführ-Ziel von M2)
 
-Status: ready-for-human (umgesetzt; Vorführung „als Kind testen“ folgt mit 10)
+Status: ready-for-human (umgesetzt, Vorführung inkl. „Als Kind testen“ möglich)
 Teil von: 02
 Blocked by: 07
 
